@@ -5,7 +5,7 @@ import { getItem } from '../data/items.js';
 import { state, cityLoop, cargoCapacity, streakMultiplier } from '../core/state.js';
 import { on, emit } from '../core/events.js';
 import { el, itemImg } from '../core/assets.js';
-import { toggleMute } from '../core/sfx.js';
+import { soundButtons } from './sound.js';
 
 const LOW_TIME = 20;
 const VISIBLE = ['miasto', 'transport', 'fabryka', 'koniecDnia'];
@@ -19,17 +19,13 @@ export function initHud() {
   const slots = el('div', 'hud-box hud-cargo');
   const loop = el('div', 'hud-loop');
   const loopValue = el('span', 'hud-loop-value');
-  const mute = el('button', 'hud-mute', '🔊');
-  mute.type = 'button';
-  mute.title = 'Dźwięk';
-  mute.addEventListener('click', () => { mute.textContent = toggleMute() ? '🔇' : '🔊'; mute.blur(); });
   loop.append(loopValue);
   const loopBox = el('div', 'hud-box hud-loop-box');
   loopBox.append(loop, el('span', '', 'Miasto w obiegu'));
   const logo = el('img', 'hud-logo');
   logo.src = 'assets/img/brand/cee-ikona.png';
   logo.alt = 'Centrum ElektroEkologii';
-  hud.append(logo, day, time, points, streak, slots, loopBox, mute);
+  hud.append(logo, day, time, points, streak, slots, loopBox, ...soundButtons());
 
   let pointer = null;
   addEventListener('pointerdown', (e) => { pointer = { x: e.clientX, y: e.clientY }; }, true);

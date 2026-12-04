@@ -64,7 +64,7 @@ export function dismantlePanel({ def, targets, timer, onMaterial, onBattery, onD
     chip.remove();
     if (battery) { addHazardous(); onBattery(); } else { addMaterial(id); onMaterial(id); }
     scoreDecision(true, battery ? hazardPoints() : CONFIG.POINTS.materialOk, 'material');
-    play('pick');
+    play(battery ? 'hazard' : 'clink');
     say(pick(battery ? TEXTS.reactions.hazardOk : TEXTS.reactions.materialOk), 'happy');
     remaining -= 1;
     if (!remaining) { api.active = false; finished(); }

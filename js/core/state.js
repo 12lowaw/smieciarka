@@ -21,6 +21,7 @@ const initialState = () => ({
   materials: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },
   hazardous: 0,
   returned: 0,
+  repairedTotal: 0,
   lost: 0,
   recoveredKg: 0,
   network: { pszok: true, school: false, shop: false },
@@ -61,7 +62,8 @@ export function scoreDecision(good, points, reason) {
 }
 
 export const cargoCapacity = () =>
-  CONFIG.CARGO_CAPACITY + CONFIG.UPGRADES.capacity.bonus * state.upgrades.capacity;
+  CONFIG.CARGO_CAPACITY + CONFIG.UPGRADES.capacity.bonus * state.upgrades.capacity
+  + ('trailer' in state.built ? CONFIG.TRAILER_EXTRA : 0);
 
 export const isBattery = (instance) => CONFIG.BATTERY_IDS.includes(instance.id);
 
@@ -91,7 +93,7 @@ export const takeDepot = () => state.depot.splice(0);
 export const hasBuilt = (id) => id in state.built;
 // bateria do busa działa tylko następnego dnia, resztę budujemy raz
 export const busBoosted = () => state.built.busBattery === state.day - 1;
-export const isBuildDone = (id) => (id === 'busBattery' ? state.built[id] === state.day : hasBuilt(id));
+export const isBuildDone = (id) => (CONFIG.DAILY_RECIPES.includes(id) ? state.built[id] === state.day : hasBuilt(id));
 export const canAfford = (id) => Object.entries(CONFIG.RECIPES[id]).every(([m, n]) => state.materials[m] >= n);
 
 export function buildRecipe(id) {
@@ -99,7 +101,7 @@ export function buildRecipe(id) {
   for (const [m, n] of Object.entries(CONFIG.RECIPES[id])) state.materials[m] -= n;
   state.built[id] = state.day;
   changed('materials');
-  if (id === 'blocks') addPoints(CONFIG.BLOCKS_POINTS, 'blocks');
+  if (CONFIG.RECIPE_POINTS[id]) addPoints(CONFIG.RECIPE_POINTS[id], 'recipe');
   return true;
 }
 
@@ -118,7 +120,7 @@ export function recordReturned(instance, how, products = []) {
   const day = state.dayStats;
   day.returned += 1;
   day.kg += kg;
-  if (how === 'repair') day.repaired += 1;
+  if (how === 'repair') { day.repaired += 1; state.repairedTotal += 1; }
   if (how === 'dismantle') day.dismantled += 1;
   for (const p of products) day.products[p] = (day.products[p] || 0) + 1;
   changed('loop');

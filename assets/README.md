@@ -3,7 +3,7 @@
 Wrzuć plik pod dokładnie tą nazwą i odśwież grę. Kod nie wymaga zmian.
 Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EXT` w `js/data/config.js`).
 
-- Pojazdy (`bus`, `truck`): **widok z góry, przód w prawo**. Gra sama je obraca.
+- Pojazdy (`ewaste_truck`, `battery_truck`): **widok z góry, przód w prawo**. Gra sama je obraca.
 - Użyj kwadratowego `viewBox`; pliki SVG muszą mieć atrybut `xmlns="http://www.w3.org/2000/svg"`.
 - Przedmioty leżą na białych kartach, więc białe tło nie przeszkadza. Pojazdy, budynki i Volta: tło przezroczyste.
 
@@ -11,9 +11,7 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 
 | Plik | Co | Zastępczo |
 |---|---|---|
-| `bus.svg` | Elektrobus (z góry, w prawo) | 🚌 |
-| `truck.svg` | śmieciarka (z góry, w prawo) | 🚛 |
-| `bin.svg` | śmietnik | 🗑️ |
+| `garage.svg` | punkt rozładunku (baza) | 🏭 |
 | `pszok.svg` | PSZOK | 🏭 |
 | `school.svg` | szkoła | 🏫 |
 | `shop.svg` | sklep z elektroniką | 🏪 |
@@ -43,7 +41,7 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 
 `wiring.svg`, `electronics.svg`, `casings.svg`, `furniture.svg`, `reuse.svg`
 
-Budowle z fabryki: `lamp.svg`, `bus_battery.svg`, `bench.svg`, `battery_box.svg`, `sensor.svg`, `blocks.svg`
+Budowle z fabryki: `lamp.svg`, `bus_battery.svg`, `bench.svg`, `battery_box.svg`, `sensor.svg`, `blocks.svg`, `wires.svg`, `pots.svg`, `mosaic.svg`, `big_bin.svg`, `trailer.svg`, `school_pc.svg`
 
 ## `img/` (opcjonalnie)
 

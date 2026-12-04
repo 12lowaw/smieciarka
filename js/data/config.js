@@ -17,7 +17,7 @@ export const CONFIG = {
   SPOT_ADD_SECONDS: [18, 30],
   SENSOR_SLOW_FACTOR: 1.5,         // czujnik: punkty przepełniają się wolniej
   BATTERY_IDS: ['bateria', 'powerbank', 'bateria_guzikowa', 'spuchnieta_bateria'],
-  BIN_PICK_SECONDS: 10,
+  BIN_PICK_SECONDS: params.has('demo') ? 60 : 10,   // w demo jest czas na czytanie
   DECAY_PER_SEC: 0.8,              // spadek stanu sprzętu w koszu na sekundę
   REPAIR_MIN_CONDITION: 60,
   HINT_DAYS: 1,                    // do którego dnia znak kosza widać od razu
@@ -80,12 +80,23 @@ export const CONFIG = {
     batteryBox: { plastic: 2, copper: 1 },
     sensor:     { copper: 2, gold: 1 },
     blocks:     { plastic: 3 },
+    wires:      { copper: 3, plastic: 1 },
+    pots:       { plastic: 2 },
+    mosaic:     { glass: 3 },
+    bigBin:     { plastic: 3, copper: 1 },
+    trailer:    { plastic: 2, copper: 2 },
+    schoolPc:   { gold: 1, copper: 2, plastic: 2, glass: 1, lithium: 1 },
   },
+  // te receptury można powtarzać co noc; punkty za zbudowanie
+  DAILY_RECIPES: ['busBattery', 'blocks', 'wires', 'pots', 'mosaic'],
+  RECIPE_POINTS: { blocks: 40, wires: 50, pots: 25, mosaic: 40, schoolPc: 150 },
+  BIG_BIN_EXTRA: 2,                // większe pojemniki: tyle sztuk więcej przed przepełnieniem
+  TRAILER_EXTRA: 2,                // przyczepka: tyle miejsc więcej
+  BADGES: { repaired: 5, batteries: 10, builds: 4, catalog: 20 },
   BUS_BATTERY_FACTOR: 0.85,        // bus szybszy przez dzień po zbudowaniu
   LAMP_NIGHT_FACTOR: 0.45,         // latarnia rozjaśnia wieczór
   BENCH_EXTRA_ITEMS: 1,
   BATTERY_BOX_BONUS: 5,
-  BLOCKS_POINTS: 40,
   TRANSPORT_SECONDS: 5,
   QUIZ_POINTS: 20,
   SCENARIO_BONUS: 60,

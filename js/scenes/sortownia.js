@@ -121,7 +121,7 @@ function toHazard(instance, def, card) {
   view.session.hazard += 1;
   bump(view.counts.hazard);
   card.classList.add('to-hazard');
-  play('good');
+  play('hazard');
   say(pick(TEXTS.reactions.hazardOk), 'happy');
   advance();
 }
@@ -165,7 +165,7 @@ function repaired(instance) {
   scoreDecision(true, CONFIG.POINTS.repair, 'repair');
   recordReturned(instance, 'repair', ['reuse']);
   view.session.repaired += 1;
-  play('good');
+  play('repair');
   say(pick(TEXTS.reactions.repairOk), 'happy');
   banner('♻️ Wraca do użytku!', 'banner-ok');
   confetti();

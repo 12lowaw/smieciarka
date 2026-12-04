@@ -263,3 +263,6 @@ Jeśli kod różni się od opisu wyżej, **ważniejszy jest kod**. Dopasuj się 
 - Słownictwo w grze jest urzędowe (`docs/zadania/11-slownictwo-i-wiedza.md`). Nowe: `js/ui/catalog.js`, `js/ui/quiz.js`, `css/wiedza.css`, pola `state.earned` (ranking) i `state.discovered`.
 - **Grupa docelowa wg regulaminu hackathonu: uczniowie szkół ponadpodstawowych (poniżej 19 lat)** – zastępuje wcześniejsze „10–15 lat”.
 - Logotypy w `assets/img/brand/` (ze strony centrumelektroekologii.pl), `js/ui/brand.js`, `css/marka.css`. Scenariusze dni: `TEXTS.scenario`, `CONFIG.SCENARIO_GOALS`.
+- GitHub Pages: źródło = katalog główny (`.nojekyll`), dokumentacja w `docs/index.html` (odpowiednik `README.md`). Odznaki: `js/ui/badges.js`.
+- Dźwięk: `js/core/audio.js`, `sfx.js` (efekty), `music.js` (muzyka), `js/ui/sound.js` (zdarzenia, przyciski) – wszystko z WebAudio, bez plików.
+- Demo: `js/core/demo.js` (pasek z opisem) + `js/core/demoPilot.js` (autopilot klika prawdziwe przyciski); w demo zegar dnia stoi.

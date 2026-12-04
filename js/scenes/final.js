@@ -9,6 +9,7 @@ import { loadRecords, saveRecord, topRecords } from '../core/records.js';
 import { loopMeter } from '../ui/meter.js';
 import { knowledgeButtons, hierarchyCard } from '../ui/catalog.js';
 import { quizCard } from '../ui/quiz.js';
+import { badgesCard } from '../ui/badges.js';
 import { brandHeader, factsCard } from '../ui/brand.js';
 
 let timer = null;
@@ -101,7 +102,7 @@ export default {
       button('Ekran startowy', 'btn-ghost btn-small', backToStart),
     );
     const main = el('div', 'final-main');
-    main.append(stats(), factsCard(), quizCard(), hierarchyCard(), knowledgeButtons(root), missions(), records());
+    main.append(stats(), badgesCard(), factsCard(), quizCard(), hierarchyCard(), knowledgeButtons(root), missions(), records());
     root.append(side, main, el('footer', 'credits', TEXTS.final.credits));
   },
   unmount() { timer?.clear(); },
