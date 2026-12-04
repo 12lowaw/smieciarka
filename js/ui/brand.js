@@ -28,3 +28,22 @@ export function factsCard() {
   box.append(el('h3', '', TEXTS.facts.title), list, el('p', '', TEXTS.facts.next), el('small', '', TEXTS.facts.source));
   return box;
 }
+
+function picture(src, alt, className) {
+  const node = el('img', className);
+  node.src = src;
+  node.alt = alt;
+  return node;
+}
+
+export const gameSign = (className) => picture('assets/img/ui/znak.svg', TEXTS.start.fullName, className);
+export const binSign = (className) => picture('assets/img/ui/przekreslony-kosz.svg', TEXTS.start.binSign, className);
+
+// znak gry z pełną nazwą
+export function gameLogo() {
+  const box = el('div', 'game-logo');
+  const name = el('h1', '');
+  name.append(el('span', '', `${TEXTS.start.title}:`), el('small', '', TEXTS.start.tagline));
+  box.append(gameSign('game-sign'), name);
+  return box;
+}

@@ -2,6 +2,9 @@
 export const TEXTS = {
   start: {
     title: 'Elektrobus',
+    tagline: 'miasto w obiegu',
+    fullName: 'Elektrobus: miasto w obiegu',
+    binSign: 'Znak przekreślonego kosza: nie wyrzucaj do zwykłych śmieci',
     subtitle: 'Oddaj do punktu zbierania. Odzyskaj surowce. Zamknij obieg.',
     howTo: [
       '🚚 Prowadź śmieciarkę: klawisze W, A, S, D albo strzałki.',

@@ -1,4 +1,4 @@
-# Prezentacja przed jury (do 5 minut)
+# Elektrobus: miasto w obiegu – prezentacja przed jury (do 5 minut)
 
 Źródło wymagań: [regulamin](https://www.centrumelektroekologii.pl/_files/ugd/f2f530_34dade1e4b594327a5c6598f2462f85d.pdf) §1, §2, §4, §5, §6.
 

@@ -16,3 +16,17 @@
 .scenario-result.done { border-left-color: var(--obieg); }
 .facts ul { padding-left: 22px; font-weight: 700; line-height: 1.5; }
 .facts p { margin-top: 6px; font-size: 14px; }
+
+/* znak i nazwa gry */
+.game-logo { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.game-sign { width: 126px; height: 126px; filter: drop-shadow(0 6px 0 #0b4a38); }
+/* rozwinięte przepisy leżą nad ulicą */
+.scene-start .start-hero { z-index: 3; }
+.scene-start .game-logo h1 { display: flex; flex-direction: column; text-align: left; font-size: 66px; line-height: .95; }
+.game-logo h1 small { font-size: .56em; color: var(--zagrozenie); letter-spacing: 0; }
+.scene-final .game-logo { gap: 10px; }
+.scene-final .game-sign { width: 54px; height: 54px; filter: none; }
+.scene-final .game-logo h1 { display: flex; flex-direction: column; text-align: left; font-size: 22px; line-height: 1.05; color: #fff; }
+.scene-final .final-side .meter, .scene-final .final-side .loop-meter { scale: .9; margin-block: -10px; }
+.bin-sign { width: 26px; height: 26px; background: #fff; border-radius: 6px; padding: 2px; flex: none; }
+

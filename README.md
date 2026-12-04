@@ -1,4 +1,8 @@
-# Elektrobus – gra o zużytym sprzęcie elektrycznym i elektronicznym
+# Elektrobus: miasto w obiegu
+
+![Znak gry](assets/img/ui/znak.svg)
+
+Gra o zużytym sprzęcie elektrycznym i elektronicznym.
 
 Prototyp konkursowy na **V ElektroEkologiczny Hackathon** (Centrum ElektroEkologii).
 Gra przeglądarkowa dla dzieci i młodzieży 10–15 lat o tym, gdzie oddać elektroodpady i co się z nimi dzieje.

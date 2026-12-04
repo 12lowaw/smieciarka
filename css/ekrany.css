@@ -13,8 +13,9 @@
 .hud-mute.off { opacity: .45; text-decoration: line-through; }
 .sound-corner { display: none; position: absolute; right: 14px; bottom: 50px; gap: 8px; z-index: 40; }
 .sound-corner .hud-mute { width: 48px; height: 48px; border: 3px solid var(--tekst); border-radius: 12px; background: #14533f; color: #fff; font-size: 20px; cursor: pointer; }
-#stage[data-screen='start'] .sound-corner, #stage[data-screen='final'] .sound-corner { display: flex; }
-#stage[data-screen='final'] .sound-corner { right: auto; left: 14px; }
+#stage[data-screen='start'] .sound-corner { display: flex; }
+.final-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.final-row .hud-mute { width: 48px; height: 48px; border: 3px solid var(--tekst); border-radius: 12px; background: #14533f; color: #fff; font-size: 18px; cursor: pointer; }
 .hud-cargo:has(.slot:nth-child(12)) .slot { width: 18px; }
 .hud-cargo:has(.slot:nth-child(12)) .slot-img { --s: 16px; }
 .hud-loop-box { margin-left: auto; font-size: 13px; }

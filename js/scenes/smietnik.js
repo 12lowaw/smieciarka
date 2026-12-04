@@ -7,6 +7,7 @@ import { emit } from '../core/events.js';
 import { closeOverlay } from '../core/scenes.js';
 import { el, button, fold, asset, itemImg, pick, rand, shuffle, timers } from '../core/assets.js';
 import { play } from '../core/sfx.js';
+import { binSign } from '../ui/brand.js';
 
 const COLUMNS = 5;
 const PRAISE_EVERY = 3;
@@ -128,6 +129,7 @@ export default {
     const foot = el('footer', 'window-foot');
     const law = fold(TEXTS.law.title, el('p', '', TEXTS.law.rule));
     law.classList.add('law-note');
+    law.querySelector('summary').prepend(binSign('bin-sign'));
     foot.append(law);
     foot.append(button('Odjeżdżam ➜', 'btn-primary', leave));
     box.append(head, inside, foot);
