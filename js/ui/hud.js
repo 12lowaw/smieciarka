@@ -26,7 +26,10 @@ export function initHud() {
   loop.append(loopValue);
   const loopBox = el('div', 'hud-box hud-loop-box');
   loopBox.append(loop, el('span', '', 'Miasto w obiegu'));
-  hud.append(day, time, points, streak, slots, loopBox, mute);
+  const logo = el('img', 'hud-logo');
+  logo.src = 'assets/img/brand/cee-ikona.png';
+  logo.alt = 'Centrum ElektroEkologii';
+  hud.append(logo, day, time, points, streak, slots, loopBox, mute);
 
   let pointer = null;
   addEventListener('pointerdown', (e) => { pointer = { x: e.clientX, y: e.clientY }; }, true);

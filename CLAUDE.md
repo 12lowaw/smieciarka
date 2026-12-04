@@ -260,3 +260,6 @@ Jeśli kod różni się od opisu wyżej, **ważniejszy jest kod**. Dopasuj się 
 - Łańcuch obiegu (`docs/zadania/09-lancuch-obiegu.md`): PSZOK tylko przyjmuje sprzęt (`state.depot`), sortownia = zakład przetwarzania po dniu. Przebieg: `miasto` → `transport` → `sortownia` → `transport` → `fabryka` → `koniecDnia`.
 - Nowe sceny `transport` i `fabryka` (screen), dane `js/data/recipes.js`, koszty `CONFIG.RECIPES`, styl `css/fabryka.css`.
 - **Runda 3 (`docs/zadania/10-elektrosmieciarka-demo.md`) – zastępuje opis śmieciarki-rywala, `networkDeliveries` i śmietników:** gracz prowadzi elektrośmieciarkę po PSZOK-ach i elektrokoszach (`js/city/bins.js`, `CONFIG.SPOTS`); baterie osobno (`state.batteries`); sortownia ma `mode: 'sort' | 'recycle'` (`state.toRecycle`). Demo: `?demo=<etap>` (`js/core/demo.js`). `js/city/truck.js` nie jest używany.
+- Słownictwo w grze jest urzędowe (`docs/zadania/11-slownictwo-i-wiedza.md`). Nowe: `js/ui/catalog.js`, `js/ui/quiz.js`, `css/wiedza.css`, pola `state.earned` (ranking) i `state.discovered`.
+- **Grupa docelowa wg regulaminu hackathonu: uczniowie szkół ponadpodstawowych (poniżej 19 lat)** – zastępuje wcześniejsze „10–15 lat”.
+- Logotypy w `assets/img/brand/` (ze strony centrumelektroekologii.pl), `js/ui/brand.js`, `css/marka.css`. Scenariusze dni: `TEXTS.scenario`, `CONFIG.SCENARIO_GOALS`.

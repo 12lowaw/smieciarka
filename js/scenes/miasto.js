@@ -28,21 +28,24 @@ function sidePanel(input) {
   const help = fold(TEXTS.city.helpTitle, ...TEXTS.city.help.map((line) => el('p', '', line)));
   help.classList.add('card', 'city-info');
   const event = el('div', 'city-event');
-  const end = button(TEXTS.city.finish, 'btn-primary city-end', finishDay);
-  panel.append(help, event, end, input.pad);
-  return { panel, event };
+  const actions = el('div', 'city-end');
+  const stop = button(TEXTS.city.pause, 'btn-ghost btn-small', () => {});
+  const finish = button(TEXTS.city.finish, 'btn-primary btn-small', () => {});
+  actions.append(stop, finish);
+  panel.append(help, event, actions, input.pad);
+  return { panel, event, stop, finish };
 }
 
 function build(root) {
   const input = createInput();
-  const { panel, event } = sidePanel(input);
+  const { panel, event, stop, finish } = sidePanel(input);
   const wrap = el('div', 'map-wrap');
   const map = renderMap();
   const shade = el('div', 'night');
   const timer = timers();
   const bins = createBins();
   const blocked = new Set();
-  const bus = createVehicle('ewaste_truck', '🚚', 'Elektrośmieciarka', find('E'));
+  const bus = createVehicle('ewaste_truck', '🚚', 'Pojazd zbiórki', find('E'));
   bus.node.classList.add('vehicle-bus');
   const arrow = el('div', 'bus-arrow', '➤');
   bus.node.append(arrow);
@@ -51,7 +54,7 @@ function build(root) {
   root.append(panel, wrap);
 
   return {
-    root, map, wrap, shade, input, timer, bins, blocked, bus, arrow, event,
+    root, map, wrap, shade, input, timer, bins, blocked, bus, arrow, event, stop, finish,
     now: 0, running: false, paused: false, busWait: 0, lastWarn: -Infinity, offs: [],
     residents: createResidents(map, blocked, timer),
   };
@@ -117,6 +120,49 @@ function frame(s) {
   draw(s);
 }
 
+function pause(s) {
+  if (!s.running || s.paused || isOverlayOpen()) return;
+  emit('game:pause');
+  const veil = el('div', 'veil');
+  const card = el('div', 'card info-card pop');
+  card.append(el('h2', '', TEXTS.city.paused), button(TEXTS.city.resume, 'btn-primary', () => { veil.remove(); emit('game:resume'); }));
+  veil.append(card);
+  s.root.append(veil);
+}
+
+// wcześniejszy koniec: reszta dnia mija bez nas, więc przepełnione punkty też się liczą
+function finishEarly(s) {
+  let lost = 0;
+  for (let left = CONFIG.DEMO ? 0 : state.timeLeft; left >= 1; left -= 1) {
+    s.now += 1;
+    lost += tickBins(s.bins, 1, s.now, hasBuilt('sensor'));
+  }
+  if (lost) recordLost(lost);
+  finishDay();
+}
+
+function bindPause(s) {
+  s.finish.addEventListener('click', () => finishEarly(s));
+  s.stop.addEventListener('click', () => { s.stop.blur(); pause(s); });
+  const key = (e) => { if (e.code === 'Escape') pause(s); };
+  const hidden = () => { if (document.hidden) pause(s); };
+  addEventListener('keydown', key);
+  addEventListener('visibilitychange', hidden);
+  s.offs.push(() => removeEventListener('keydown', key), () => removeEventListener('visibilitychange', hidden));
+}
+
+// karta z zadaniem dnia; po niej ewentualne wydarzenie
+function briefing(s, onDone) {
+  const day = TEXTS.scenario.days[Math.min(state.day, TEXTS.scenario.days.length) - 1];
+  const veil = el('div', 'veil briefing');
+  const card = el('div', 'card info-card pop');
+  card.append(el('small', '', `${TEXTS.scenario.heading} ${state.day}`), el('h2', '', day.title), el('p', '', day.story),
+    el('p', 'goal', `${TEXTS.scenario.goal} ${day.goal}`),
+    button(TEXTS.scenario.start, 'btn-primary', () => { veil.remove(); onDone(); }));
+  veil.append(card);
+  s.root.append(veil);
+}
+
 function startDay(s) {
   s.running = true;
   s.bins.forEach((b) => fillBin(b, s.now));
@@ -124,12 +170,15 @@ function startDay(s) {
   if (def) {
     applyEvent(s);
     s.event.textContent = `${def.emoji} ${def.title}`;
-    emit('game:pause');
-    showEventCard(s.root, s.timer, () => { if (!isOverlayOpen()) emit('game:resume'); });
   }
-  if (state.day === 1) {
-    TEXTS.intro.forEach((line, i) => s.timer.later(INTRO_DELAY + i * INTRO_GAP, () => say(line, 'happy')));
-  }
+  const resume = () => { if (!isOverlayOpen()) emit('game:resume'); };
+  const begin = () => {
+    if (def) showEventCard(s.root, s.timer, resume);
+    else resume();
+    if (state.day === 1) TEXTS.intro.forEach((line, i) => s.timer.later(INTRO_DELAY + i * INTRO_GAP, () => say(line, 'happy')));
+  };
+  emit('game:pause');
+  briefing(s, begin);
   draw(s);
 }
 
@@ -162,6 +211,7 @@ export default {
     scene = build(root);
     ['school', 'shop'].forEach((id) => setPointBuilt(scene.map, id, state.network[id]));
     listen(scene);
+    bindPause(scene);
     scene.loop = setInterval(() => frame(scene), STEP * 1000);
   },
   unmount() {

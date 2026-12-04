@@ -1,0 +1,18 @@
+/* Logotypy organizatora, zadanie dnia */
+.brand-header { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px; border-radius: 14px; background: #f4f1e0; color: var(--tekst); font-weight: 700; font-size: 11px; }
+.brand-cee { width: 220px; }
+.scene-start > .brand-header { position: absolute; left: 16px; top: 14px; z-index: 2; }
+.brand-organizer { position: absolute; right: 16px; top: 14px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 14px; background: #fff; font-weight: 700; }
+.brand-ee { width: 210px; }
+.scene-start .start-hero { margin-top: 82px; }
+.scene-start .start-hero h1 { font-size: 80px; }
+.scene-start .subtitle { margin: 8px 0 18px; font-size: 19px; }
+.scene-start .knowledge-buttons { margin-top: 12px; }
+.scene-start .law-box { margin-top: 8px; }
+.hud-logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; }
+.briefing .info-card { text-align: center; }
+.briefing .goal { font-weight: 800; background: #d6f7e9; border-radius: 12px; padding: 10px 14px; }
+.scenario-result { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; font-size: 14px; border-left: 8px solid var(--strata); flex: none; }
+.scenario-result.done { border-left-color: var(--obieg); }
+.facts ul { padding-left: 22px; font-weight: 700; line-height: 1.5; }
+.facts p { margin-top: 6px; font-size: 14px; }

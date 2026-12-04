@@ -7,7 +7,7 @@ const make = (list) => list.map(([id, c]) => newInstance(id, c));
 
 export function fillState(day) {
   Object.assign(state, {
-    day, points: 400, returned: 7, lost: 4, recoveredKg: 3.2, hazardous: 2, timeLeft: 90,
+    day, points: 400, earned: 520, discovered: { smartfon: true, laptop: true, bateria: true, router: true }, returned: 7, lost: 4, recoveredKg: 3.2, hazardous: 2, timeLeft: 90,
     cargo: make([['smartfon', 80], ['ladowarka', 70], ['tablet', 40]]),
     missionsAccepted: ['m1'],
     depot: make([['smartfon', 85], ['toster', 30], ['router', 90]]),
