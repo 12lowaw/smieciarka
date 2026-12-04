@@ -33,7 +33,7 @@ FAKTY (używaj WYŁĄCZNIE tych, nie wymyślaj liczb ani nowych statystyk):
 6. Świetlówki zawierają rtęć – są niebezpieczne, nie wolno ich tłuc ani wyrzucać do zmieszanych.
 7. Tradycyjną żarówkę z drucikiem można wyrzucić do odpadów zmieszanych. Żarówki LED i świetlówki to elektroodpady.
 8. Baterie litowo-jonowe zgniecione w śmieciarce lub sortowni mogą się zapalić.
-9. Przed oddaniem telefonu: zrób kopię zapasową, wyloguj się z kont, przywróć ustawienia fabryczne, wyjmij kartę SIM i kartę pamięci.
+9. Przed oddaniem telefonu: wyloguj się z kont, przywróć ustawienia fabryczne, wyjmij kartę SIM i kartę pamięci.
 10. Z odzyskanej miedzi powstają m.in. przewody i instalacje elektryczne, z tworzyw – obudowy i meble, a złoto, lit i kobalt wracają do elektroniki i baterii.
 11. Elektroodpady w zwykłym śmietniku niszczą się, a cenne surowce przepadają. Szkodliwe substancje mogą przedostać się do środowiska.
 12. Segregacja w Polsce: żółty – metale i tworzywa sztuczne, niebieski – papier, zielony – szkło, brązowy – bio, reszta – odpady zmieszane.

@@ -66,3 +66,52 @@ Gra jest zrobiona według specyfikacji. Poniższych zmian **nie ma w kodzie** �
 5. Linia zakładu przetwarzania – ok. 1,5–2 h.
 
 Czasy to szacunki.
+
+## 7. Nocna budowa z odzyskanych surowców (grupa 10–15 lat)
+
+**Pętla:** dzień = zbierasz i sortujesz → noc = budujesz z surowców → rano widać efekt w mieście.
+
+### Warianty
+| Wariant | Jak działa | Plusy / minusy | Czas (szacunek) |
+|---|---|---|---|
+| **A. Warsztat nocny (polecany)** | Nocne tło, karty z przepisami, klik „Zbuduj”, efekt od rana | Prosty, mieści się w demie; mało „zabawy rękami” | 1 h |
+| B. Składanie z klocków | Przeciągasz surowce na schemat przedmiotu | Więcej frajdy; nowa scena, dłuższa noc | 1,5–2 h |
+| C. Budowa na mapie | Sam wybierasz pole i stawiasz obiekt | Największy efekt; dotyka mapy i kilku właścicieli plików | 2–3 h |
+
+### Przepisy (liczby do sprawdzenia w grze, docelowo w CONFIG)
+| Budowla | Koszt | Efekt następnego dnia |
+|---|---|---|
+| Latarnia solarna | szkło 2, miedź 1 | rozświetla ulicę, kosze obok widać z liczbą sprzętu |
+| Bateria do Elektrobusa | lit 2, kobalt 1 | bus szybszy przez 1 dzień |
+| Ławka i plac zabaw | plastik 4 | mieszkańcy przynoszą +1 sprzęt do sieci |
+| Pojemnik na baterie | plastik 2, miedź 1 | bonus za strefę niebezpieczną |
+| Czujnik w koszu | miedź 2, złoto 1 | kosz daje znać, że ma elektroodpad |
+| Stacja naprawcza | miedź 2, plastik 2, szkło 1 | naprawa możliwa od niższego stanu sprzętu |
+
+### Żeby naprawa nie przegrywała z rozbiórką
+Rozbiórka daje surowce, więc naprawiony sprzęt też musi coś dawać w nocy: oddajesz go (np. laptop do szkoły) i dostajesz „serce miasta”, potrzebne do większych budowli.
+
+### Pod wiek 10–15
+- Przepis pokazany ikonami i licznikiem „masz 1/2”, bez długich opisów.
+- Jedna noc = 1–2 budowle, ok. 30 s.
+- Łatwiejszy dzień 1: wolniejszy spadek stanu sprzętu i wolniejsza śmieciarka.
+- Odznaki: „Łowca baterii”, „Mistrz napraw”, „Zero strat”.
+- Rozbiórka i baterie: dopisek, że w domu tego nie robimy; misje z dorosłym.
+
+### Dalsza rozbudowa
+- Album budowli i przedmiotów z ciekawostkami.
+- Wielki projekt klasy: park solarny składany z kilku gier na jednym komputerze.
+- Wybór mieszkańca: nocne zlecenie („szkoła prosi o 2 laptopy”).
+- Więcej dni i druga dzielnica odblokowana budowlami.
+
+### Technicznie (wariant A)
+- `config.js`: `RECIPES`; `state.js`: `built`, `spendMaterials()`; `texts.js`: nazwy i opisy.
+- `koniecDnia.js` + `ekrany.css`: sekcja nocnego warsztatu; efekty w plikach miasta i sortowni.
+- Uwaga: finał pokazuje `state.materials`. Po dodaniu wydawania trzeba osobno liczyć „odzyskane łącznie”.
+
+## 8. Centrum ElektroEkologii i bezpieczeństwo
+- **Centrum ElektroEkologii** to w grze miejsce, w którym fachowcy rozbierają sprzęt i odzyskują surowce. Nocna budowa korzysta z surowców, które stamtąd wracają.
+- **Zasada dla gracza:** w domu nie rozbieramy i nie naprawiamy sprzętu samodzielnie. Ryzyko: porażenie, skaleczenie, pożar baterii. Sprzęt oddajemy do punktu zbierania albo serwisu.
+- Do ustalenia: czy to nazwa tylko w grze, czy prawdziwe miejsce. Opis prawdziwego miejsca tylko ze sprawdzonego źródła.
+- Na razie **nie dodajemy nowych elektroodpadów**.
+- Kopia zapasowa została usunięta z kroków kasowania danych.

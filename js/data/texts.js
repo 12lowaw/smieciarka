@@ -8,6 +8,7 @@ export const TEXTS = {
       '🗑️ W śmietniku klikaj sprzęt ze znakiem przekreślonego kosza.',
       '🏭 Z ładunkiem wracaj na PSZOK.',
       '🔧 W sortowni naprawiaj albo rozkładaj na surowce.',
+      '⚠️ W domu nie rozbieraj sprzętu sam – to robota fachowców.',
       '🏫 Za punkty buduj sieć punktów zbierania.',
     ],
     classMode: 'Zagrajcie całą klasą i porównajcie wyniki na tym komputerze. Potem zorganizujcie prawdziwą zbiórkę elektroodpadów w szkole. Uczy to odpowiedzialności, współpracy i szacunku dla cudzych danych.',
@@ -21,9 +22,12 @@ export const TEXTS = {
   hints: {
     bin: 'Klikaj tylko rzeczy ze znakiem przekreślonego kosza.',
     sortRepair: 'Sprawny sprzęt naprawiamy, ale najpierw kasujemy cudze dane.',
-    sortDismantle: 'Zniszczony sprzęt rozkładamy, surowce do właściwych pojemników.',
+    sortDismantle: 'Zniszczony sprzęt trafia do Centrum ElektroEkologii na rozbiórkę. Surowce do właściwych pojemników.',
     hazard: 'Baterie i świetlówki w całości do strefy niebezpiecznej.',
     network: 'Dzięki punktom zbierania ludzie oddają sprzęt, zamiast wyrzucać.',
+  },
+  safety: {
+    noDiy: '⚠️ Rozbiórkę robią fachowcy w Centrum ElektroEkologii. W domu nie rozbieraj i nie naprawiaj sprzętu samodzielnie.',
   },
   reactions: {
     goodPick: ['Dobre oko! To elektroodpad.', 'Mamy go. Surowce uratowane.', 'Świetnie, ląduje w busie.'],
@@ -57,7 +61,7 @@ export const TEXTS = {
     { id: 'm1', title: 'Znajdź przekreślony kosz', desc: 'Znajdź w domu urządzenie z tym znakiem i pokaż je domownikom.' },
     { id: 'm2', title: 'Gdzie jest PSZOK?', desc: 'Sprawdź z domownikami, gdzie jest najbliższy PSZOK lub punkt zbierania.' },
     { id: 'm3', title: 'Policz stare ładowarki', desc: 'Policz nieużywane ładowarki w szufladzie. Zapytaj, które można oddać.' },
-    { id: 'm4', title: 'Czysty stary telefon', desc: 'Z rodzicem: kopia zapasowa, wylogowanie, reset i wyjęcie kart.' },
+    { id: 'm4', title: 'Czysty stary telefon', desc: 'Z rodzicem: wylogowanie, reset i wyjęcie kart.' },
     { id: 'm5', title: 'Zapytaj w sklepie', desc: 'Przy okazji zakupów z dorosłym zapytaj, czy sklep przyjmie stary sprzęt.' },
     { id: 'm6', title: 'Lista na zbiórkę', desc: 'Zróbcie w klasie listę sprzętu, który można przynieść na szkolną zbiórkę.' },
     { id: 'm7', title: 'Żarówkowy detektyw', desc: 'Bez wykręcania sprawdź na opakowaniach w domu, które żarówki to LED.' },
@@ -65,19 +69,16 @@ export const TEXTS = {
   ],
   dataWipe: {
     phone: [
-      { label: 'Zrób kopię zapasową', hint: 'Najpierw zabezpiecz to, co ważne.' },
       { label: 'Wyloguj się z kont', hint: 'Zanim zresetujesz, odłącz konta.' },
       { label: 'Przywróć ustawienia fabryczne', hint: 'Teraz czas wyczyścić urządzenie.' },
       { label: 'Wyjmij kartę SIM i kartę pamięci', hint: 'Na koniec sprawdź karty w środku.' },
     ],
     router: [
-      { label: 'Zapisz ustawienia', hint: 'Zanim coś usuniesz, zanotuj ustawienia.' },
       { label: 'Przywróć ustawienia fabryczne', hint: 'Stary router musi zapomnieć twoją sieć.' },
       { label: 'Zmień hasło Wi-Fi w nowym routerze', hint: 'Nowy sprzęt, nowe hasło – na końcu.' },
     ],
     storage: [
-      { label: 'Skopiuj pliki', hint: 'Najpierw uratuj to, co potrzebne.' },
-      { label: 'Usuń pliki', hint: 'Kopia gotowa? Teraz kasowanie.' },
+      { label: 'Usuń pliki', hint: 'Najpierw usuń to, co jest na nośniku.' },
       { label: 'Sformatuj nośnik', hint: 'Samo usunięcie to za mało.' },
     ],
     progress: ['Wylogowywanie z kont…', 'Usuwanie zdjęć…', 'Przywracanie ustawień fabrycznych…', '100%'],

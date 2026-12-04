@@ -81,7 +81,10 @@ export function dismantlePanel({ def, targets, timer, onMaterial, onBattery, onD
     tray.append(chip);
   });
 
-  panel.append(el('p', 'tray-hint', 'Kliknij żeton, potem pojemnik (albo przeciągnij).'), tray);
+  panel.append(
+    el('p', 'tray-hint', TEXTS.safety.noDiy),
+    el('p', 'tray-hint', 'Kliknij żeton, potem pojemnik (albo przeciągnij).'), tray,
+  );
   const api = { node: panel, drop, active: true };
   return api;
 }

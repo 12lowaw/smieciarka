@@ -16,7 +16,7 @@ export const PRODUCTS = {
 const ITEMS_EWASTE = [
   { id: 'smartfon', name: 'Stary smartfon', emoji: '📱', ewaste: true, hazardous: false, repairable: true, hasData: true, dataKind: 'phone', containsBattery: true, weightKg: 0.2, rarity: 'common',
     materials: ['copper','gold','lithium','cobalt','glass','plastic'], products: ['electronics','wiring','casings'],
-    desc: 'Ma dane i baterię – najpierw kopia i reset, potem dalej.',
+    desc: 'Ma dane i baterię – najpierw wylogowanie i reset, potem dalej.',
     fact: 'W tonie zużytych telefonów jest więcej złota niż w tonie rudy złota.' },
   { id: 'laptop', name: 'Stary laptop', emoji: '💻', ewaste: true, hazardous: false, repairable: true, hasData: true, dataKind: 'phone', containsBattery: true, weightKg: 2.0, rarity: 'common',
     materials: ['copper','gold','lithium','cobalt','glass','plastic'], products: ['electronics','casings','furniture'],
