@@ -25,7 +25,7 @@
 - **Jasność:** jedno zdanie: „Zbierasz sprzęt, rozkładasz go jak w zakładzie i zamykasz obieg”.
 
 ## Wykorzystanie AI (obowiązkowa informacja, §1 ust. 8 lit. b)
-Claude Code: kod, teksty, proste ikony SVG, research strony i regulaminu, testy przebiegu.
+Claude Code: kod, teksty, proste ikony SVG, znak gry, muzyka (melodie) i efekty, research strony i regulaminu, testy przebiegu.
 **Uzupełnijcie** inne narzędzia, jeśli ich używaliście, i opiszcie, co było Waszym pomysłem.
 
 ## Sprawdźcie przed wyjściem na scenę
