@@ -3,7 +3,7 @@ import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { state, newInstance, takeDepot, resetGame } from './state.js';
 import { showScreen, openOverlay } from './scenes.js';
-import { beginDay, openBatteries, openPlant, goFactory } from './flow.js';
+import { beginDay, openPlant, goBatteries, goFactory } from './flow.js';
 import { fillState } from './mock.js';
 import { act, pause, currentStage, resetRoute } from './demoPilot.js';
 import { el } from './assets.js';
@@ -33,7 +33,7 @@ const JUMPS = {
   miasto: () => beginDay(),
   zbieranie: () => { beginDay(); document.querySelector('.briefing button')?.click?.(); openOverlay('smietnik', { binId: 0, type: 'pszok', items: pszok() }); },
   zaklad: () => under('plant', openPlant, takeDepot()),
-  baterie: () => under('battery', openBatteries, state.batteries.splice(0)),
+  baterie: goBatteries,
   fabryka: goFactory,
   dzien: () => showScreen('koniecDnia'),
   final: () => showScreen('final'),

@@ -1,7 +1,7 @@
 # Elektrobus – gra o zużytym sprzęcie elektrycznym i elektronicznym
 
 Prototyp konkursowy na **V ElektroEkologiczny Hackathon** (Centrum ElektroEkologii).
-Gra przeglądarkowa dla uczniów szkół ponadpodstawowych o tym, gdzie oddać elektroodpady i co się z nimi dzieje.
+Gra przeglądarkowa dla dzieci i młodzieży 10–15 lat o tym, gdzie oddać elektroodpady i co się z nimi dzieje.
 
 ## Zagraj
 - Gra: [index.html](https://12lowaw.github.io/smieciarka/)
@@ -16,8 +16,8 @@ Adresy działają po włączeniu GitHub Pages (opis niżej).
 | Zadanie dnia | Czyta scenariusz i cel |
 | Miasto | Prowadzi śmieciarkę na elektroodpady po PSZOK-ach, pojemnikach na sprzęt i na baterie |
 | Zakład | Pełną pakę zostawia na zakładzie przetwarzania |
-| Zakład przetwarzania | Demontaż ręczny, rozdrabniarka, separacja frakcji; świetlówki na osobnej linii |
-| Zakład recyklingu baterii | Rozdział baterii według rodzaju i linia dla każdego rodzaju |
+| Zakład przetwarzania | Wyjmuje ważne części i włącza rozdrabniarkę; świetlówki mają osobną maszynę |
+| Specjalny zakład baterii | Baterie jadą tam osobno; gracz widzi, co zostanie odzyskane |
 | Fabryka | Buduje z odzyskanych surowców według receptur |
 | Koniec dnia | Wynik, cel dnia, nowe punkty zbierania, ulepszenia pojazdu |
 
@@ -26,11 +26,11 @@ Gra trwa 3 dni. Na finale: wynik „miasto w obiegu”, odznaki, quiz, katalog s
 ## Jak przetwarzamy sprzęt (model w grze, uproszczony)
 1. **Demontaż ręczny:** wyjęcie m.in. baterii, płytek drukowanych, dużych ekranów LCD, zewnętrznych przewodów i większych kondensatorów. Taką listę elementów do usunięcia zawiera [załącznik VII dyrektywy 2012/19/UE](https://www.legislation.gov.uk/eudr/2012/19/annex/VII/adopted).
 2. **Dalej osobnymi drogami:** płytki do huty i rafinacji (miedź, złoto, srebro), ekrany, przewody i kondensatory do wyspecjalizowanych instalacji.
-3. **Rozdrabnianie i separacja:** magnetyczna (stal), wiroprądowa (aluminium, miedź), gęstościowa (tworzywa), optyczna (szkło).
-4. **Świetlówki:** szczelna instalacja z odzyskiem rtęci.
-5. **Baterie:** litowo-jonowe (rozładowanie, mielenie, czarna masa, hydrometalurgia), alkaliczne (stal, cynk, mangan), guzikowe.
+3. **Rozdrabniarka:** mieli resztę i oddaje surowce (w prawdziwych zakładach rozdzielają je kolejne urządzenia; w grze to jeden krok).
+4. **Świetlówki:** osobna, szczelna instalacja, bo zawierają rtęć.
+5. **Baterie:** jadą do specjalnego zakładu.
 
-Które frakcje i surowce daje dany przedmiot, to nasze przybliżenie (`js/data/processing.js`). Zakłady stosują różne technologie.
+Jakie surowce daje dany przedmiot, to nasze przybliżenie (`js/data/processing.js`). Zakłady stosują różne technologie.
 
 ## Sterowanie
 | Akcja | Jak |
@@ -74,7 +74,7 @@ Przyciski 🎵 i 🔊 wyłączają osobno muzykę i efekty. Dźwięk rusza po pi
 Na dole opis bieżącego etapu; w każdej chwili można klikać samodzielnie. Czas dnia w demo stoi.
 
 ## Odznaki
-Zero strat · Odzysk metali · Łowca baterii · Budowniczy obiegu · Wszystkie zadania · Znawca sprzętu.
+Zero strat · Łowca metali · Łowca baterii · Budowniczy obiegu · Wszystkie zadania · Znawca sprzętu.
 
 ## Uruchomienie lokalne
 ```bash
@@ -96,7 +96,7 @@ Nie wybierajcie folderu `/docs` jako źródła: wtedy opublikuje się sama dokum
 | `?demo=start` | prowadzony pokaz z autopilotem |
 | `?szybko=1` | dzień trwa 30 s |
 | `?scena=miasto&dzien=2&event=remont` | wydarzenia: `wystawka`, `remont`, `zbiorka` |
-| `?scena=sortownia`, `?scena=sortownia&tryb=baterie` | zakład przetwarzania i zakład baterii |
+| `?scena=sortownia` | zakład przetwarzania |
 | `?scena=transport`, `?scena=fabryka` | przejazd i fabryka |
 | `?scena=koniecDnia&dzien=2`, `?scena=final` | ekrany |
 

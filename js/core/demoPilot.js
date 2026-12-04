@@ -27,7 +27,7 @@ const byText = (sel, text) => $$(sel).find((n) => n.textContent.includes(text));
 // na którym etapie pokazu jesteśmy
 export function currentStage() {
   if ($('.bin-window')) return 'zbieranie';
-  if ($('.sort-window')) return $('.sort-window.mode-battery') ? 'baterie' : 'zaklad';
+  if ($('.sort-window')) return 'zaklad';
   const screen = $('#stage').dataset.screen;
   if (screen === 'transport') {
     const title = $('.transport-card h2')?.textContent;

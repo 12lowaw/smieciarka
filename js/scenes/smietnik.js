@@ -129,7 +129,6 @@ export default {
     const law = fold(TEXTS.law.title, el('p', '', TEXTS.law.rule));
     law.classList.add('law-note');
     foot.append(law);
-    if (CONFIG.DEMO) foot.append(button('⚡ Zbierz wszystko', 'btn-ghost', () => [...inside.querySelectorAll('.sticker')].forEach((n) => n.click())));
     foot.append(button('Odjeżdżam ➜', 'btn-primary', leave));
     box.append(head, inside, foot);
     root.append(box);

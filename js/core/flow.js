@@ -1,7 +1,8 @@
 // Przebieg gry: start → dni → koniec dnia → finał
 import { CONFIG } from '../data/config.js';
 import { emit, on } from './events.js';
-import { state, resetDay, resetGame, takeCargo, takeDepot } from './state.js';
+import { state, resetDay, resetGame, takeCargo, takeDepot, addMaterial, addPoints, recordBattery, batteryPoints } from './state.js';
+import { batteryYield } from '../data/processing.js';
 import { showScreen, openOverlay, closeOverlay, isOverlayOpen } from './scenes.js';
 import { pick } from './assets.js';
 
@@ -47,8 +48,8 @@ function afterOverlay(fn) {
   const off = on('overlay:closed', () => { off(); afterOverlay(fn); });
 }
 
-// Noc: zakład przetwarzania → zakład recyklingu baterii → fabryka → podsumowanie
-const drive = (leg, count, onDone) => showScreen('transport', { leg, count, onDone });
+// Noc: zakład przetwarzania → specjalny zakład baterii → fabryka → podsumowanie
+const drive = (leg, params) => showScreen('transport', { leg, ...params });
 
 function whenClosed(fn) {
   const off = on('overlay:closed', ({ id }) => {
@@ -58,28 +59,32 @@ function whenClosed(fn) {
   });
 }
 
-export function goFactory() { drive('factory', 0, () => showScreen('fabryka')); }
+export function goFactory() { drive('factory', { onDone: () => showScreen('fabryka') }); }
 
-export function openBatteries(items) {
-  whenClosed(goFactory);
-  openOverlay('sortownia', { items, mode: 'battery' });
+// specjalny zakład sam zajmuje się bateriami i oddaje surowce
+function deliverBatteries(list) {
+  batteryYield(list).forEach(addMaterial);
+  list.forEach((instance) => {
+    addPoints(batteryPoints(), 'battery');
+    recordBattery(instance);
+  });
 }
 
 export function goBatteries() {
   const list = state.batteries.splice(0);
   if (!list.length) { goFactory(); return; }
-  drive('battery', list.length, () => openBatteries(list));
+  drive('battery', { count: list.length, recovered: batteryYield(list), onDone: () => { deliverBatteries(list); goFactory(); } });
 }
 
 export function openPlant(items) {
   whenClosed(goBatteries);
-  openOverlay('sortownia', { items, mode: 'recycle' });
+  openOverlay('sortownia', { items });
 }
 
 export function goPlant() {
   const items = takeDepot();
   if (!items.length) { goBatteries(); return; }
-  drive('plant', items.length, () => openPlant(items));
+  drive('plant', { count: items.length, onDone: () => openPlant(items) });
 }
 
 export function finishDay() {

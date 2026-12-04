@@ -1,4 +1,4 @@
-// Tryb testowy: ?scena=smietnik|sortownia (&tryb=baterie)|transport|fabryka|koniecDnia|final|miasto (&dzien=2, &event=remont)
+// Tryb testowy: ?scena=smietnik|sortownia|transport|fabryka|koniecDnia|final|miasto (&dzien=2, &event=remont)
 import { state, newInstance } from './state.js';
 import { showScreen, openOverlay } from './scenes.js';
 import { beginDay } from './flow.js';
@@ -34,10 +34,7 @@ export function runMockIfRequested() {
     });
   } else if (scene === 'sortownia') {
     openOverlay('sortownia', {
-      mode: params.get('tryb') === 'baterie' ? 'battery' : 'recycle',
-      items: params.get('tryb') === 'baterie'
-        ? make([['bateria', 90], ['powerbank', 80], ['bateria_guzikowa', 90]])
-        : make([['smartfon', 85], ['laptop', 90], ['swietlowka', 75], ['radio', 40], ['kable', 90]]),
+      items: make([['smartfon', 85], ['laptop', 90], ['swietlowka', 75], ['radio', 40], ['kable', 90]]),
     });
   } else if (scene === 'transport') {
     showScreen('transport', { leg: { baterie: 'battery', fabryka: 'factory' }[params.get('etap')] || 'plant', count: 6, onDone: () => showScreen('fabryka') });

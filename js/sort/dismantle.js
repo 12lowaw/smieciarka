@@ -1,20 +1,22 @@
-// Demontaż w zakładzie: usuwanie elementów → rozdrabnianie → separacja (świetlówki mają własną linię)
+// Rozkładanie w zakładzie: wyjmujesz ważne części, a reszta idzie do rozdrabniarki
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
-import { MATERIALS } from '../data/items.js';
-import { DEVICES, PART_TARGET, PART_YIELD, FRACTION_TARGET, LAMP_IDS, LAMP_YIELD, chemistryOf } from '../data/processing.js';
+import { DEVICES, PART_TARGET, PART_YIELD, LAMP_IDS, LAMP_YIELD, chemistryOf } from '../data/processing.js';
 import { scoreDecision, addMaterial, addBattery } from '../core/state.js';
-import { el, button, materialImg } from '../core/assets.js';
+import { el, button } from '../core/assets.js';
 import { play } from '../core/sfx.js';
-import { matchPhase, stepPhase, say } from './phases.js';
+import { matchPhase } from './phases.js';
 
 const BETWEEN_MS = 500;
-const SHRED_MS = 1500;
+const MACHINE_MS = 1500;
 
-const targetList = (texts) => Object.entries(texts).map(([id, t]) => ({ id, ...t }));
+function give(ctx, id) {
+  addMaterial(id);
+  ctx.gain(id);
+}
 
-// ctx: { def, timer, gain(materialId), onBattery(), onDone() }
-function frame(ctx, names) {
+// pasek etapów i miejsce na zadanie
+function frame(names) {
   const node = el('div', 'dismantle');
   const bar = el('ol', 'phase-bar');
   bar.append(...names.map((n) => el('li', '', n)));
@@ -27,9 +29,21 @@ function frame(ctx, names) {
   return { node, show };
 }
 
-function give(ctx, id) {
-  addMaterial(id);
-  ctx.gain(id);
+// jeden duży przycisk uruchamiający maszynę; po chwili wypadają z niej surowce
+function machine(ctx, { icon, info, label, yields }) {
+  const box = el('div', 'phase shred pop');
+  const run = button(label, 'btn-primary btn-big shred-button', () => {
+    run.disabled = true;
+    box.classList.add('running');
+    play('machine');
+    ctx.timer.later(MACHINE_MS, () => {
+      yields.forEach((id) => give(ctx, id));
+      play('clink');
+      ctx.onDone();
+    });
+  });
+  box.append(el('div', 'shred-teeth', icon), el('p', 'tray-hint', info), run);
+  return box;
 }
 
 function removePart(ctx, data, part) {
@@ -45,56 +59,24 @@ function partsPhase(ctx, data, onDone) {
     chips: data.parts.map((part) => ({
       part, to: PART_TARGET[part], label: t.parts[part].label, icon: () => el('span', 'chip-icon', t.parts[part].icon),
     })),
-    targets: targetList(t.targets),
+    targets: Object.entries(t.targets).map(([id, target]) => ({ id, ...target })),
     onGood: (chip) => removePart(ctx, data, chip.part),
     onDone: () => ctx.timer.later(BETWEEN_MS, onDone),
   });
 }
 
-function shredPhase(ctx, onDone) {
-  const box = el('div', 'phase shred pop');
-  const run = button(TEXTS.process.shred, 'btn-primary btn-big shred-button', () => {
-    run.disabled = true;
-    box.classList.add('running');
-    play('machine');
-    ctx.timer.later(SHRED_MS, onDone);
-  });
-  box.append(el('div', 'shred-teeth', '⚙️⚙️⚙️'), el('p', 'tray-hint', TEXTS.process.shredInfo), run);
-  return box;
-}
-
-function separatePhase(ctx, data, onDone) {
-  return matchPhase({
-    chips: data.fractions.map((id) => ({
-      id, to: FRACTION_TARGET[id], label: MATERIALS[id].name, icon: () => materialImg(id, MATERIALS[id], 'chip-img'),
-    })),
-    targets: targetList(TEXTS.process.separators),
-    onGood: (chip) => { give(ctx, chip.id); scoreDecision(true, CONFIG.POINTS.materialOk, 'fraction'); play('clink'); },
-    onDone: () => ctx.timer.later(BETWEEN_MS, onDone),
-  });
-}
-
-function lampLine(ctx) {
-  const t = TEXTS.process.lamp;
-  const { node, show } = frame(ctx, [t.title]);
-  show(0, stepPhase({
-    steps: t.steps,
-    onDone: () => {
-      LAMP_YIELD.forEach((id) => give(ctx, id));
-      say(t.done, 'happy');
-      ctx.timer.later(BETWEEN_MS * 2, ctx.onDone);
-    },
-  }));
-  node.append(el('p', 'tray-hint', t.info));
-  return node;
-}
-
 export function dismantlePanel(ctx) {
-  if (LAMP_IDS.includes(ctx.def.id)) return lampLine(ctx);
+  const t = TEXTS.process;
+  if (LAMP_IDS.includes(ctx.def.id)) {
+    const { node, show } = frame([t.lamp.title]);
+    show(0, machine(ctx, { icon: '💡', info: t.lamp.info, label: t.lamp.button, yields: LAMP_YIELD }));
+    return node;
+  }
   const data = DEVICES[ctx.def.id];
-  const { node, show } = frame(ctx, TEXTS.process.phases);
-  const separate = () => show(2, separatePhase(ctx, data, ctx.onDone));
-  const shred = () => (data.fractions.length ? show(1, shredPhase(ctx, separate)) : ctx.onDone());
+  const { node, show } = frame(t.phases);
+  const shred = () => (data.fractions.length
+    ? show(1, machine(ctx, { icon: '⚙️⚙️⚙️', info: t.shredInfo, label: t.shred, yields: data.fractions }))
+    : ctx.onDone());
   if (data.parts.length) show(0, partsPhase(ctx, data, shred));
   else shred();
   node.append(el('p', 'tray-hint', TEXTS.safety.noDiy));

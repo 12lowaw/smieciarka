@@ -267,4 +267,4 @@ Jeśli kod różni się od opisu wyżej, **ważniejszy jest kod**. Dopasuj się 
 - Dźwięk: `js/core/audio.js`, `sfx.js` (efekty), `music.js` (muzyka), `js/ui/sound.js` (zdarzenia, przyciski) – wszystko z WebAudio, bez plików.
 - Demo: `js/core/demo.js` (pasek z opisem) + `js/core/demoPilot.js` (autopilot klika prawdziwe przyciski); w demo zegar dnia stoi.
 - **Runda 4 – zastępuje wszystko o sortowni, naprawie, kasowaniu danych i „strefie niebezpiecznej”:** przebieg `miasto` → `transport` → `sortownia` mode `recycle` (zakład przetwarzania) → `transport` → `sortownia` mode `battery` (zakład recyklingu baterii) → `transport` → `fabryka`. Id sceny `sortownia` zostało. Proces: `js/data/processing.js`, `js/sort/phases.js`, `dismantle.js`, `batteryLine.js`. ItemDef nie ma już `hazardous`, `repairable`, `hasData`, `containsBattery`, `materials`. 12 surowców w `MATERIALS`. Pojazd prowadzi gracz (klawisz trzymany).
-
+- **Runda 5:** bez etapu separacji i bez mini-gry z bateriami (`batteryLine.js` usunięty): części → rozdrabniarka, baterie tylko jadą na specjalny zakład (surowce wpadają same). Brak przycisków „zrób to za mnie”. Grupa wg zespołu: 10–15 lat, język prosty.

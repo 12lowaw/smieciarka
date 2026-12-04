@@ -1,15 +1,12 @@
 // Jak zakład przetwarza sprzęt (uproszczony model procesu).
-// Najpierw demontaż: elementy, które trzeba usunąć przed rozdrabnianiem (zał. VII dyrektywy 2012/19/UE),
-// potem rozdrabnianie i separacja frakcji. Nazwy i opisy są w texts.js (TEXTS.process).
+// Najpierw wyjmuje się części, które trzeba usunąć (zał. VII dyrektywy 2012/19/UE),
+// reszta trafia do rozdrabniarki, a z niej wychodzą surowce (fractions). Opisy: TEXTS.process.
 
 // dokąd trafia wyjęty element
 export const PART_TARGET = { battery: 'batteryPlant', pcb: 'smelter', lcd: 'screenLine', cable: 'cableLine', capacitor: 'capacitorPlant' };
 
 // co odzyskuje wyspecjalizowana instalacja (płytki: zależnie od urządzenia, pole pcb niżej)
 export const PART_YIELD = { battery: [], lcd: ['glass'], cable: ['copper', 'plastic'], capacitor: [] };
-
-// który separator wyciąga którą frakcję
-export const FRACTION_TARGET = { steel: 'magnet', aluminium: 'eddy', copper: 'eddy', plastic: 'density', glass: 'optical' };
 
 const PRECIOUS = ['copper', 'gold', 'silver'];     // płytki telefonów i komputerów
 const SIMPLE = ['copper', 'silver'];               // proste płytki
@@ -56,7 +53,7 @@ export const DEVICES = {
 export const LAMP_IDS = ['swietlowka', 'swietlowka_liniowa'];
 export const LAMP_YIELD = ['aluminium', 'glass'];
 
-// rodzaj chemiczny ogniwa: dla baterii ze zbiórki i dla wyjętych ze sprzętu
+// rodzaj baterii decyduje, co odzyska specjalny zakład (gracz niczego tu nie rozdziela)
 export const CHEMISTRY = {
   bateria: 'alkaline', powerbank: 'liion', spuchnieta_bateria: 'liion', bateria_guzikowa: 'button',
   pilot: 'alkaline', zabawka: 'alkaline', budzik: 'alkaline', latarka: 'alkaline', kalkulator: 'button',
@@ -68,3 +65,6 @@ export const CHEMISTRY_YIELD = {
   alkaline: ['steel', 'zinc', 'manganese'],
   button: ['steel', 'manganese', 'lithium'],
 };
+
+// wszystko, co specjalny zakład odzyska z podanych baterii
+export const batteryYield = (list) => list.flatMap((i) => CHEMISTRY_YIELD[i.chem || chemistryOf(i.id)]);
