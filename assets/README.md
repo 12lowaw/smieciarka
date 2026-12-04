@@ -17,6 +17,11 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 | `pszok.svg` | PSZOK | 🏭 |
 | `school.svg` | szkoła | 🏫 |
 | `shop.svg` | sklep z elektroniką | 🏪 |
+| `ewaste_truck.svg` | ciężarówka na elektroodpady (z góry, w prawo) | 🚚 |
+| `plant.svg` | zakład przetwarzania | 🏭 |
+| `factory.svg` | fabryka | 🏗️ |
+| `battery_bin.svg` | pojemnik na baterie | 🔋 |
+| `ewaste_bin.svg` | pojemnik na elektroodpady | ♻️ |
 
 ## `img/characters/`
 
@@ -25,6 +30,7 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 | `volta.svg` | Volta neutralna |
 | `volta-happy.svg` | Volta wesoła |
 | `volta-worried.svg` | Volta zmartwiona |
+| `worker.svg` | pracownik fabryki |
 
 ## `img/materials/`
 
@@ -33,6 +39,8 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 ## `img/products/`
 
 `wiring.svg`, `electronics.svg`, `casings.svg`, `furniture.svg`, `reuse.svg`
+
+Budowle z fabryki: `lamp.svg`, `bus_battery.svg`, `bench.svg`, `battery_box.svg`, `sensor.svg`, `blocks.svg`
 
 ## `img/` (opcjonalnie)
 

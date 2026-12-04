@@ -2,7 +2,7 @@
 import { CONFIG } from '../data/config.js';
 import { ITEMS } from '../data/items.js';
 import { emit, on } from './events.js';
-import { state, resetDay, resetGame, takeCargo, newInstance } from './state.js';
+import { state, resetDay, resetGame, takeCargo, takeDepot, hasBuilt, newInstance } from './state.js';
 import { showScreen, openOverlay, closeOverlay, isOverlayOpen } from './scenes.js';
 import { pick, randInt } from './assets.js';
 
@@ -50,7 +50,8 @@ export function networkDeliveries() {
     .filter(([id]) => state.network[id])
     .flatMap(([id, point]) => {
       const double = id === 'school' && state.event === 'zbiorka';
-      const count = point.itemsPerDay * (double ? CONFIG.ZBIORKA_FACTOR : 1);
+      const bench = id === 'pszok' && hasBuilt('bench') ? CONFIG.BENCH_EXTRA_ITEMS : 0;
+      const count = point.itemsPerDay * (double ? CONFIG.ZBIORKA_FACTOR : 1) + bench;
       return Array.from({ length: count }, () => newInstance(pick(ewaste).id, randInt(...CONFIG.NETWORK_CONDITION)));
     });
 }
@@ -60,19 +61,32 @@ function afterOverlay(fn) {
   const off = on('overlay:closed', () => { off(); afterOverlay(fn); });
 }
 
+// Noc: PSZOK → ciężarówka → zakład przetwarzania → ciężarówka → fabryka → podsumowanie
+const toFactory = () => showScreen('transport', { leg: 'factory', onDone: () => showScreen('fabryka') });
+
+function toPlant(items, fromNetwork) {
+  showScreen('transport', {
+    leg: 'plant',
+    count: items.length,
+    onDone: () => {
+      const off = on('overlay:closed', ({ id }) => {
+        if (id !== 'sortownia') return;
+        off();
+        toFactory();
+      });
+      openOverlay('sortownia', { items, source: 'endOfDay', fromNetwork });
+    },
+  });
+}
+
 export function finishDay() {
   clock.running = false;
   state.timeLeft = 0;
   emit('day:end', { day: state.day });
   afterOverlay(() => {
     const delivered = networkDeliveries();
-    const items = [...takeCargo(), ...delivered];
-    if (!items.length) { showScreen('koniecDnia'); return; }
-    const off = on('overlay:closed', ({ id }) => {
-      if (id !== 'sortownia') return;
-      off();
-      showScreen('koniecDnia');
-    });
-    openOverlay('sortownia', { items, source: 'endOfDay', fromNetwork: delivered.length });
+    const items = [...takeDepot(), ...takeCargo(), ...delivered];
+    if (items.length) toPlant(items, delivered.length);
+    else showScreen('fabryka');
   });
 }

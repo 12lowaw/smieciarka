@@ -2,7 +2,7 @@
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { MATERIALS, getItem } from '../data/items.js';
-import { state, scoreDecision, recordReturned, addHazardous } from '../core/state.js';
+import { state, scoreDecision, recordReturned, addHazardous, hazardPoints } from '../core/state.js';
 import { emit } from '../core/events.js';
 import { closeOverlay } from '../core/scenes.js';
 import { el, button, itemImg, materialImg, pick, rand, timers } from '../core/assets.js';
@@ -108,7 +108,7 @@ function toHazard(instance, def, card) {
     return;
   }
   view.busy = true;
-  scoreDecision(true, CONFIG.POINTS.hazardOk, 'hazardOk');
+  scoreDecision(true, hazardPoints(), 'hazardOk');
   addHazardous();
   recordReturned(instance, 'hazard', []);
   view.session.hazard += 1;
@@ -198,7 +198,7 @@ function materialChips() {
 function summary() {
   const { repaired: fixed, dismantled, hazard } = view.session;
   const box = el('article', 'card summary pop');
-  const label = view.source === 'endOfDay' ? 'Podsumowanie dnia ➜' : 'Wracam na trasę ➜';
+  const label = view.source === 'endOfDay' ? TEXTS.plant.send : 'Wracam na trasę ➜';
   box.append(
     el('h3', '', 'Gotowe!'),
     el('p', 'summary-line', `♻️ Wraca do użytku: ${fixed}`),
@@ -230,10 +230,10 @@ export default {
     const box = el('section', 'card sort-window pop');
     const head = el('header', 'window-head');
     view.progress = el('span', 'badge');
-    head.append(el('h2', '', 'Sortownia'));
+    head.append(el('h2', '', TEXTS.plant.title));
     if (source === 'endOfDay') {
       const sent = fromNetwork ?? items.length;
-      head.append(el('span', 'delivery', `Mieszkańcy oddali dziś ${sent} sprzętów przez sieć punktów!`));
+      head.append(el('span', 'delivery', `W tym od mieszkańców: ${sent}`));
     }
     head.append(view.progress);
     const belt = el('div', 'belt');

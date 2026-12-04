@@ -10,6 +10,8 @@ import smietnik from './scenes/smietnik.js';
 import sortownia from './scenes/sortownia.js';
 import koniecDnia from './scenes/koniecDnia.js';
 import final from './scenes/final.js';
+import transport from './scenes/transport.js';
+import fabryka from './scenes/fabryka.js';
 import { initHud } from './ui/hud.js';
 import { initDialog } from './ui/dialog.js';
 
@@ -21,7 +23,7 @@ function fitStage() {
   stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
 }
 
-[start, miasto, smietnik, sortownia, koniecDnia, final].forEach(registerScene);
+[start, miasto, smietnik, sortownia, transport, fabryka, koniecDnia, final].forEach(registerScene);
 initHud();
 initDialog();
 fitStage();

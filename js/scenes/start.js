@@ -44,7 +44,10 @@ export default {
       button('❓ Jak grać', 'btn-ghost', () => root.append(howTo())),
       button('🏫 Tryb klasowy', 'btn-ghost', () => root.append(classMode())),
     );
-    hero.append(el('h1', '', TEXTS.start.title), el('p', 'subtitle', TEXTS.start.subtitle), buttons);
+    const law = el('div', 'law-box');
+    law.append(asset('city', 'battery_bin', '🔋', 'Pojemnik na baterie', 'law-img'), el('p', '', TEXTS.law.rule),
+      asset('city', 'ewaste_bin', '♻️', 'Pojemnik na elektroodpady', 'law-img'));
+    hero.append(el('h1', '', TEXTS.start.title), el('p', 'subtitle', TEXTS.start.subtitle), buttons, law);
     const street = el('div', 'start-street');
     street.append(asset('city', 'truck', '🚛', 'Śmieciarka', 'start-truck'), asset('city', 'bus', '🚌', 'Elektrobus', 'start-bus'));
     root.append(background, hero, street, el('footer', 'credits', TEXTS.final.credits));

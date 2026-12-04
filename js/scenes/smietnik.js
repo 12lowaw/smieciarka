@@ -133,7 +133,7 @@ export default {
     const foot = el('footer', 'window-foot');
     const tip = signAlways() ? 'Klikaj sprzęt ze znakiem przekreślonego kosza.' : 'Najedź lub przytrzymaj, żeby przeczytać tabliczkę.';
     foot.append(el('span', '', tip), button('Odjeżdżam ➜', 'btn-primary', leave));
-    box.append(head, inside, foot);
+    box.append(head, inside, el('p', 'law-note', TEXTS.law.bin), foot);
     root.append(box);
 
     updateLoad();

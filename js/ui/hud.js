@@ -8,7 +8,7 @@ import { el, itemImg } from '../core/assets.js';
 import { toggleMute } from '../core/sfx.js';
 
 const LOW_TIME = 20;
-const VISIBLE = ['miasto', 'koniecDnia'];
+const VISIBLE = ['miasto', 'transport', 'fabryka', 'koniecDnia'];
 
 export function initHud() {
   const hud = document.getElementById('hud');

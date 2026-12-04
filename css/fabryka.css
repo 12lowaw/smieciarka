@@ -1,0 +1,31 @@
+/* Transport, fabryka i informacja prawna */
+.scene-transport { background: linear-gradient(#16263d, #2b4a5e); display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--hud) + 30px); gap: 24px; }
+.transport-card { width: 640px; padding: 18px 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.stops { width: 1000px; display: flex; justify-content: space-between; }
+.stop { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; font-weight: 800; }
+.stop-img { --s: 140px; }
+.transport-road { position: relative; width: 100%; height: 110px; background: linear-gradient(transparent 47%, #f4f0d0 47% 52%, transparent 52%), #50575f; }
+.transport-truck { --s: 120px; position: absolute; top: -5px; left: 140px; animation: haul var(--drive, 5s) linear forwards; }
+.transport-truck.is-emoji { scale: -1 1; }
+@keyframes haul { to { left: 1020px; } }
+
+.scene-fabryka { display: grid; grid-template-columns: 300px 1fr; gap: 16px; padding: calc(var(--hud) + 12px) 16px 12px; background: linear-gradient(160deg, #16263d, #2b4a5e); }
+.factory-side { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: #fff; }
+.worker-img { --s: 150px; }
+#stage[data-screen='fabryka'] .volta { width: 300px; bottom: 100px; }
+#stage[data-screen='fabryka'] .volta-img { --s: 56px; }
+.factory-main { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+.stock { display: flex; flex-wrap: wrap; gap: 8px; }
+.recipes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.recipe { padding: 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font-size: 13px; border: 3px solid transparent; }
+.recipe.built { border-color: var(--obieg); background: #effbf5; }
+.recipe-img { --s: 70px; }
+.recipe .btn { margin-top: auto; }
+.cost { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cost li { display: flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 12px; }
+.cost .enough { background: #d6f7e9; }
+.cost .short { background: #e6e7e9; }
+
+.law-box { display: flex; align-items: center; gap: 14px; max-width: 820px; margin: 20px auto 0; padding: 10px 16px; border: 3px solid var(--tekst); border-radius: 16px; background: var(--zagrozenie); color: var(--tekst); font-weight: 700; font-size: 15px; }
+.law-img { --s: 56px; }
+.law-note { text-align: center; font-weight: 800; font-size: 14px; background: #fff6c2; border-radius: 10px; padding: 4px 10px; }

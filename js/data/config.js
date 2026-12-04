@@ -59,6 +59,22 @@ export const CONFIG = {
   RAIN_DECAY_FACTOR: 2,
   ZBIORKA_FACTOR: 2,
 
+  // koszty budowli w fabryce
+  RECIPES: {
+    lamp:       { glass: 2, copper: 1 },
+    busBattery: { lithium: 2, cobalt: 1 },
+    bench:      { plastic: 4 },
+    batteryBox: { plastic: 2, copper: 1 },
+    sensor:     { copper: 2, gold: 1 },
+    blocks:     { plastic: 3 },
+  },
+  BUS_BATTERY_FACTOR: 0.85,        // bus szybszy przez dzień po zbudowaniu
+  LAMP_NIGHT_FACTOR: 0.45,         // latarnia rozjaśnia wieczór
+  BENCH_EXTRA_ITEMS: 1,
+  BATTERY_BOX_BONUS: 5,
+  BLOCKS_POINTS: 40,
+  TRANSPORT_SECONDS: 5,
+
   RESIDENT_EVERY_SECONDS: [8, 12],
   RESIDENT_MAX: 4,
   RECORDS_KEY: 'elektrobus-wyniki',

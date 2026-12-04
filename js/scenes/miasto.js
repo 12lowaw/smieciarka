@@ -1,7 +1,7 @@
 // Miasto: Elektrobus, śmieciarka, kosze i wyścig
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
-import { state, takeCargo, recordLost, cargoCapacity } from '../core/state.js';
+import { state, depositCargo, recordLost, cargoCapacity, hasBuilt, busBoosted } from '../core/state.js';
 import { on, emit } from '../core/events.js';
 import { openOverlay, isOverlayOpen } from '../core/scenes.js';
 import { el, pick, timers } from '../core/assets.js';
@@ -91,7 +91,8 @@ function collect(s, bin, seconds, now) {
 
 function warnAbout(s, binId) {
   const bin = s.bins.find((b) => b.id === binId);
-  if (ewasteIn(bin).length < CONFIG.TRUCK_BIG_LOAD || s.now - s.lastWarn < CONFIG.TRUCK_WARN_COOLDOWN) return;
+  const threshold = hasBuilt('sensor') ? 1 : CONFIG.TRUCK_BIG_LOAD;
+  if (ewasteIn(bin).length < threshold || s.now - s.lastWarn < CONFIG.TRUCK_WARN_COOLDOWN) return;
   s.lastWarn = s.now;
   say(TEXTS.reactions.truckBig[0], 'worried');
 }
@@ -107,10 +108,10 @@ function enterTile(s) {
   const pszok = find('P');
   if (x !== pszok.x || y !== pszok.y) return;
   if (!state.cargo.length) { say(pick(TEXTS.reactions.emptyCargo), 'neutral'); return; }
-  s.input.clear();
-  const items = takeCargo();
-  floatText(s.map, s.bus.pos, `+${items.length} 📦`, s.timer);
-  openOverlay('sortownia', { items, source: 'bus' });
+  const count = depositCargo();
+  floatText(s.map, s.bus.pos, `+${count} 📦`, s.timer);
+  play('good');
+  say(pick(TEXTS.reactions.deposited), 'happy');
 }
 
 function driveBus(s) {
@@ -119,7 +120,8 @@ function driveBus(s) {
   s.input.consume();
   s.bus.node.classList.toggle('driving', Boolean(dir));
   if (!dir) return;
-  const seconds = CONFIG.BUS_TILE_SECONDS * (state.upgrades.engine ? CONFIG.UPGRADES.engine.factor : 1);
+  const seconds = CONFIG.BUS_TILE_SECONDS * (state.upgrades.engine ? CONFIG.UPGRADES.engine.factor : 1)
+    * (busBoosted() ? CONFIG.BUS_BATTERY_FACTOR : 1);
   trail(s.map, s.bus.pos, 'bus', s.timer);
   s.bus.moveTo({ x: s.bus.pos.x + DIRS[dir][0], y: s.bus.pos.y + DIRS[dir][1] }, seconds);
   s.busWait = seconds - STEP / 2;
