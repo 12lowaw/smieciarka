@@ -27,9 +27,7 @@ Gra trwa 3 dni. Na finale: wynik „miasto w obiegu”, odznaki, quiz, katalog s
 ## Sterowanie
 | Akcja | Jak |
 |---|---|
-| Jazda | strzałki / WSAD albo przyciski na ekranie; pojazd jedzie dalej sam |
-| Jazda do celu | kliknięcie drogi lub punktu na mapie |
-| Stop | spacja albo ⏹ |
+| Jazda | trzymaj WSAD / strzałki albo przyciski na ekranie |
 | Pauza | Esc albo przycisk |
 | Pozostałe | mysz lub palec |
 

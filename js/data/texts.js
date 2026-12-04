@@ -85,8 +85,8 @@ export const TEXTS = {
   },
   city: {
     helpTitle: '📖 Instrukcja – rozwiń',
-    help: ['⌨️ Strzałki / WSAD: pojazd jedzie dalej sam.', '🖱️ Kliknij punkt na mapie, a sam tam dojedzie.', '⏹ Spacja – stop.', '♻️ Wjedź na PSZOK lub pojemnik, żeby go otworzyć.', '🔢 Liczba nad punktem to ilość sprzętu. Przepełniony punkt = straty.', '🔋 Baterie trafiają do osobnej komory.', '🅿️ Pełna paka? Jedź na rozładunek.', '⏸ Esc – pauza.', '⏭ Wcześniejsze zakończenie: punkty dalej się zapełniają.'],
-    stop: 'Zatrzymaj pojazd', finish: 'Zakończ zbiórkę ➜', pause: '⏸ Pauza', paused: 'Pauza', resume: 'Wracam do zbiórki',
+    help: ['⌨️ Prowadzisz sam: WSAD albo strzałki. Trzymaj klawisz, żeby jechać.', '♻️ Wjedź na PSZOK lub pojemnik, żeby go otworzyć.', '🔢 Liczba nad punktem to ilość sprzętu. Przepełniony punkt = straty.', '🔋 Baterie trafiają do osobnej komory.', '🅿️ Pełna paka? Jedź na rozładunek.', '⏸ Esc – pauza.', '⏭ Wcześniejsze zakończenie: punkty dalej się zapełniają.'],
+    finish: 'Zakończ zbiórkę ➜', pause: '⏸ Pauza', paused: 'Pauza', resume: 'Wracam do zbiórki',
   },
   spots: { ebin: 'Pojemnik na zużyty sprzęt', battery: 'Pojemnik na zużyte baterie', pszok: 'PSZOK', school: 'Punkt zbierania w szkole', shop: 'Punkt zbierania w sklepie' },
   sorting: {

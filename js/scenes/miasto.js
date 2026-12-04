@@ -55,7 +55,7 @@ function build(root) {
 
   return {
     root, map, wrap, shade, input, timer, bins, blocked, bus, arrow, event, stop, finish,
-    now: 0, running: false, paused: false, busWait: 0, heading: null, want: null, path: [], lastWarn: -Infinity, offs: [],
+    now: 0, running: false, paused: false, busWait: 0, path: [], lastWarn: -Infinity, offs: [],
     residents: createResidents(map, blocked, timer),
   };
 }
@@ -91,40 +91,25 @@ function enterTile(s) {
 function halt(s) {
   engine(false);
   s.input.clear();
-  s.heading = null;
-  s.want = null;
   s.path = [];
 }
 
 const canGo = (s, dir) => passable(s.bus.pos.x + DIRS[dir][0], s.bus.pos.y + DIRS[dir][1], s.blocked);
-const BACK = { left: 'right', right: 'left', up: 'down', down: 'up' };
 
 const dirTo = (from, to) => Object.keys(DIRS).find((d) => from.x + DIRS[d][0] === to.x && from.y + DIRS[d][1] === to.y);
 
-// bez klawisza pojazd jedzie dalej prosto i sam pokonuje zakręty; na rozwidleniu bez drogi prosto staje
-function cruise(s) {
-  if (!s.heading) return null;
-  if (canGo(s, s.heading)) return s.heading;
-  const turns = Object.keys(DIRS).filter((d) => d !== BACK[s.heading] && canGo(s, d));
-  return turns.length === 1 ? turns[0] : null;
-}
-
+// pojazd jedzie tylko wtedy, gdy gracz trzyma klawisz; trasa (path) służy wyłącznie autopilotowi w demo
 function nextDirection(s) {
   const pressed = s.input.wanted();
-  if (pressed.length) { s.want = pressed[0]; s.path = []; }
+  if (pressed.length) s.path = [];
   s.input.consume();
   if (s.path.length) return dirTo(s.bus.pos, s.path.shift()) ?? null;
-  // skręt wciśnięty za wcześnie czeka do najbliższej okazji
-  const dir = [...pressed, s.want].find((d) => d && canGo(s, d));
-  if (!dir) return cruise(s);
-  if (dir === s.want) s.want = null;
-  return dir;
+  return pressed.find((d) => canGo(s, d)) ?? null;
 }
 
 function driveBus(s) {
   if (s.busWait > 0) { s.busWait -= STEP; return; }
   const dir = nextDirection(s);
-  s.heading = dir;
   s.bus.node.classList.toggle('driving', Boolean(dir));
   engine(Boolean(dir));
   if (!dir) return;
@@ -136,7 +121,7 @@ function driveBus(s) {
   if (!s.path.length) enterTile(s);      // w trasie z kliknięcia otwieramy dopiero cel
 }
 
-// kliknięcie w drogę lub punkt na mapie: pojazd sam tam dojedzie
+// tylko demo: autopilot wskazuje cel na mapie
 function driveTo(s, event) {
   if (s.paused || isOverlayOpen()) return;
   const box = s.map.getBoundingClientRect();
@@ -152,15 +137,9 @@ function driveTo(s, event) {
 }
 
 function bindDriving(s) {
+  if (!CONFIG.DEMO) return;
+  s.map.classList.add('clickable');
   s.map.addEventListener('click', (e) => driveTo(s, e));
-  const stop = el('button', 'dpad-stop', '⏹');
-  stop.type = 'button';
-  stop.title = TEXTS.city.stop;
-  stop.addEventListener('click', () => { halt(s); stop.blur(); });
-  s.input.pad.append(stop);
-  const key = (e) => { if (e.code === 'Space') { e.preventDefault(); halt(s); } };
-  addEventListener('keydown', key);
-  s.offs.push(() => removeEventListener('keydown', key));
 }
 
 function draw(s) {
