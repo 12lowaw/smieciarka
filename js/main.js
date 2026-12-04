@@ -16,9 +16,10 @@ import transport from './scenes/transport.js';
 import fabryka from './scenes/fabryka.js';
 import { initHud } from './ui/hud.js';
 import { initDialog } from './ui/dialog.js';
+import { initSound } from './ui/sound.js';
 
 const TICK_MS = 100;
-const DEMO_BAR = 64;        // miejsce na pasek demo pod grą
+const DEMO_BAR = 118;       // miejsce na pasek demo pod grą
 
 function fitStage() {
   const stage = document.getElementById('stage');
@@ -30,6 +31,7 @@ function fitStage() {
 [start, miasto, smietnik, sortownia, transport, fabryka, koniecDnia, final].forEach(registerScene);
 initHud();
 initDialog();
+initSound();
 fitStage();
 addEventListener('resize', fitStage);
 
@@ -37,7 +39,7 @@ on('game:pause', () => { clock.paused = true; });
 on('game:resume', () => { clock.paused = false; });
 
 setInterval(() => {
-  if (!clock.running || clock.paused || isOverlayOpen()) return;
+  if (!clock.running || clock.paused || isOverlayOpen() || CONFIG.DEMO) return;   // w demo czas stoi
   const dt = TICK_MS / 1000;
   state.timeLeft = Math.max(0, state.timeLeft - dt);
   emit('tick', { dt });

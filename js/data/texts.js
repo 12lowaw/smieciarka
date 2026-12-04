@@ -41,6 +41,33 @@ export const TEXTS = {
       { title: 'Znikające pierwiastki', story: 'Surowców nie przybywa. Zamknij obieg: z odzyskanego materiału zrób coś nowego.', goal: 'Zbuduj w fabryce co najmniej jedną rzecz.' },
     ],
   },
+  badges: {
+    title: '🏅 Odznaki', locked: 'do zdobycia',
+    list: {
+      noLoss: ['Zero strat', 'Nic nie przepadło'],
+      reuse: ['Mistrz ponownego użycia', 'Przygotuj do ponownego użycia 5 urządzeń'],
+      battery: ['Łowca baterii', 'Oddaj 10 sztuk odpadów niebezpiecznych'],
+      maker: ['Budowniczy obiegu', 'Zbuduj 4 różne rzeczy'],
+      goals: ['Wszystkie zadania', 'Osiągnij cel każdego dnia'],
+      catalog: ['Znawca sprzętu', 'Odkryj 20 pozycji w katalogu'],
+    },
+  },
+  sound: { music: 'Muzyka', effects: 'Efekty dźwiękowe' },
+  demo: {
+    step: 'Krok', run: '▶ Pokaż ten krok', auto: '⏩ Cały pokaz', stop: '⏸ Zatrzymaj', again: '↺ Od nowa', exit: '✕ Wyjdź',
+    hint: 'Możesz też klikać samodzielnie.',
+    stages: {
+      start: ['Start', 'Problem: zużyty sprzęt leży w szufladach albo trafia do odpadów zmieszanych. Gracz pokazuje właściwą drogę.'],
+      miasto: ['Miasto', 'Pojazd zbiórki objeżdża PSZOK-i i pojemniki, a na końcu rozładowuje się w bazie.'],
+      zbieranie: ['Zbiórka', 'W punkcie zbiórki ładujemy sprzęt na pojazd. Baterie od razu liczą się osobno.'],
+      baterie: ['Baterie', 'Baterie i akumulatory jadą osobnym transportem jako odpady niebezpieczne.'],
+      sortownia: ['Sortownia', 'Decyzja dla każdej sztuki: ponowne użycie (najpierw usuwamy dane), demontaż albo odpady niebezpieczne.'],
+      zaklad: ['Zakład', 'Tylko zakład przetwarzania prowadzi demontaż. Każdy surowiec trafia do właściwego pojemnika.'],
+      fabryka: ['Fabryka', 'Z odzyskanych surowców budujemy według receptur. W demo masz mały zapas z poprzednich zmian.'],
+      dzien: ['Koniec dnia', 'Podsumowanie: co wróciło do obiegu. Za punkty budujemy nowy punkt zbiórki, np. w szkole.'],
+      final: ['Finał', 'Wynik „miasto w obiegu”, odznaki, quiz i wiedza. Demo skraca grę z 3 dni do jednego.'],
+    },
+  },
   facts: {
     title: '💡 Czy wiesz, że…', source: 'Źródło: centrumelektroekologii.pl',
     list: [
@@ -58,8 +85,8 @@ export const TEXTS = {
   },
   city: {
     helpTitle: '📖 Instrukcja – rozwiń',
-    help: ['⌨️ Strzałki / WSAD albo przyciski.', '♻️ Wjedź na PSZOK lub pojemnik, żeby go otworzyć.', '🔢 Liczba nad punktem to ilość sprzętu. Przepełniony punkt = straty.', '🔋 Baterie trafiają do osobnej komory.', '🅿️ Pełna paka? Jedź na rozładunek.', '⏸ Esc – pauza.', '⏭ Wcześniejsze zakończenie: punkty dalej się zapełniają.'],
-    finish: 'Zakończ zbiórkę ➜', pause: '⏸ Pauza', paused: 'Pauza', resume: 'Wracam do zbiórki',
+    help: ['⌨️ Strzałki / WSAD: pojazd jedzie dalej sam.', '🖱️ Kliknij punkt na mapie, a sam tam dojedzie.', '⏹ Spacja – stop.', '♻️ Wjedź na PSZOK lub pojemnik, żeby go otworzyć.', '🔢 Liczba nad punktem to ilość sprzętu. Przepełniony punkt = straty.', '🔋 Baterie trafiają do osobnej komory.', '🅿️ Pełna paka? Jedź na rozładunek.', '⏸ Esc – pauza.', '⏭ Wcześniejsze zakończenie: punkty dalej się zapełniają.'],
+    stop: 'Zatrzymaj pojazd', finish: 'Zakończ zbiórkę ➜', pause: '⏸ Pauza', paused: 'Pauza', resume: 'Wracam do zbiórki',
   },
   spots: { ebin: 'Pojemnik na zużyty sprzęt', battery: 'Pojemnik na zużyte baterie', pszok: 'PSZOK', school: 'Punkt zbierania w szkole', shop: 'Punkt zbierania w sklepie' },
   sorting: {
@@ -180,6 +207,6 @@ export const TEXTS = {
       { min: 40, title: 'Obieg się rozkręca', text: 'Dobry początek. Rozbuduj sieć i spróbuj uratować więcej.' },
       { min: 0, title: 'Czas na rewanż', text: 'Teraz znasz znak kosza. Zagraj jeszcze raz!' },
     ],
-    credits: 'Gra: zespół Elektrobus · V ElektroEkologiczny Hackathon · Kod, teksty i ikony: zespół + Claude Code · Logotypy należą do ich właścicieli',
+    credits: 'V ElektroEkologiczny Hackathon · Muzyka i efekty generowane w grze · Logotypy należą do ich właścicieli',
   },
 };

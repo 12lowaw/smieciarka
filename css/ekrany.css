@@ -10,6 +10,13 @@
 .slot { width: 28px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / .18); }
 .slot:has(.sprite) { background: #fff; }
 .slot-img { --s: 24px; }
+.hud-mute.off { opacity: .45; text-decoration: line-through; }
+.sound-corner { display: none; position: absolute; right: 14px; bottom: 50px; gap: 8px; z-index: 40; }
+.sound-corner .hud-mute { width: 48px; height: 48px; border: 3px solid var(--tekst); border-radius: 12px; background: #14533f; color: #fff; font-size: 20px; cursor: pointer; }
+#stage[data-screen='start'] .sound-corner, #stage[data-screen='final'] .sound-corner { display: flex; }
+#stage[data-screen='final'] .sound-corner { right: auto; left: 14px; }
+.hud-cargo:has(.slot:nth-child(12)) .slot { width: 18px; }
+.hud-cargo:has(.slot:nth-child(12)) .slot-img { --s: 16px; }
 .hud-loop-box { margin-left: auto; font-size: 13px; }
 .hud-loop { --value: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(#123b2c 55%, transparent 57%), conic-gradient(var(--obieg) calc(var(--value) * 1%), var(--strata) 0); transition: --value .6s; }
 .hud-loop-value { font-size: 14px; }

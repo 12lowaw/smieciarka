@@ -6,8 +6,8 @@ import { finishDay } from '../core/flow.js';
 import { on, emit } from '../core/events.js';
 import { openOverlay, isOverlayOpen } from '../core/scenes.js';
 import { el, button, fold, pick, timers } from '../core/assets.js';
-import { play } from '../core/sfx.js';
-import { DIRS, find, passable } from '../city/grid.js';
+import { play, engine } from '../core/sfx.js';
+import { DIRS, COLS, ROWS, bfs, find, passable } from '../city/grid.js';
 import { renderMap, setPointBuilt, TILE } from '../city/mapView.js';
 import { createVehicle } from '../city/vehicle.js';
 import { createBins, fillBin, isOpen, tickBins, drawBins } from '../city/bins.js';
@@ -55,7 +55,7 @@ function build(root) {
 
   return {
     root, map, wrap, shade, input, timer, bins, blocked, bus, arrow, event, stop, finish,
-    now: 0, running: false, paused: false, busWait: 0, lastWarn: -Infinity, offs: [],
+    now: 0, running: false, paused: false, busWait: 0, heading: null, want: null, path: [], lastWarn: -Infinity, offs: [],
     residents: createResidents(map, blocked, timer),
   };
 }
@@ -69,10 +69,10 @@ function overflow(s, count) {
 
 function unload(s) {
   if (!state.cargo.length) { say(pick(TEXTS.reactions.emptyCargo), 'neutral'); return; }
-  s.input.clear();
+  halt(s);
   const count = depositCargo();
   floatText(s.map, s.bus.pos, `+${count} 📦`, s.timer);
-  play('good');
+  play('unload');
   say(pick(TEXTS.reactions.deposited), 'happy');
 }
 
@@ -80,7 +80,7 @@ function enterTile(s) {
   const { x, y } = s.bus.pos;
   const bin = s.bins.find((b) => b.x === x && b.y === y);
   if (bin && isOpen(bin) && bin.items.length) {
-    s.input.clear();
+    halt(s);
     openOverlay('smietnik', { binId: bin.id, type: bin.type, items: bin.items.map((i) => ({ ...i })) });
     return;
   }
@@ -88,18 +88,79 @@ function enterTile(s) {
   if (x === base.x && y === base.y) unload(s);
 }
 
+function halt(s) {
+  engine(false);
+  s.input.clear();
+  s.heading = null;
+  s.want = null;
+  s.path = [];
+}
+
+const canGo = (s, dir) => passable(s.bus.pos.x + DIRS[dir][0], s.bus.pos.y + DIRS[dir][1], s.blocked);
+const BACK = { left: 'right', right: 'left', up: 'down', down: 'up' };
+
+const dirTo = (from, to) => Object.keys(DIRS).find((d) => from.x + DIRS[d][0] === to.x && from.y + DIRS[d][1] === to.y);
+
+// bez klawisza pojazd jedzie dalej prosto i sam pokonuje zakręty; na rozwidleniu bez drogi prosto staje
+function cruise(s) {
+  if (!s.heading) return null;
+  if (canGo(s, s.heading)) return s.heading;
+  const turns = Object.keys(DIRS).filter((d) => d !== BACK[s.heading] && canGo(s, d));
+  return turns.length === 1 ? turns[0] : null;
+}
+
+function nextDirection(s) {
+  const pressed = s.input.wanted();
+  if (pressed.length) { s.want = pressed[0]; s.path = []; }
+  s.input.consume();
+  if (s.path.length) return dirTo(s.bus.pos, s.path.shift()) ?? null;
+  // skręt wciśnięty za wcześnie czeka do najbliższej okazji
+  const dir = [...pressed, s.want].find((d) => d && canGo(s, d));
+  if (!dir) return cruise(s);
+  if (dir === s.want) s.want = null;
+  return dir;
+}
+
 function driveBus(s) {
   if (s.busWait > 0) { s.busWait -= STEP; return; }
-  const dir = s.input.wanted().find((d) => passable(s.bus.pos.x + DIRS[d][0], s.bus.pos.y + DIRS[d][1], s.blocked));
-  s.input.consume();
+  const dir = nextDirection(s);
+  s.heading = dir;
   s.bus.node.classList.toggle('driving', Boolean(dir));
+  engine(Boolean(dir));
   if (!dir) return;
   const seconds = CONFIG.BUS_TILE_SECONDS * (state.upgrades.engine ? CONFIG.UPGRADES.engine.factor : 1)
     * (busBoosted() ? CONFIG.BUS_BATTERY_FACTOR : 1);
   trail(s.map, s.bus.pos, 'bus', s.timer);
   s.bus.moveTo({ x: s.bus.pos.x + DIRS[dir][0], y: s.bus.pos.y + DIRS[dir][1] }, seconds);
   s.busWait = seconds - STEP / 2;
-  enterTile(s);
+  if (!s.path.length) enterTile(s);      // w trasie z kliknięcia otwieramy dopiero cel
+}
+
+// kliknięcie w drogę lub punkt na mapie: pojazd sam tam dojedzie
+function driveTo(s, event) {
+  if (s.paused || isOverlayOpen()) return;
+  const box = s.map.getBoundingClientRect();
+  const goal = {
+    x: Math.floor(((event.clientX - box.left) / box.width) * COLS),
+    y: Math.floor(((event.clientY - box.top) / box.height) * ROWS),
+  };
+  if (!passable(goal.x, goal.y, s.blocked)) return;
+  const path = bfs(s.bus.pos, goal, s.blocked);
+  if (!path?.length) return;
+  halt(s);
+  s.path = path;
+}
+
+function bindDriving(s) {
+  s.map.addEventListener('click', (e) => driveTo(s, e));
+  const stop = el('button', 'dpad-stop', '⏹');
+  stop.type = 'button';
+  stop.title = TEXTS.city.stop;
+  stop.addEventListener('click', () => { halt(s); stop.blur(); });
+  s.input.pad.append(stop);
+  const key = (e) => { if (e.code === 'Space') { e.preventDefault(); halt(s); } };
+  addEventListener('keydown', key);
+  s.offs.push(() => removeEventListener('keydown', key));
 }
 
 function draw(s) {
@@ -185,9 +246,9 @@ function startDay(s) {
 function listen(s) {
   s.offs = [
     on('day:start', () => startDay(s)),
-    on('day:end', () => { s.running = false; s.input.clear(); }),
-    on('game:pause', () => { s.paused = true; s.input.clear(); s.map.classList.add('paused'); }),
-    on('game:resume', () => { s.paused = false; s.input.clear(); s.map.classList.remove('paused'); }),
+    on('day:end', () => { s.running = false; halt(s); }),
+    on('game:pause', () => { s.paused = true; halt(s); s.map.classList.add('paused'); }),
+    on('game:resume', () => { s.paused = false; halt(s); s.map.classList.remove('paused'); }),
     on('tick', ({ dt }) => {
       const lost = tickBins(s.bins, dt, s.now, hasBuilt('sensor'));
       if (lost) overflow(s, lost);
@@ -212,6 +273,7 @@ export default {
     ['school', 'shop'].forEach((id) => setPointBuilt(scene.map, id, state.network[id]));
     listen(scene);
     bindPause(scene);
+    bindDriving(scene);
     scene.loop = setInterval(() => frame(scene), STEP * 1000);
   },
   unmount() {

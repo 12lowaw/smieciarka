@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrobus – dokumentacja</title>
+<link rel="icon" type="image/png" href="../assets/img/brand/cee-ikona.png">
+<style>
+body { font-family: system-ui, sans-serif; color: #1d2b24; background: #f3f7f1; margin: 0; line-height: 1.55; }
+header { background: #123b2c; padding: 14px 20px; } header img { background: #f4f1e0; border-radius: 12px; width: 240px; max-width: 80%; padding: 4px 8px; }
+main { max-width: 860px; margin: 0 auto; padding: 20px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; } nav a { background: #fff; border: 2px solid #1fb57a; border-radius: 99px; padding: 4px 12px; font-size: 14px; text-decoration: none; color: #1d2b24; }
+a { color: #0b7c51; } h2 { border-bottom: 3px solid #1fb57a; padding-bottom: 4px; margin-top: 32px; }
+.t { overflow-x: auto; } table { border-collapse: collapse; width: 100%; background: #fff; } th, td { border: 1px solid #d5dfd5; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #d6f7e9; }
+pre { background: #123b2c; color: #fff; padding: 12px; border-radius: 10px; overflow-x: auto; } code { font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header><img src="../assets/img/brand/cee.png" alt="Centrum ElektroEkologii"></header>
+<main>
+<nav><a href="../"><strong>▶ Graj</strong></a><a href="../?demo=start">🎬 Demo</a><a href="#s1">Zagraj</a><a href="#s2">Przebieg dnia</a><a href="#s3">Sterowanie</a><a href="#s4">Receptury</a><a href="#s5">Licencja</a><a href="#s6">Dźwięk</a><a href="#s7">Demo na prezentację</a><a href="#s8">Odznaki</a><a href="#s9">Uruchomienie lokalne</a><a href="#s10">GitHub Pages</a><a href="#s11">Tryb testowy</a><a href="#s12">Struktura</a><a href="#s13">Grafiki i dźwięki</a><a href="#s14">Źródła i zastrzeżenia</a><a href="#s15">Pomysły na rozwój</a><a href="#s16">Dokumenty</a></nav>
+<h1>Elektrobus – gra o zużytym sprzęcie elektrycznym i elektronicznym</h1>
+<p>Prototyp konkursowy na <strong>V ElektroEkologiczny Hackathon</strong> (Centrum ElektroEkologii).</p>
+<p>Gra przeglądarkowa dla uczniów szkół ponadpodstawowych o tym, gdzie oddać elektroodpady i co się z nimi dzieje.</p>
+<h2 id="s1">Zagraj</h2>
+<ul><li>Gra: <a href="../">index.html</a></li><li>Demo do przeklikania: <a href="../?demo=start">?demo=start</a></li><li>Dokumentacja w przeglądarce: <a href="./">docs/</a></li></ul>
+<p>Adresy działają po włączeniu GitHub Pages (opis niżej).</p>
+<h2 id="s2">Przebieg dnia</h2>
+<div class="t"><table><tr><th>Etap</th><th>Co robi gracz</th></tr><tr><td>Zadanie dnia</td><td>Czyta scenariusz i cel</td></tr><tr><td>Miasto</td><td>Pojazdem zbiórki objeżdża PSZOK-i, pojemniki na elektroodpady i na baterie</td></tr><tr><td>Rozładunek</td><td>Zostawia pełną pakę w bazie</td></tr><tr><td>Transport baterii</td><td>Zużyte baterie i akumulatory jadą osobno, jako odpady niebezpieczne</td></tr><tr><td>Sortownia</td><td>Przygotowanie do ponownego użycia (z usunięciem danych), zakład przetwarzania albo odpady niebezpieczne</td></tr><tr><td>Zakład przetwarzania</td><td>Demontaż i rozdział surowców</td></tr><tr><td>Fabryka</td><td>Budowanie z odzyskanych surowców według receptur</td></tr><tr><td>Koniec dnia</td><td>Wynik, cel dnia, nowe punkty zbierania, ulepszenia pojazdu</td></tr></table></div>
+<p>Gra trwa 3 dni. Na finale: wynik „miasto w obiegu”, odznaki, quiz, katalog sprzętu, słownik pojęć, misje domowe i tablica wyników.</p>
+<h2 id="s3">Sterowanie</h2>
+<div class="t"><table><tr><th>Akcja</th><th>Jak</th></tr><tr><td>Jazda</td><td>strzałki / WSAD albo przyciski na ekranie; pojazd jedzie dalej sam</td></tr><tr><td>Jazda do celu</td><td>kliknięcie drogi lub punktu na mapie</td></tr><tr><td>Stop</td><td>spacja albo ⏹</td></tr><tr><td>Pauza</td><td>Esc albo przycisk</td></tr><tr><td>Pozostałe</td><td>mysz lub palec</td></tr></table></div>
+<h2 id="s4">Receptury</h2>
+<p>Koszty i punkty: <code>js/data/config.js</code>. Receptury są uproszczone na potrzeby gry.</p>
+<div class="t"><table><tr><th>Przedmiot</th><th>Surowce</th><th>Efekt</th><th>Jak często</th></tr><tr><td>Latarnia solarna</td><td>szkło 2, miedź 1</td><td>jaśniejsze wieczory</td><td>raz</td></tr><tr><td>Bateria do pojazdu</td><td>lit 2, kobalt 1</td><td>szybsza jazda następnego dnia</td><td>co noc</td></tr><tr><td>Ławka przy PSZOK-u</td><td>plastik 4</td><td>więcej sprzętu na PSZOK-ach</td><td>raz</td></tr><tr><td>Pojemnik na baterie</td><td>plastik 2, miedź 1</td><td>więcej punktów za odpady niebezpieczne</td><td>raz</td></tr><tr><td>Czujnik w pojemniku</td><td>miedź 2, złoto 1</td><td>punkty zapełniają się wolniej</td><td>raz</td></tr><tr><td>Klocki z recyklingu</td><td>plastik 3</td><td>40 pkt</td><td>co noc</td></tr><tr><td>Nowe przewody</td><td>miedź 3, plastik 1</td><td>50 pkt</td><td>co noc</td></tr><tr><td>Doniczki</td><td>plastik 2</td><td>25 pkt</td><td>co noc</td></tr><tr><td>Mozaika szklana</td><td>szkło 3</td><td>40 pkt</td><td>co noc</td></tr><tr><td>Większe pojemniki</td><td>plastik 3, miedź 1</td><td>+2 miejsca w punktach</td><td>raz</td></tr><tr><td>Przyczepka</td><td>plastik 2, miedź 2</td><td>+2 miejsca na pace</td><td>raz</td></tr><tr><td>Komputer dla szkoły</td><td>złoto 1, miedź 2, plastik 2, szkło 1, lit 1</td><td>150 pkt</td><td>raz</td></tr></table></div>
+<h2 id="s5">Licencja</h2>
+<p>Kod, muzyka i efekty dźwiękowe: <a href="https://github.com/12lowaw/smieciarka/blob/develop/LICENSE">MIT</a>. Gra nie korzysta z cudzych bibliotek, nagrań ani sampli.</p>
+<p>Logotypy w <code>assets/img/brand/</code> nie są objęte tą licencją i należą do ich właścicieli.</p>
+<h2 id="s6">Dźwięk</h2>
+<p>Muzyka w tle (inna dla startu, miasta, sortowni, nocy i finału) oraz efekty powstają w przeglądarce, bez plików.</p>
+<p>Przyciski 🎵 i 🔊 wyłączają osobno muzykę i efekty. Dźwięk rusza po pierwszym kliknięciu.</p>
+<h2 id="s7">Demo na prezentację</h2>
+<p><code>?demo=start</code> → <strong>⏩ Cały pokaz</strong> (gra przechodzi się sama, około 2 minut) albo <strong>▶ Pokaż ten krok</strong>.</p>
+<p>Na dole opis bieżącego etapu; w każdej chwili można klikać samodzielnie. Czas dnia w demo stoi.</p>
+<h2 id="s8">Odznaki</h2>
+<p>Zero strat · Mistrz ponownego użycia · Łowca baterii · Budowniczy obiegu · Wszystkie zadania · Znawca sprzętu.</p>
+<h2 id="s9">Uruchomienie lokalne</h2>
+<pre><code>python3 -m http.server 5500</code></pre>
+<p>Otwórz http://localhost:5500. Z <code>file://</code> gra nie zadziała.</p>
+<h2 id="s10">GitHub Pages</h2>
+<ol><li>Repozytorium → <strong>Settings → Pages</strong>.</li><li><strong>Source:</strong> Deploy from a branch.</li><li><strong>Branch:</strong> <code>develop</code> (albo <code>prod</code> po scaleniu), folder <strong><code>/ (root)</code></strong>.</li><li>Po kilku minutach gra i <code>docs/</code> są pod adresem projektu.</li></ol>
+<p>Nie wybierajcie folderu <code>/docs</code> jako źródła: wtedy opublikuje się sama dokumentacja, bez gry.</p>
+<h2 id="s11">Tryb testowy</h2>
+<div class="t"><table><tr><th>Adres</th><th>Co</th></tr><tr><td><code>?demo=start</code></td><td>prowadzony pokaz z autopilotem</td></tr><tr><td><code>?szybko=1</code></td><td>dzień trwa 30 s</td></tr><tr><td><code>?scena=miasto&amp;dzien=2&amp;event=remont</code></td><td>wydarzenia: <code>wystawka</code>, <code>remont</code>, <code>deszcz</code>, <code>zbiorka</code></td></tr><tr><td><code>?scena=sortownia</code>, <code>?scena=sortownia&amp;tryb=zaklad</code></td><td>sortownia i zakład</td></tr><tr><td><code>?scena=transport</code>, <code>?scena=fabryka</code></td><td>przejazd i fabryka</td></tr><tr><td><code>?scena=koniecDnia&amp;dzien=2</code>, <code>?scena=final</code></td><td>ekrany</td></tr></table></div>
+<h2 id="s12">Struktura</h2>
+<div class="t"><table><tr><th>Ścieżka</th><th>Zawartość</th></tr><tr><td><code>index.html</code>, <code>css/</code></td><td>szkielet i style</td></tr><tr><td><code>js/core/</code></td><td>stan, sceny, zdarzenia, przebieg, demo</td></tr><tr><td><code>js/scenes/</code></td><td>ekrany i okna</td></tr><tr><td><code>js/city/</code>, <code>js/sort/</code>, <code>js/ui/</code></td><td>mapa, sortowanie, elementy interfejsu</td></tr><tr><td><code>js/data/</code></td><td>balans, sprzęt, receptury, mapa, teksty</td></tr><tr><td><code>assets/</code></td><td>grafiki i dźwięki (<a href="https://github.com/12lowaw/smieciarka/blob/develop/assets/README.md">lista nazw</a>)</td></tr><tr><td><code>docs/</code></td><td>dokumentacja i prezentacja</td></tr></table></div>
+<p>Technologie: HTML, CSS, JavaScript (ES modules), SVG. Bez bibliotek i bez serwera aplikacji.</p>
+<h2 id="s13">Grafiki i dźwięki</h2>
+<p>Podmiana: plik SVG pod tą samą nazwą w <code>assets/img/</code>. Pojazdy: widok z góry, przód w prawo.</p>
+<p>Własne pliki mp3 (zamiast efektów z syntezatora) i tło startu włącza się w <code>js/data/config.js</code> (<code>SFX_FILES</code>, <code>START_BG</code>).</p>
+<h2 id="s14">Źródła i zastrzeżenia</h2>
+<ul><li><a href="https://www.centrumelektroekologii.pl/">Centrum ElektroEkologii</a> – tematy warsztatów i dane w sekcji „Czy wiesz, że”.</li><li><a href="https://eli.gov.pl/api/acts/DU/2024/573/text.html">Ustawa o zużytym sprzęcie elektrycznym i elektronicznym</a> – przed prezentacją sprawdźcie brzmienie przepisów.</li><li>Definicje w słowniku, quiz i część ciekawostek o sprzęcie są uproszczone i wymagają weryfikacji.</li><li>Logotypy należą do ich właścicieli. Gra nie jest oficjalnym produktem organizatora.</li><li>Prawa autorskie i licencja dla Organizatora: §6 <a href="https://www.centrumelektroekologii.pl/_files/ugd/f2f530_34dade1e4b594327a5c6598f2462f85d.pdf">regulaminu</a>.</li></ul>
+<h2 id="s15">Pomysły na rozwój</h2>
+<ol><li>Samouczek ze strzałką w pierwszym dniu.</li><li>Linia przetwarzania: demontaż, rozdrabnianie, separacja magnetyczna, separacja metali nieżelaznych.</li><li>Zlecenia mieszkańców i szkół.</li><li>Nowe surowce: stal, aluminium, srebro.</li><li>Karta wyniku do udostępnienia z misją domową.</li><li>Mapa prawdziwych punktów zbierania w gminie.</li><li>Tryb nauczyciela: eksport wyników klasy.</li><li>Wersja na telefon w pionie.</li></ol>
+<h2 id="s16">Dokumenty</h2>
+<ul><li><a href="https://github.com/12lowaw/smieciarka/blob/develop/docs/PREZENTACJA.md">Prezentacja dla jury</a></li><li><a href="https://github.com/12lowaw/smieciarka/blob/develop/docs/POMYSLY.md">Pomysły i przegląd</a></li><li><a href="https://github.com/12lowaw/smieciarka/blob/develop/docs/GRAFIKI.md">Lista grafik</a></li><li><a href="https://github.com/12lowaw/smieciarka/tree/develop/docs/zadania">Historia zadań</a></li></ul>
+</main>
+</body>
+</html>

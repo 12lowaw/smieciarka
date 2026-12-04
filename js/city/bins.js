@@ -25,6 +25,8 @@ function startCount(type) {
   return base;
 }
 
+const spotMax = (type) => CONFIG.SPOTS[type].max + (hasBuilt('bigBin') ? CONFIG.BIG_BIN_EXTRA : 0);
+
 const nextAdd = (now, slow) => now + rand(...CONFIG.SPOT_ADD_SECONDS) * (slow ? CONFIG.SENSOR_SLOW_FACTOR : 1);
 
 export function fillBin(bin, now, count = startCount(bin.type)) {
@@ -63,7 +65,7 @@ export function tickBins(bins, dt, now, slow) {
     for (const it of bin.items) it.condition = Math.max(0, it.condition - CONFIG.DECAY_PER_SEC * factor * dt);
     if (now < bin.nextAt) continue;
     bin.nextAt = nextAdd(now, slow);
-    const max = Math.max(CONFIG.SPOTS[bin.type].max, startCount(bin.type));
+    const max = Math.max(spotMax(bin.type), startCount(bin.type));
     if (bin.items.length < max) bin.items.push(item(bin.type)); else lost += 1;
   }
   return lost;
@@ -72,7 +74,7 @@ export function tickBins(bins, dt, now, slow) {
 export function drawBins(bins) {
   for (const bin of bins) {
     const { node, count, fill } = bin.view;
-    const full = bin.items.length >= CONFIG.SPOTS[bin.type].max;
+    const full = bin.items.length >= spotMax(bin.type);
     node.classList.toggle('closed', !isOpen(bin));
     node.classList.toggle('empty', bin.items.length === 0);
     node.classList.toggle('target', full);

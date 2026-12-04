@@ -1,4 +1,7 @@
-/* Katalog, słownik, quiz */
+/* Katalog, słownik, quiz, odznaki */
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.medal { padding: 6px 10px; border-radius: 12px; border: 2px dashed #b9c3bc; font-size: 12px; opacity: .6; display: flex; flex-direction: column; }
+.medal.won { border: 3px solid var(--obieg); background: #d6f7e9; opacity: 1; }
 .knowledge-buttons { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
 .scene-start > .veil { z-index: 20; }
 .scene-final > .veil { z-index: 50; }
