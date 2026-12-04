@@ -3,17 +3,17 @@ export const MAP = [
   '###T###T###T##',
   '#....B...S..G#',
   '#.###.TT#.##.#',
-  'TB###.WT#.##BT',
-  '#............#',
-  '#.T##.###B##.#',
+  'TB###.WT#.##PT',
+  '#......B.....#',
+  '#.T##.###A##.#',
   '#.###.#T#.##.#',
-  'PE.B...K..B..#',
+  'PE.A...K..B..#',
   '##T######T###T',
 ];
 
 export const LEGEND = {
   '.': 'road', '#': 'building', T: 'grass', W: 'pond',
-  B: 'bin', P: 'pszok', S: 'school', K: 'shop', E: 'busStart', G: 'garage',
+  B: 'bin', A: 'batteryBin', P: 'pszok', S: 'school', K: 'shop', E: 'busStart', G: 'garage',
 };
 
-export const PASSABLE = '.BPSKEG';
+export const PASSABLE = '.BAPSKEG';

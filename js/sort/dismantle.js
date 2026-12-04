@@ -2,7 +2,7 @@
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { MATERIALS, PRODUCTS } from '../data/items.js';
-import { scoreDecision, addMaterial, addHazardous } from '../core/state.js';
+import { scoreDecision, addMaterial, addHazardous, hazardPoints } from '../core/state.js';
 import { emit } from '../core/events.js';
 import { el, materialImg, productImg, pick, shuffle } from '../core/assets.js';
 import { play } from '../core/sfx.js';
@@ -63,7 +63,7 @@ export function dismantlePanel({ def, targets, timer, onMaterial, onBattery, onD
     select(null);
     chip.remove();
     if (battery) { addHazardous(); onBattery(); } else { addMaterial(id); onMaterial(id); }
-    scoreDecision(true, battery ? CONFIG.POINTS.hazardOk : CONFIG.POINTS.materialOk, 'material');
+    scoreDecision(true, battery ? hazardPoints() : CONFIG.POINTS.materialOk, 'material');
     play('pick');
     say(pick(battery ? TEXTS.reactions.hazardOk : TEXTS.reactions.materialOk), 'happy');
     remaining -= 1;

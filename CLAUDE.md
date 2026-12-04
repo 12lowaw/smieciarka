@@ -256,3 +256,7 @@ Jeśli kod różni się od opisu wyżej, **ważniejszy jest kod**. Dopasuj się 
 - Parametr sortowni `fromNetwork` = liczba sprzętów z sieci (do nagłówka).
 - Widok grafik pojazdów (`top`) ustawia `SPRITE_VIEW` w `js/city/vehicle.js`; emoji zastępcze obsługiwane są jak widok z boku.
 - Śmieciarka opróżnia tylko kosz, który jest jej celem; przez inne przejeżdża.
+- Grupa wiekowa: 10–15 lat.
+- Łańcuch obiegu (`docs/zadania/09-lancuch-obiegu.md`): PSZOK tylko przyjmuje sprzęt (`state.depot`), sortownia = zakład przetwarzania po dniu. Przebieg: `miasto` → `transport` → `sortownia` → `transport` → `fabryka` → `koniecDnia`.
+- Nowe sceny `transport` i `fabryka` (screen), dane `js/data/recipes.js`, koszty `CONFIG.RECIPES`, styl `css/fabryka.css`.
+- **Runda 3 (`docs/zadania/10-elektrosmieciarka-demo.md`) – zastępuje opis śmieciarki-rywala, `networkDeliveries` i śmietników:** gracz prowadzi elektrośmieciarkę po PSZOK-ach i elektrokoszach (`js/city/bins.js`, `CONFIG.SPOTS`); baterie osobno (`state.batteries`); sortownia ma `mode: 'sort' | 'recycle'` (`state.toRecycle`). Demo: `?demo=<etap>` (`js/core/demo.js`). `js/city/truck.js` nie jest używany.

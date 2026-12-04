@@ -1,7 +1,7 @@
 // Efekty wizualne: ślady, "+1", mieszkańcy, pora dnia
 import { CONFIG } from '../data/config.js';
 import { ITEMS } from '../data/items.js';
-import { state } from '../core/state.js';
+import { state, hasBuilt } from '../core/state.js';
 import { el, rand, pick } from '../core/assets.js';
 import { bfs, find, findAll, neighbors } from './grid.js';
 import { TILE } from './mapView.js';
@@ -34,7 +34,7 @@ export function routeDots(layer, path) {
 export function nightfall(shade, map) {
   const left = state.timeLeft / CONFIG.DAY_SECONDS;
   const dusk = Math.min(1, Math.max(0, (0.3 - left) / 0.3));
-  shade.style.opacity = dusk * 0.75;
+  shade.style.opacity = dusk * 0.75 * (hasBuilt('lamp') ? CONFIG.LAMP_NIGHT_FACTOR : 1);
   map.classList.toggle('evening', dusk > 0.15);
 }
 

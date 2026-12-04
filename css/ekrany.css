@@ -7,9 +7,9 @@
 .hud-streak { min-width: 130px; font-weight: 800; font-size: 14px; }
 .hud-streak.hot { color: var(--zagrozenie); animation: pop .4s; }
 .hud-cargo { gap: 4px; font-size: 14px; }
-.slot { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / .18); }
+.slot { width: 28px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / .18); }
 .slot:has(.sprite) { background: #fff; }
-.slot-img { --s: 28px; }
+.slot-img { --s: 24px; }
 .hud-loop-box { margin-left: auto; font-size: 13px; }
 .hud-loop { --value: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(#123b2c 55%, transparent 57%), conic-gradient(var(--obieg) calc(var(--value) * 1%), var(--strata) 0); transition: --value .6s; }
 .hud-loop-value { font-size: 14px; }
@@ -32,7 +32,7 @@
 .start-bg { position: absolute; inset: 0; width: 100%; height: 100%; --s: 100%; }
 .start-bg img { object-fit: cover; }
 .start-bg.is-emoji { display: none; }
-.start-hero { position: relative; margin-top: 90px; text-align: center; color: #fff; }
+.start-hero { position: relative; margin-top: 40px; text-align: center; color: #fff; }
 .start-hero h1 { font-size: 108px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; text-shadow: 0 7px 0 #0b4a38; }
 .subtitle { font-size: 24px; font-weight: 700; margin: 14px 0 34px; color: #06281b; background: #fff; border-radius: 99px; padding: 8px 24px; display: inline-block; }
 .start-buttons { display: flex; justify-content: center; align-items: center; gap: 18px; }
@@ -46,7 +46,7 @@
 .scene-start .credits { color: #fff; }
 .veil { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(10 30 22 / .7); z-index: 10; }
 .info-card { width: 620px; padding: 28px 34px; display: flex; flex-direction: column; gap: 18px; }
-.how-list { padding-left: 24px; line-height: 2.1; font-size: 18px; }
+.how-list { padding-left: 24px; line-height: 1.6; font-size: 17px; }
 .class-code { display: block; margin-top: 16px; font-weight: 700; }
 input[type='text'], input:not([type]) { height: 48px; padding: 0 14px; border: 3px solid var(--tekst); border-radius: 12px; font: 700 18px system-ui, sans-serif; width: 170px; user-select: text; }
 

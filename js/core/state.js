@@ -10,6 +10,11 @@ const initialState = () => ({
   timeLeft: 0,
   points: 0,
   cargo: [],
+  depot: [],                // sprzęt rozładowany w bazie, czeka na sortownię
+  batteries: [],            // baterie – osobny pojemnik i osobny transport
+  toRecycle: [],            // z sortowni do zakładu recyklingu
+  recovered: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },  // łącznie, bez wydawania
+  built: {},                // id budowli -> dzień zbudowania
   materials: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },
   hazardous: 0,
   returned: 0,
@@ -54,7 +59,10 @@ export function scoreDecision(good, points, reason) {
 export const cargoCapacity = () =>
   CONFIG.CARGO_CAPACITY + CONFIG.UPGRADES.capacity.bonus * state.upgrades.capacity;
 
+export const isBattery = (instance) => CONFIG.BATTERY_IDS.includes(instance.id);
+
 export function addCargo(instance) {
+  if (isBattery(instance)) { state.batteries.push(instance); changed('cargo'); return true; }
   if (state.cargo.length >= cargoCapacity()) return false;
   state.cargo.push(instance);
   changed('cargo');
@@ -66,6 +74,31 @@ export function takeCargo() {
   changed('cargo');
   return items;
 }
+
+export function depositCargo() {
+  const items = takeCargo();
+  state.depot.push(...items);
+  return items.length;
+}
+
+export const takeDepot = () => state.depot.splice(0);
+
+export const hasBuilt = (id) => id in state.built;
+// bateria do busa działa tylko następnego dnia, resztę budujemy raz
+export const busBoosted = () => state.built.busBattery === state.day - 1;
+export const isBuildDone = (id) => (id === 'busBattery' ? state.built[id] === state.day : hasBuilt(id));
+export const canAfford = (id) => Object.entries(CONFIG.RECIPES[id]).every(([m, n]) => state.materials[m] >= n);
+
+export function buildRecipe(id) {
+  if (isBuildDone(id) || !canAfford(id)) return false;
+  for (const [m, n] of Object.entries(CONFIG.RECIPES[id])) state.materials[m] -= n;
+  state.built[id] = state.day;
+  changed('materials');
+  if (id === 'blocks') addPoints(CONFIG.BLOCKS_POINTS, 'blocks');
+  return true;
+}
+
+export const hazardPoints = () => CONFIG.POINTS.hazardOk + (hasBuilt('batteryBox') ? CONFIG.BATTERY_BOX_BONUS : 0);
 
 export function recordLost(count) {
   state.lost += count;
@@ -88,6 +121,7 @@ export function recordReturned(instance, how, products = []) {
 
 export function addMaterial(id) {
   state.materials[id] += 1;
+  state.recovered[id] += 1;
   changed('materials');
 }
 
@@ -124,6 +158,9 @@ export function resetDay() {
   state.dayStats = emptyDayStats();
   state.timeLeft = CONFIG.DAY_SECONDS;
   state.cargo = [];
+  state.depot = [];
+  state.batteries = [];
+  state.toRecycle = [];
   state.event = null;
   changed('day');
 }

@@ -66,9 +66,8 @@ function shopCard({ icon, title, desc, effect, owned, cost, label, onBuy }) {
 function network() {
   const row = el('div', 'shop-row');
   Object.entries(CONFIG.NETWORK).forEach(([id, point]) => {
-    const less = point.binReduce ? ', mniej elektrośmieci w koszach' : '';
     row.append(shopCard({
-      icon: ICONS[id], ...TEXTS.network[id], effect: `+${point.itemsPerDay} sprzęty dziennie${less}`,
+      icon: ICONS[id], ...TEXTS.network[id], effect: 'Punkt zbiórki na mapie',
       owned: state.network[id], cost: point.cost, label: 'Zbuduj', onBuy: () => buildPoint(id),
     }));
   });
@@ -115,7 +114,7 @@ function mission() {
 function render() {
   view.shop.replaceChildren(
     el('h3', '', 'Sieć punktów zbierania'), network(),
-    el('h3', '', 'Warsztat Elektrobusa'), workshop(),
+    el('h3', '', 'Warsztat śmieciarki'), workshop(),
     mission(),
   );
 }

@@ -3,8 +3,20 @@ const params = typeof location !== 'undefined' ? new URLSearchParams(location.se
 
 export const CONFIG = {
   DAYS: 3,
+  DEMO: params.has('demo'),          // tryb pokazowy: przeklikiwanie etapów
   DAY_SECONDS: params.get('szybko') === '1' ? 30 : 150,
-  CARGO_CAPACITY: 6,
+  CARGO_CAPACITY: 8,
+  // punkty zbiórki na mapie: ile sprzętu na start i maksimum przed przepełnieniem
+  SPOTS: {
+    ebin:    { start: 3, max: 6 },
+    battery: { start: 3, max: 6 },
+    pszok:   { start: 5, max: 8 },
+    school:  { start: 3, max: 6 },
+    shop:    { start: 4, max: 7 },
+  },
+  SPOT_ADD_SECONDS: [18, 30],
+  SENSOR_SLOW_FACTOR: 1.5,         // czujnik: punkty przepełniają się wolniej
+  BATTERY_IDS: ['bateria', 'powerbank', 'bateria_guzikowa', 'spuchnieta_bateria'],
   BIN_PICK_SECONDS: 10,
   DECAY_PER_SEC: 0.8,              // spadek stanu sprzętu w koszu na sekundę
   REPAIR_MIN_CONDITION: 60,
@@ -30,34 +42,49 @@ export const CONFIG = {
 
   POINTS: {
     pickEwaste: 10, pickTrash: -5, repair: 30, dataNotWiped: -15, materialOk: 5, materialWrong: -3,
-    hazardOk: 15, hazardWrong: -10, wipeWrong: -5, wipeBonus: 20,
+    hazardOk: 15, hazardWrong: -10, toRecycle: 5, wipeWrong: -5, wipeBonus: 20,
   },
   STREAK: [ { min: 10, mult: 2 }, { min: 5, mult: 1.5 } ],   // od najwyższego progu
 
   NETWORK: {
-    pszok:  { cost: 0,   itemsPerDay: 2, binReduce: 0 },
-    school: { cost: 150, itemsPerDay: 3, binReduce: 1 },
-    shop:   { cost: 250, itemsPerDay: 4, binReduce: 1 },
+    pszok:  { cost: 0 },
+    school: { cost: 150 },
+    shop:   { cost: 250 },
   },
   NETWORK_CONDITION: [85, 100],
 
   UPGRADES: {
-    capacity: { title: 'Większa paka', desc: '+2 miejsca w busie', cost: 100, max: 2, bonus: 2 },
-    engine:   { title: 'Mocniejszy silnik', desc: 'Bus jedzie 15% szybciej', cost: 120, max: 1, factor: 0.85 },
-    scanner:  { title: 'Skaner tabliczek', desc: 'Znak kosza widoczny bez najeżdżania', cost: 80, max: 1 },
+    capacity: { title: 'Większa paka', desc: '+2 miejsca na śmieciarce', cost: 100, max: 2, bonus: 2 },
+    engine:   { title: 'Mocniejszy silnik', desc: 'Śmieciarka jedzie 15% szybciej', cost: 120, max: 1, factor: 0.85 },
   },
 
   EVENTS: [
-    { id: 'wystawka', emoji: '⭐', title: 'Wystawka na osiedlu', desc: 'Jeden kosz jest pełen sprzętu – kto pierwszy, ten lepszy!' },
+    { id: 'wystawka', emoji: '⭐', title: 'Wystawka na osiedlu', desc: 'Jeden elektrokosz jest wypchany sprzętem. Zabierz go, zanim się przepełni!' },
     { id: 'remont',   emoji: '🚧', title: 'Remont drogi', desc: 'Jeden odcinek jest zamknięty – szukaj objazdu.' },
-    { id: 'deszcz',   emoji: '🌧️', title: 'Ulewa', desc: 'Sprzęt w koszach niszczy się dwa razy szybciej.' },
-    { id: 'zbiorka',  emoji: '🏫', title: 'Zbiórka w szkole', desc: 'Uczniowie przynoszą sprzęt – szkoła daje dziś podwójnie.' },
+    { id: 'deszcz',   emoji: '🌧️', title: 'Ulewa', desc: 'Sprzęt w punktach niszczy się dwa razy szybciej.' },
+    { id: 'zbiorka',  emoji: '🏫', title: 'Zbiórka w szkole', desc: 'Uczniowie przynoszą dziś do szkoły dwa razy więcej sprzętu.' },
   ],
   EVENT_CARD_SECONDS: 3,
   WYSTAWKA_ITEMS: 6,
   REMONT_TILES: 3,
   RAIN_DECAY_FACTOR: 2,
   ZBIORKA_FACTOR: 2,
+
+  // koszty budowli w fabryce
+  RECIPES: {
+    lamp:       { glass: 2, copper: 1 },
+    busBattery: { lithium: 2, cobalt: 1 },
+    bench:      { plastic: 4 },
+    batteryBox: { plastic: 2, copper: 1 },
+    sensor:     { copper: 2, gold: 1 },
+    blocks:     { plastic: 3 },
+  },
+  BUS_BATTERY_FACTOR: 0.85,        // bus szybszy przez dzień po zbudowaniu
+  LAMP_NIGHT_FACTOR: 0.45,         // latarnia rozjaśnia wieczór
+  BENCH_EXTRA_ITEMS: 1,
+  BATTERY_BOX_BONUS: 5,
+  BLOCKS_POINTS: 40,
+  TRANSPORT_SECONDS: 5,
 
   RESIDENT_EVERY_SECONDS: [8, 12],
   RESIDENT_MAX: 4,

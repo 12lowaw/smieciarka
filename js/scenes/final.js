@@ -1,6 +1,7 @@
 // Finał: wynik, statystyki, misje i tablica wyników
 import { TEXTS } from '../data/texts.js';
 import { MATERIALS } from '../data/items.js';
+import { RECIPES } from '../data/recipes.js';
 import { state, cityLoop } from '../core/state.js';
 import { startGame, backToStart } from '../core/flow.js';
 import { el, button, materialImg, timers } from '../core/assets.js';
@@ -21,10 +22,12 @@ function stats() {
   const row = el('div', 'summary-chips');
   Object.entries(MATERIALS).forEach(([id, m]) => {
     const chip = el('span', `badge mat-${id}`);
-    chip.append(materialImg(id, m, 'badge-img'), el('span', '', `${m.name} ×${state.materials[id]}`));
+    chip.append(materialImg(id, m, 'badge-img'), el('span', '', `${m.name} ×${state.recovered[id]}`));
     row.append(chip);
   });
   box.append(row);
+  const made = Object.keys(state.built).map((id) => RECIPES[id].name);
+  if (made.length) box.append(el('p', '', `🏗️ Zbudowane z odzysku: ${made.join(', ')}`));
   return box;
 }
 

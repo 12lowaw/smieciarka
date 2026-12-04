@@ -1,8 +1,8 @@
-// Sortownia: naprawić, rozłożyć czy do strefy niebezpiecznej
+// Sortownia (mode 'sort') i zakład recyklingu (mode 'recycle')
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { MATERIALS, getItem } from '../data/items.js';
-import { state, scoreDecision, recordReturned, addHazardous } from '../core/state.js';
+import { state, scoreDecision, recordReturned, addHazardous, hazardPoints } from '../core/state.js';
 import { emit } from '../core/events.js';
 import { closeOverlay } from '../core/scenes.js';
 import { el, button, itemImg, materialImg, pick, rand, timers } from '../core/assets.js';
@@ -76,10 +76,17 @@ function showItem() {
   bar.append(fill);
   left.append(itemImg(def, 'item-big'), el('span', 'condition-label', `Stan: ${Math.round(instance.condition)}%`), bar);
   const right = el('div', 'item-info');
+  if (view.mode === 'recycle') {
+    card.append(left, right);
+    view.stage.replaceChildren(card);
+    view.card = card;
+    recycle(instance, def, right);
+    return;
+  }
   const actions = el('div', 'actions');
   actions.append(
     button('🔧 Napraw', 'btn-primary', () => repair(instance, def, card, right)),
-    button('🪛 Rozłóż na części', 'btn-ghost', () => dismantle(instance, def, card, right)),
+    button(TEXTS.sorting.toRecycle, 'btn-ghost', () => sendToPlant(instance, def, card)),
     button('⚠️ Strefa niebezpieczna', 'btn-hazard', () => toHazard(instance, def, card)),
   );
   right.append(el('h3', '', def.name), el('p', '', def.desc), el('p', 'fact', `💡 Ciekawostka: ${def.fact}`), actions);
@@ -108,7 +115,7 @@ function toHazard(instance, def, card) {
     return;
   }
   view.busy = true;
-  scoreDecision(true, CONFIG.POINTS.hazardOk, 'hazardOk');
+  scoreDecision(true, hazardPoints(), 'hazardOk');
   addHazardous();
   recordReturned(instance, 'hazard', []);
   view.session.hazard += 1;
@@ -132,7 +139,7 @@ function repair(instance, def, card, panel) {
   if (view.busy || refuseHazardous(def, card)) return;
   if (!def.repairable || instance.condition < CONFIG.REPAIR_MIN_CONDITION) {
     say(pick(TEXTS.reactions.tooDamaged), 'neutral');
-    dismantle(instance, def, card, panel);
+    sendToPlant(instance, def, card);
     return;
   }
   if (!def.hasData) { repaired(instance); return; }
@@ -165,9 +172,19 @@ function repaired(instance) {
   advance(1400);
 }
 
-function dismantle(instance, def, card, panel) {
+// sortownia tylko decyduje – rozbiórka dzieje się w zakładzie recyklingu
+function sendToPlant(instance, def, card) {
   if (view.busy || refuseHazardous(def, card)) return;
   view.busy = true;
+  state.toRecycle.push(instance);
+  view.session.dismantled += 1;
+  scoreDecision(true, CONFIG.POINTS.toRecycle, 'toRecycle');
+  play('pick');
+  banner(TEXTS.sorting.sent, 'banner-ok');
+  advance();
+}
+
+function recycle(instance, def, panel) {
   view.job = dismantlePanel({
     def,
     targets: view.targets,
@@ -181,6 +198,15 @@ function dismantle(instance, def, card, panel) {
     },
   });
   panel.replaceChildren(el('h3', '', `Rozbiórka: ${def.name}`), view.job.node);
+  if (CONFIG.DEMO) panel.append(button('⚡ Rozłóż automatycznie', 'btn-ghost btn-small', autoRecycle));
+}
+
+function autoRecycle() {
+  const job = view.job;
+  [...job.node.querySelectorAll('.chip')].forEach((chip) => {
+    chip.click();
+    job.drop(chip.dataset.material === 'battery' ? 'hazard' : chip.dataset.material);
+  });
 }
 
 function materialChips() {
@@ -198,43 +224,35 @@ function materialChips() {
 function summary() {
   const { repaired: fixed, dismantled, hazard } = view.session;
   const box = el('article', 'card summary pop');
-  const label = view.source === 'endOfDay' ? 'Podsumowanie dnia ➜' : 'Wracam na trasę ➜';
-  box.append(
-    el('h3', '', 'Gotowe!'),
-    el('p', 'summary-line', `♻️ Wraca do użytku: ${fixed}`),
-    el('p', 'summary-line', `🪛 Rozłożone na części: ${dismantled}`),
-    el('p', 'summary-line', `⚠️ Do strefy niebezpiecznej (z bateriami): ${hazard}`),
-    el('h4', '', 'Zebrane surowce'),
-    materialChips(),
-    button(label, 'btn-primary', () => closeOverlay({
-      processed: view.queue.length, repaired: fixed, dismantled,
-    })),
-  );
+  const recycling = view.mode === 'recycle';
+  const lines = recycling
+    ? [`🪛 Rozłożone i zrecyklingowane: ${dismantled}`, `⚠️ Baterie do niebezpiecznych: ${hazard}`]
+    : [`🔧 Naprawione: ${fixed}`, `📦 Do zakładu recyklingu: ${dismantled}`, `⚠️ Do odpadów niebezpiecznych: ${hazard}`];
+  box.append(el('h3', '', 'Gotowe!'), ...lines.map((t) => el('p', 'summary-line', t)));
+  if (recycling) box.append(el('h4', '', 'Odzyskane surowce'), materialChips());
+  const label = recycling ? TEXTS.plant.send : TEXTS.sorting.next;
+  box.append(button(label, 'btn-primary', () => closeOverlay({ processed: view.queue.length, repaired: fixed, dismantled })));
   view.stage.replaceChildren(box);
 }
 
 function firstVisitHints() {
   if (state.seen.sort) return;
   state.seen.sort = true;
-  [TEXTS.hints.sortRepair, TEXTS.hints.sortDismantle, TEXTS.hints.hazard].forEach((t) => say(t, 'neutral'));
+  [TEXTS.hints.sortRepair, TEXTS.hints.hazard].forEach((t) => say(t, 'neutral'));
 }
 
 export default {
   id: 'sortownia',
   type: 'overlay',
-  mount(root, { items, source, fromNetwork }) {
+  mount(root, { items, mode = 'sort' }) {
     view = {
-      queue: [...items], index: 0, source, timer: timers(), targets: {}, counts: {}, busy: false, job: null,
+      queue: [...items], index: 0, mode, timer: timers(), targets: {}, counts: {}, busy: false, job: null,
       session: { repaired: 0, dismantled: 0, hazard: 0, materials: {} },
     };
-    const box = el('section', 'card sort-window pop');
+    const box = el('section', `card sort-window mode-${mode} pop`);
     const head = el('header', 'window-head');
     view.progress = el('span', 'badge');
-    head.append(el('h2', '', 'Sortownia'));
-    if (source === 'endOfDay') {
-      const sent = fromNetwork ?? items.length;
-      head.append(el('span', 'delivery', `Mieszkańcy oddali dziś ${sent} sprzętów przez sieć punktów!`));
-    }
+    head.append(el('h2', '', mode === 'recycle' ? TEXTS.plant.title : TEXTS.sorting.title));
     head.append(view.progress);
     const belt = el('div', 'belt');
     view.belt = el('div', 'belt-items');
@@ -244,7 +262,8 @@ export default {
     body.append(belt, view.stage);
     box.append(head, body, makeContainers());
     root.append(box);
-    firstVisitHints();
+    if (mode === 'sort') firstVisitHints();
+    else say(TEXTS.hints.sortDismantle, 'neutral');
     showItem();
   },
   unmount() {

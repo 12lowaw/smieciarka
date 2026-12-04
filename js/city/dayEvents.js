@@ -10,7 +10,7 @@ import { fillBin } from './bins.js';
 // Zamyka kilka sąsiednich pól tak, żeby wszystkie cele dało się nadal objechać
 export function pickRoadworks(count) {
   const start = find('E');
-  const goals = findAll('BPSKG');
+  const goals = findAll('BAPSKG');
   const ok = (set) => goals.every((g) => bfs(start, g, set) !== null);
   for (const first of shuffle(roadTiles())) {
     const chosen = [first];
@@ -29,7 +29,7 @@ export function pickRoadworks(count) {
 
 export function applyEvent({ map, bins, blocked, now }) {
   if (state.event === 'wystawka') {
-    const bin = pick(bins);
+    const bin = pick(bins.filter((b) => b.type === 'ebin'));
     fillBin(bin, now, CONFIG.WYSTAWKA_ITEMS);
     bin.star = true;
   }
