@@ -1,0 +1,53 @@
+// Ekran startowy
+import { TEXTS } from '../data/texts.js';
+import { state } from '../core/state.js';
+import { startGame } from '../core/flow.js';
+import { el, button, asset, img } from '../core/assets.js';
+import { CONFIG } from '../data/config.js';
+
+function infoCard(title, content) {
+  const veil = el('div', 'veil');
+  const card = el('div', 'card info-card pop');
+  card.append(el('h2', '', title), content, button('Rozumiem', 'btn-primary', () => veil.remove()));
+  veil.append(card);
+  return veil;
+}
+
+function howTo() {
+  const list = el('ol', 'how-list');
+  TEXTS.start.howTo.forEach((step) => list.append(el('li', '', step)));
+  return infoCard('Jak grać', list);
+}
+
+function classMode() {
+  const body = el('div', '');
+  const label = el('label', 'class-code', 'Kod klasy (opcjonalnie): ');
+  const input = el('input', '');
+  input.maxLength = 8;
+  input.placeholder = 'np. 2B';
+  input.value = state.classCode;
+  input.addEventListener('input', () => { state.classCode = input.value.trim().toUpperCase(); });
+  label.append(input);
+  body.append(el('p', '', TEXTS.start.classMode), label);
+  return infoCard('Tryb klasowy', body);
+}
+
+export default {
+  id: 'start',
+  type: 'screen',
+  mount(root) {
+    const background = img(`assets/img/start-bg.${CONFIG.IMG_EXT}`, '', '', 'start-bg');
+    const hero = el('div', 'start-hero');
+    const buttons = el('div', 'start-buttons');
+    buttons.append(
+      button('▶ Graj', 'btn-primary btn-big', startGame),
+      button('❓ Jak grać', 'btn-ghost', () => root.append(howTo())),
+      button('🏫 Tryb klasowy', 'btn-ghost', () => root.append(classMode())),
+    );
+    hero.append(el('h1', '', TEXTS.start.title), el('p', 'subtitle', TEXTS.start.subtitle), buttons);
+    const street = el('div', 'start-street');
+    street.append(asset('city', 'truck', '🚛', 'Śmieciarka', 'start-truck'), asset('city', 'bus', '🚌', 'Elektrobus', 'start-bus'));
+    root.append(background, hero, street, el('footer', 'credits', TEXTS.final.credits));
+  },
+  unmount() {},
+};
