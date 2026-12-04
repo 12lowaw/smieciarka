@@ -3,14 +3,14 @@ import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { state, newInstance, takeDepot, resetGame } from './state.js';
 import { showScreen, openOverlay } from './scenes.js';
-import { beginDay, goBatteries, openSorting, openPlant, goFactory } from './flow.js';
+import { beginDay, openBatteries, openPlant, goFactory } from './flow.js';
 import { fillState } from './mock.js';
 import { act, pause, currentStage, resetRoute } from './demoPilot.js';
 import { el } from './assets.js';
 
 const WATCH_MS = 300;
 const START_POINTS = 150;                                   // starczy na punkt w szkole
-const STOCK = { copper: 2, plastic: 4, glass: 2 };          // zapas na pierwsze budowle
+const STOCK = { copper: 2, steel: 3, plastic: 4, glass: 2 };   // zapas na pierwsze budowle
 
 const pszok = () => [['smartfon', 90], ['bateria', 95], ['laptop', 70], ['router', 85], ['powerbank', 80], ['toster', 40]]
   .map(([id, c]) => newInstance(id, c));
@@ -32,9 +32,8 @@ const JUMPS = {
   start: () => showScreen('start'),
   miasto: () => beginDay(),
   zbieranie: () => { beginDay(); document.querySelector('.briefing button')?.click?.(); openOverlay('smietnik', { binId: 0, type: 'pszok', items: pszok() }); },
-  baterie: goBatteries,
-  sortownia: () => under('sorting', openSorting, takeDepot()),
-  zaklad: () => under('plant', openPlant, state.toRecycle.splice(0)),
+  zaklad: () => under('plant', openPlant, takeDepot()),
+  baterie: () => under('battery', openBatteries, state.batteries.splice(0)),
   fabryka: goFactory,
   dzien: () => showScreen('koniecDnia'),
   final: () => showScreen('final'),

@@ -56,7 +56,7 @@
 .c-yellow { background: #f5cf2e; } .c-blue { background: #2f6bd3; } .c-green { background: #2c9b55; } .c-grey { background: #6e737a; }
 .awning { left: 0; right: 0; top: 0; height: 9px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(90deg, #e5533d 0 8px, #fff 8px 16px); }
 .pitch { right: 2px; top: 2px; width: 18px; height: 11px; background: #3ea65c; border: 1px solid #fff; }
-.place-garage .place-box { border-color: var(--rywal); }
+.place-plant .place-box { border-color: var(--rywal); }
 .locked .place-box { filter: grayscale(1); opacity: .65; border-color: var(--strata); }
 .locked .lock { display: block; top: 0; left: 2px; font-size: 15px; }
 .built .place-box { border-color: var(--obieg); animation: glow 1.6s infinite; }

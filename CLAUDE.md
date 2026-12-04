@@ -266,3 +266,5 @@ Jeśli kod różni się od opisu wyżej, **ważniejszy jest kod**. Dopasuj się 
 - GitHub Pages: źródło = katalog główny (`.nojekyll`), dokumentacja w `docs/index.html` (odpowiednik `README.md`). Odznaki: `js/ui/badges.js`.
 - Dźwięk: `js/core/audio.js`, `sfx.js` (efekty), `music.js` (muzyka), `js/ui/sound.js` (zdarzenia, przyciski) – wszystko z WebAudio, bez plików.
 - Demo: `js/core/demo.js` (pasek z opisem) + `js/core/demoPilot.js` (autopilot klika prawdziwe przyciski); w demo zegar dnia stoi.
+- **Runda 4 – zastępuje wszystko o sortowni, naprawie, kasowaniu danych i „strefie niebezpiecznej”:** przebieg `miasto` → `transport` → `sortownia` mode `recycle` (zakład przetwarzania) → `transport` → `sortownia` mode `battery` (zakład recyklingu baterii) → `transport` → `fabryka`. Id sceny `sortownia` zostało. Proces: `js/data/processing.js`, `js/sort/phases.js`, `dismantle.js`, `batteryLine.js`. ItemDef nie ma już `hazardous`, `repairable`, `hasData`, `containsBattery`, `materials`. 12 surowców w `MATERIALS`. Pojazd prowadzi gracz (klawisz trzymany).
+

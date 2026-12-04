@@ -10,7 +10,7 @@ const PLACES = {
   P: { id: 'pszok', emoji: '♻️', label: 'PSZOK' },
   S: { id: 'school', emoji: '🏫', label: 'Szkoła' },
   K: { id: 'shop', emoji: '🏪', label: 'Sklep RTV' },
-  G: { id: 'garage', emoji: '🅿️', label: 'Rozładunek' },
+  G: { id: 'plant', emoji: '🏭', label: 'Zakład' },
 };
 
 const road = (x, y) => { const c = charAt(x, y); return c !== undefined && PASSABLE.includes(c); };

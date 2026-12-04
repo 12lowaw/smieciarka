@@ -1,4 +1,4 @@
-// Wiedza: katalog sprzętu, słownik pojęć i hierarchia postępowania z odpadami
+// Wiedza: katalog sprzętu i słownik pojęć
 import { TEXTS } from '../data/texts.js';
 import { ITEMS } from '../data/items.js';
 import { state } from '../core/state.js';
@@ -41,12 +41,4 @@ export function knowledgeButtons(host) {
     button(TEXTS.knowledge.glossary, 'btn-ghost btn-small', () => glossary(host)),
   );
   return row;
-}
-
-export function hierarchyCard() {
-  const box = el('div', 'card');
-  const list = el('ol', 'hierarchy');
-  TEXTS.knowledge.hierarchy.forEach((step) => list.append(el('li', '', step)));
-  box.append(el('h3', '', TEXTS.knowledge.hierarchyTitle), list);
-  return box;
 }

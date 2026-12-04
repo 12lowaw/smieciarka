@@ -16,7 +16,7 @@
 #stage[data-screen='fabryka'] .volta-img { --s: 56px; }
 .factory-main { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
 .stock { display: flex; flex-wrap: wrap; gap: 8px; }
-.recipes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.recipes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .recipes { gap: 8px; }
 .recipes .recipe { flex: none; font-size: 11px; padding: 6px 8px; gap: 3px; }
 .recipes .recipe .recipe-img { --s: 36px; }
@@ -46,10 +46,6 @@
 .bench-slot { width: 74px; height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed var(--strata); border-radius: 14px; opacity: .5; }
 .bench-slot.filled { border: 3px solid var(--obieg); background: #d6f7e9; opacity: 1; }
 .recipe.active { border-color: var(--rywal); }
-.mode-sort .containers-row { display: flex; justify-content: flex-end; }
-.mode-sort .containers-row .container:not(.container-hazard) { display: none; }
-.mode-sort .container-hazard { width: 300px; }
-
 .demo-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 10px; background: #0b1611; z-index: 200; font-family: system-ui, sans-serif; }
 .demo-guide { color: #fff; font-size: 14px; line-height: 1.35; text-align: center; max-width: 1000px; }
 .demo-guide strong { color: var(--zagrozenie); margin-right: 8px; }
@@ -58,3 +54,12 @@
 .demo-bar a.now { background: var(--zagrozenie); }
 .demo-bar button.main { background: var(--obieg); font-size: 13px; }
 .demo-bar button:disabled { opacity: .45; cursor: default; }
+
+/* 15 receptur: węższy panel boczny, żeby karty były szersze */
+.scene-fabryka { grid-template-columns: 230px 1fr; }
+.factory-main { gap: 8px; }
+.factory-main .stock { gap: 4px; }
+.factory-main > .stock .badge { font-size: 12px; padding-block: 1px; }
+.recipes .recipe p { line-height: 1.2; }
+.recipes .recipe { padding-block: 4px; gap: 2px; }
+.recipes .recipe .recipe-img { --s: 28px; }

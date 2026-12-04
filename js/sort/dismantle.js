@@ -1,90 +1,102 @@
-// Rozbiórka: żetony surowców do właściwych pojemników
+// Demontaż w zakładzie: usuwanie elementów → rozdrabnianie → separacja (świetlówki mają własną linię)
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
-import { MATERIALS, PRODUCTS } from '../data/items.js';
-import { scoreDecision, addMaterial, addHazardous, hazardPoints } from '../core/state.js';
-import { emit } from '../core/events.js';
-import { el, materialImg, productImg, pick, shuffle } from '../core/assets.js';
+import { MATERIALS } from '../data/items.js';
+import { DEVICES, PART_TARGET, PART_YIELD, FRACTION_TARGET, LAMP_IDS, LAMP_YIELD, chemistryOf } from '../data/processing.js';
+import { scoreDecision, addMaterial, addBattery } from '../core/state.js';
+import { el, button, materialImg } from '../core/assets.js';
 import { play } from '../core/sfx.js';
+import { matchPhase, stepPhase, say } from './phases.js';
 
-const BATTERY = { name: 'Bateria', emoji: '🔋' };
-const PRODUCTS_MS = 1500;
-const say = (text, mood) => emit('say', { text, mood });
-const defOf = (id) => (id === 'battery' ? BATTERY : MATERIALS[id]);
+const BETWEEN_MS = 500;
+const SHRED_MS = 1500;
 
-function shake(node) {
-  node.classList.remove('shake');
-  void node.offsetWidth;
-  node.classList.add('shake');
+const targetList = (texts) => Object.entries(texts).map(([id, t]) => ({ id, ...t }));
+
+// ctx: { def, timer, gain(materialId), onBattery(), onDone() }
+function frame(ctx, names) {
+  const node = el('div', 'dismantle');
+  const bar = el('ol', 'phase-bar');
+  bar.append(...names.map((n) => el('li', '', n)));
+  const body = el('div', '');
+  node.append(bar, body);
+  const show = (index, content) => {
+    [...bar.children].forEach((li, i) => { li.className = i === index ? 'now' : i < index ? 'done' : ''; });
+    body.replaceChildren(content);
+  };
+  return { node, show };
 }
 
-// targets: { copper: node, …, hazard: node }
-export function dismantlePanel({ def, targets, timer, onMaterial, onBattery, onDone }) {
-  const panel = el('div', 'dismantle pop');
-  const tray = el('div', 'tray');
-  const ids = [...def.materials, ...(def.containsBattery ? ['battery'] : [])];
-  let remaining = ids.length;
-  let selected = null;
+function give(ctx, id) {
+  addMaterial(id);
+  ctx.gain(id);
+}
 
-  function select(chip) {
-    selected?.classList.remove('selected');
-    selected = chip;
-    chip?.classList.add('selected');
-  }
+function removePart(ctx, data, part) {
+  if (part === 'battery') { addBattery(ctx.def.id, chemistryOf(ctx.def.id)); ctx.onBattery(); }
+  (part === 'pcb' ? data.pcb : PART_YIELD[part]).forEach((id) => give(ctx, id));
+  scoreDecision(true, CONFIG.POINTS.materialOk, 'part');
+  play(part === 'battery' ? 'hazard' : 'clink');
+}
 
-  function finished() {
-    const out = el('div', 'outcome pop');
-    out.append(el('h3', '', 'Z tego powstanie:'));
-    const row = el('div', 'outcome-row');
-    def.products.forEach((id) => {
-      const card = el('figure', '');
-      card.append(productImg(id, PRODUCTS[id], 'product-img'), el('figcaption', '', PRODUCTS[id].name));
-      row.append(card);
-    });
-    out.append(row);
-    panel.replaceChildren(out);
-    play('good');
-    timer.later(PRODUCTS_MS, onDone);
-  }
-
-  function drop(target) {
-    if (!selected) { say('Najpierw kliknij żeton, potem pojemnik.', 'neutral'); return; }
-    const chip = selected;
-    const id = chip.dataset.material;
-    const battery = id === 'battery';
-    const good = target === (battery ? 'hazard' : id);
-    if (!good) {
-      scoreDecision(false, CONFIG.POINTS.materialWrong, 'materialWrong');
-      shake(targets[target]);
-      play('bad');
-      say(pick(TEXTS.reactions.materialWrong), 'worried');
-      return;
-    }
-    select(null);
-    chip.remove();
-    if (battery) { addHazardous(); onBattery(); } else { addMaterial(id); onMaterial(id); }
-    scoreDecision(true, battery ? hazardPoints() : CONFIG.POINTS.materialOk, 'material');
-    play(battery ? 'hazard' : 'clink');
-    say(pick(battery ? TEXTS.reactions.hazardOk : TEXTS.reactions.materialOk), 'happy');
-    remaining -= 1;
-    if (!remaining) { api.active = false; finished(); }
-  }
-
-  shuffle(ids).forEach((id) => {
-    const chip = el('button', `chip chip-${id}`);
-    chip.type = 'button';
-    chip.draggable = true;
-    chip.dataset.material = id;
-    chip.append(materialImg(id, defOf(id), 'chip-img'), el('span', '', defOf(id).name));
-    chip.addEventListener('click', () => select(chip));
-    chip.addEventListener('dragstart', (e) => { select(chip); e.dataTransfer.setData('text/plain', id); });
-    tray.append(chip);
+function partsPhase(ctx, data, onDone) {
+  const t = TEXTS.process;
+  return matchPhase({
+    chips: data.parts.map((part) => ({
+      part, to: PART_TARGET[part], label: t.parts[part].label, icon: () => el('span', 'chip-icon', t.parts[part].icon),
+    })),
+    targets: targetList(t.targets),
+    onGood: (chip) => removePart(ctx, data, chip.part),
+    onDone: () => ctx.timer.later(BETWEEN_MS, onDone),
   });
+}
 
-  panel.append(
-    el('p', 'tray-hint', TEXTS.safety.noDiy),
-    el('p', 'tray-hint', 'Kliknij żeton, potem pojemnik (albo przeciągnij).'), tray,
-  );
-  const api = { node: panel, drop, active: true };
-  return api;
+function shredPhase(ctx, onDone) {
+  const box = el('div', 'phase shred pop');
+  const run = button(TEXTS.process.shred, 'btn-primary btn-big shred-button', () => {
+    run.disabled = true;
+    box.classList.add('running');
+    play('machine');
+    ctx.timer.later(SHRED_MS, onDone);
+  });
+  box.append(el('div', 'shred-teeth', '⚙️⚙️⚙️'), el('p', 'tray-hint', TEXTS.process.shredInfo), run);
+  return box;
+}
+
+function separatePhase(ctx, data, onDone) {
+  return matchPhase({
+    chips: data.fractions.map((id) => ({
+      id, to: FRACTION_TARGET[id], label: MATERIALS[id].name, icon: () => materialImg(id, MATERIALS[id], 'chip-img'),
+    })),
+    targets: targetList(TEXTS.process.separators),
+    onGood: (chip) => { give(ctx, chip.id); scoreDecision(true, CONFIG.POINTS.materialOk, 'fraction'); play('clink'); },
+    onDone: () => ctx.timer.later(BETWEEN_MS, onDone),
+  });
+}
+
+function lampLine(ctx) {
+  const t = TEXTS.process.lamp;
+  const { node, show } = frame(ctx, [t.title]);
+  show(0, stepPhase({
+    steps: t.steps,
+    onDone: () => {
+      LAMP_YIELD.forEach((id) => give(ctx, id));
+      say(t.done, 'happy');
+      ctx.timer.later(BETWEEN_MS * 2, ctx.onDone);
+    },
+  }));
+  node.append(el('p', 'tray-hint', t.info));
+  return node;
+}
+
+export function dismantlePanel(ctx) {
+  if (LAMP_IDS.includes(ctx.def.id)) return lampLine(ctx);
+  const data = DEVICES[ctx.def.id];
+  const { node, show } = frame(ctx, TEXTS.process.phases);
+  const separate = () => show(2, separatePhase(ctx, data, ctx.onDone));
+  const shred = () => (data.fractions.length ? show(1, shredPhase(ctx, separate)) : ctx.onDone());
+  if (data.parts.length) show(0, partsPhase(ctx, data, shred));
+  else shred();
+  node.append(el('p', 'tray-hint', TEXTS.safety.noDiy));
+  return node;
 }

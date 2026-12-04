@@ -31,12 +31,7 @@ function sticker(instance, slot, rows) {
     const sign = el('img', `weee ${signAlways() ? 'weee-on' : ''}`);
     sign.src = 'assets/img/ui/przekreslony-kosz.svg';
     sign.alt = 'Znak przekreślonego kosza';
-    const bar = el('span', 'bar condition');
-    const fill = el('span', 'bar-fill');
-    fill.style.width = `${instance.condition}%`;
-    fill.style.background = `hsl(${Math.round(instance.condition * 1.2)} 70% 45%)`;
-    bar.append(fill);
-    node.append(sign, bar);
+    node.append(sign);
   }
   node.append(el('span', 'sticker-name', def.name));
   holdToPeek(node);

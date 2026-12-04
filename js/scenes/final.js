@@ -7,7 +7,7 @@ import { startGame, backToStart } from '../core/flow.js';
 import { el, button, materialImg, timers } from '../core/assets.js';
 import { loadRecords, saveRecord, topRecords } from '../core/records.js';
 import { loopMeter } from '../ui/meter.js';
-import { knowledgeButtons, hierarchyCard } from '../ui/catalog.js';
+import { knowledgeButtons } from '../ui/catalog.js';
 import { quizCard } from '../ui/quiz.js';
 import { badgesCard } from '../ui/badges.js';
 import { brandHeader, factsCard } from '../ui/brand.js';
@@ -20,7 +20,7 @@ function stats() {
   [
     `♻️ Wróciło do obiegu: ${state.returned} szt. (${state.recoveredKg.toFixed(1)} kg)`,
     `🗑️ Stracone: ${state.lost} szt.`,
-    `⚠️ Odpady niebezpieczne oddane: ${state.hazardous}`,
+    `🔋 Baterie w specjalnym zakładzie: ${state.batteriesDone}`,
     `🏫 Punkty w sieci: ${points}/3 · ⭐ zdobyte łącznie: ${state.earned}`,
   ].forEach((line) => box.append(el('p', '', line)));
   const row = el('div', 'summary-chips');
@@ -102,7 +102,7 @@ export default {
       button('Ekran startowy', 'btn-ghost btn-small', backToStart),
     );
     const main = el('div', 'final-main');
-    main.append(stats(), badgesCard(), factsCard(), quizCard(), hierarchyCard(), knowledgeButtons(root), missions(), records());
+    main.append(stats(), badgesCard(), factsCard(), quizCard(), knowledgeButtons(root), missions(), records());
     root.append(side, main, el('footer', 'credits', TEXTS.final.credits));
   },
   unmount() { timer?.clear(); },

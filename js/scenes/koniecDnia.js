@@ -44,7 +44,7 @@ function outcome() {
       el('p', '', day.lost ? TEXTS.dayEnd.lostSome : TEXTS.dayEnd.lostNone),
     ]),
     column('column-loop', '♻️ Wróciło do obiegu', day.returned, [
-      el('p', '', `${day.kg.toFixed(1)} kg · do ponownego użycia: ${day.repaired} · zdemontowane: ${day.dismantled}`),
+      el('p', '', `${day.kg.toFixed(1)} kg · zdemontowane: ${day.dismantled} · baterie przetworzone: ${day.batteries}`),
       products,
     ]),
   );

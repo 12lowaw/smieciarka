@@ -1,9 +1,10 @@
 // Stan gry i funkcje pomocnicze – każda zmiana emituje 'state:changed'
 import { emit } from './events.js';
 import { CONFIG } from '../data/config.js';
-import { getItem } from '../data/items.js';
+import { getItem, MATERIALS } from '../data/items.js';
 
-const emptyDayStats = () => ({ returned: 0, lost: 0, repaired: 0, dismantled: 0, kg: 0, products: {} });
+const emptyDayStats = () => ({ returned: 0, lost: 0, dismantled: 0, batteries: 0, kg: 0, products: {} });
+const noMaterials = () => Object.fromEntries(Object.keys(MATERIALS).map((id) => [id, 0]));
 
 const initialState = () => ({
   day: 1,
@@ -13,15 +14,13 @@ const initialState = () => ({
   goals: {},                // dzień -> czy cel scenariusza osiągnięty
   discovered: {},           // id sprzętu -> odkryty w katalogu
   cargo: [],
-  depot: [],                // sprzęt rozładowany w bazie, czeka na sortownię
+  depot: [],                // sprzęt rozładowany na zakładzie, czeka na demontaż
   batteries: [],            // baterie – osobny pojemnik i osobny transport
-  toRecycle: [],            // z sortowni do zakładu recyklingu
-  recovered: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },  // łącznie, bez wydawania
+  recovered: noMaterials(), // łącznie, bez wydawania
   built: {},                // id budowli -> dzień zbudowania
-  materials: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },
-  hazardous: 0,
+  materials: noMaterials(),
+  batteriesDone: 0,         // baterie przetworzone w specjalnym zakładzie
   returned: 0,
-  repairedTotal: 0,
   lost: 0,
   recoveredKg: 0,
   network: { pszok: true, school: false, shop: false },
@@ -105,7 +104,7 @@ export function buildRecipe(id) {
   return true;
 }
 
-export const hazardPoints = () => CONFIG.POINTS.hazardOk + (hasBuilt('batteryBox') ? CONFIG.BATTERY_BOX_BONUS : 0);
+export const batteryPoints = () => CONFIG.POINTS.batteryOk + (hasBuilt('batteryBox') ? CONFIG.BATTERY_BOX_BONUS : 0);
 
 export function recordLost(count) {
   state.lost += count;
@@ -120,7 +119,6 @@ export function recordReturned(instance, how, products = []) {
   const day = state.dayStats;
   day.returned += 1;
   day.kg += kg;
-  if (how === 'repair') { day.repaired += 1; state.repairedTotal += 1; }
   if (how === 'dismantle') day.dismantled += 1;
   for (const p of products) day.products[p] = (day.products[p] || 0) + 1;
   changed('loop');
@@ -132,9 +130,17 @@ export function addMaterial(id) {
   changed('materials');
 }
 
-export function addHazardous() {
-  state.hazardous += 1;
-  changed('hazardous');
+// bateria wyjęta w demontażu czeka na transport do zakładu recyklingu baterii
+export function addBattery(itemId, chem) {
+  state.batteries.push({ ...newInstance(itemId, 0), chem, part: true });
+  changed('cargo');
+}
+
+export function recordBattery(instance) {
+  state.batteriesDone += 1;
+  state.dayStats.batteries += 1;
+  if (!instance.part) recordReturned(instance, 'battery');   // wyjęte ze sprzętu policzyliśmy razem z nim
+  changed('batteries');
 }
 
 export function buildPoint(id) {
@@ -180,7 +186,6 @@ export function resetDay() {
   state.cargo = [];
   state.depot = [];
   state.batteries = [];
-  state.toRecycle = [];
   state.event = null;
   changed('day');
 }

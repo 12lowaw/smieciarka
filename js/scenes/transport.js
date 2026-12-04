@@ -5,10 +5,9 @@ import { el, button, asset, timers } from '../core/assets.js';
 import { play } from '../core/sfx.js';
 
 const ENDS = {
-  battery: { from: ['battery_bin', '🔋'], to: ['hazard', '⚠️'], truck: ['battery_truck', '🚛'] },
-  sorting: { from: ['pszok', '♻️'], to: ['sorting', '🏢'], truck: ['ewaste_truck', '🚚'] },
-  plant: { from: ['sorting', '🏢'], to: ['plant', '🏭'], truck: ['ewaste_truck', '🚚'] },
-  factory: { from: ['plant', '🏭'], to: ['factory', '🏗️'], truck: ['ewaste_truck', '🚚'] },
+  plant: { from: ['pszok', '♻️'], to: ['plant', '🏭'], truck: ['ewaste_truck', '🚚'] },
+  battery: { from: ['plant', '🏭'], to: ['battery_plant', '🔋'], truck: ['battery_truck', '🚛'] },
+  factory: { from: ['battery_plant', '🏭'], to: ['factory', '🏗️'], truck: ['ewaste_truck', '🚚'] },
 };
 let timer = null;
 
