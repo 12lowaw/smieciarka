@@ -56,8 +56,7 @@ function bindEvents() {
 const SPOT_SOUNDS = { pszok: 'gate', ebin: 'lid', battery: 'batteryLid', school: 'bell', shop: 'bell' };
 
 function windowSound(host) {
-  if (host.querySelector('.sort-window.mode-recycle')) return 'machine';
-  if (host.querySelector('.sort-window')) return 'open';
+  if (host.querySelector('.sort-window')) return 'machine';
   const title = host.querySelector('.bin-window h2')?.textContent;
   return SPOT_SOUNDS[Object.keys(TEXTS.spots).find((k) => TEXTS.spots[k] === title)] || 'open';
 }

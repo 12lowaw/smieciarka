@@ -20,8 +20,7 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 | `factory.svg` | fabryka | 🏗️ |
 | `battery_bin.svg` | pojemnik na baterie | 🔋 |
 | `battery_truck.svg` | transport baterii (z góry, w prawo) | 🚛 |
-| `sorting.svg` | sortownia | 🏢 |
-| `hazard.svg` | odpady niebezpieczne | ⚠️ |
+| `battery_plant.svg` | zakład recyklingu baterii | 🔋 |
 | `ewaste_bin.svg` | pojemnik na elektroodpady | ♻️ |
 
 ## `img/characters/`
@@ -35,13 +34,13 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 
 ## `img/materials/`
 
-`copper.svg`, `gold.svg`, `lithium.svg`, `cobalt.svg`, `glass.svg`, `plastic.svg`, `battery.svg`
+`copper.svg`, `gold.svg`, `lithium.svg`, `cobalt.svg`, `silver.svg`, `steel.svg`, `aluminium.svg`, `nickel.svg`, `manganese.svg`, `zinc.svg`, `glass.svg`, `plastic.svg`, `battery.svg`
 
 ## `img/products/`
 
 `wiring.svg`, `electronics.svg`, `casings.svg`, `furniture.svg`, `reuse.svg`
 
-Budowle z fabryki: `lamp.svg`, `bus_battery.svg`, `bench.svg`, `battery_box.svg`, `sensor.svg`, `blocks.svg`, `wires.svg`, `pots.svg`, `mosaic.svg`, `big_bin.svg`, `trailer.svg`, `school_pc.svg`
+Budowle z fabryki: `lamp.svg`, `bus_battery.svg`, `bench.svg`, `battery_box.svg`, `sensor.svg`, `blocks.svg`, `wires.svg`, `pots.svg`, `mosaic.svg`, `big_bin.svg`, `trailer.svg`, `school_pc.svg`, `bike_rack.svg`, `bike_frame.svg`, `tools.svg`
 
 ## `img/` (opcjonalnie)
 

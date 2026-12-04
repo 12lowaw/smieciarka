@@ -1,7 +1,11 @@
-# Elektrobus – gra o zużytym sprzęcie elektrycznym i elektronicznym
+# Elektrobus: miasto w obiegu
+
+![Znak gry](assets/img/ui/znak.svg)
+
+Gra o zużytym sprzęcie elektrycznym i elektronicznym.
 
 Prototyp konkursowy na **V ElektroEkologiczny Hackathon** (Centrum ElektroEkologii).
-Gra przeglądarkowa dla uczniów szkół ponadpodstawowych o tym, gdzie oddać elektroodpady i co się z nimi dzieje.
+Gra przeglądarkowa dla dzieci i młodzieży 10–15 lat o tym, gdzie oddać elektroodpady i co się z nimi dzieje.
 
 ## Zagraj
 - Gra: [index.html](https://12lowaw.github.io/smieciarka/)
@@ -14,49 +18,59 @@ Adresy działają po włączeniu GitHub Pages (opis niżej).
 | Etap | Co robi gracz |
 |---|---|
 | Zadanie dnia | Czyta scenariusz i cel |
-| Miasto | Pojazdem zbiórki objeżdża PSZOK-i, pojemniki na elektroodpady i na baterie |
-| Rozładunek | Zostawia pełną pakę w bazie |
-| Transport baterii | Zużyte baterie i akumulatory jadą osobno, jako odpady niebezpieczne |
-| Sortownia | Przygotowanie do ponownego użycia (z usunięciem danych), zakład przetwarzania albo odpady niebezpieczne |
-| Zakład przetwarzania | Demontaż i rozdział surowców |
-| Fabryka | Budowanie z odzyskanych surowców według receptur |
+| Miasto | Prowadzi śmieciarkę na elektroodpady po PSZOK-ach, pojemnikach na sprzęt i na baterie |
+| Zakład | Pełną pakę zostawia na zakładzie przetwarzania |
+| Zakład przetwarzania | Wyjmuje ważne części i włącza rozdrabniarkę; świetlówki mają osobną maszynę |
+| Specjalny zakład baterii | Baterie jadą tam osobno; gracz widzi, co zostanie odzyskane |
+| Fabryka | Buduje z odzyskanych surowców według receptur |
 | Koniec dnia | Wynik, cel dnia, nowe punkty zbierania, ulepszenia pojazdu |
 
 Gra trwa 3 dni. Na finale: wynik „miasto w obiegu”, odznaki, quiz, katalog sprzętu, słownik pojęć, misje domowe i tablica wyników.
 
+## Jak przetwarzamy sprzęt (model w grze, uproszczony)
+1. **Demontaż ręczny:** wyjęcie m.in. baterii, płytek drukowanych, dużych ekranów LCD, zewnętrznych przewodów i większych kondensatorów. Taką listę elementów do usunięcia zawiera [załącznik VII dyrektywy 2012/19/UE](https://www.legislation.gov.uk/eudr/2012/19/annex/VII/adopted).
+2. **Dalej osobnymi drogami:** płytki do huty i rafinacji (miedź, złoto, srebro), ekrany, przewody i kondensatory do wyspecjalizowanych instalacji.
+3. **Rozdrabniarka:** mieli resztę i oddaje surowce (w prawdziwych zakładach rozdzielają je kolejne urządzenia; w grze to jeden krok).
+4. **Świetlówki:** osobna, szczelna instalacja, bo zawierają rtęć.
+5. **Baterie:** jadą do specjalnego zakładu.
+
+Jakie surowce daje dany przedmiot, to nasze przybliżenie (`js/data/processing.js`). Zakłady stosują różne technologie.
+
 ## Sterowanie
 | Akcja | Jak |
 |---|---|
-| Jazda | strzałki / WSAD albo przyciski na ekranie; pojazd jedzie dalej sam |
-| Jazda do celu | kliknięcie drogi lub punktu na mapie |
-| Stop | spacja albo ⏹ |
+| Jazda | trzymaj WSAD / strzałki albo przyciski na ekranie |
 | Pauza | Esc albo przycisk |
 | Pozostałe | mysz lub palec |
 
 ## Receptury
 Koszty i punkty: `js/data/config.js`. Receptury są uproszczone na potrzeby gry.
+Surowce: miedź, złoto, srebro, stal, aluminium, lit, kobalt, nikiel, mangan, cynk, szkło, plastik.
 
 | Przedmiot | Surowce | Efekt | Jak często |
 |---|---|---|---|
-| Latarnia solarna | szkło 2, miedź 1 | jaśniejsze wieczory | raz |
-| Bateria do pojazdu | lit 2, kobalt 1 | szybsza jazda następnego dnia | co noc |
-| Ławka przy PSZOK-u | plastik 4 | więcej sprzętu na PSZOK-ach | raz |
-| Pojemnik na baterie | plastik 2, miedź 1 | więcej punktów za odpady niebezpieczne | raz |
-| Czujnik w pojemniku | miedź 2, złoto 1 | punkty zapełniają się wolniej | raz |
+| Latarnia solarna | stal 2, szkło 1, miedź 1 | jaśniejsze wieczory | raz |
+| Bateria do pojazdu | lit 1, kobalt 1, nikiel 1 | szybsza jazda następnego dnia | co noc |
+| Ławka przy PSZOK-u | stal 1, plastik 3 | więcej sprzętu na PSZOK-ach | raz |
+| Pojemnik na baterie | stal 1, plastik 2 | więcej punktów za baterie | raz |
+| Czujnik w pojemniku | miedź 1, złoto 1, srebro 1 | punkty zapełniają się wolniej | raz |
 | Klocki z recyklingu | plastik 3 | 40 pkt | co noc |
 | Nowe przewody | miedź 3, plastik 1 | 50 pkt | co noc |
 | Doniczki | plastik 2 | 25 pkt | co noc |
 | Mozaika szklana | szkło 3 | 40 pkt | co noc |
-| Większe pojemniki | plastik 3, miedź 1 | +2 miejsca w punktach | raz |
-| Przyczepka | plastik 2, miedź 2 | +2 miejsca na pace | raz |
-| Komputer dla szkoły | złoto 1, miedź 2, plastik 2, szkło 1, lit 1 | 150 pkt | raz |
+| Większe pojemniki | stal 3, plastik 1 | +2 miejsca w punktach | raz |
+| Przyczepka | stal 2, aluminium 2 | +2 miejsca na pace | raz |
+| Komputer dla szkoły | złoto, srebro, aluminium, lit po 1, miedź 2, plastik 2 | 150 pkt | raz |
+| Stojak rowerowy | stal 3, cynk 1 | 55 pkt | co noc |
+| Rama rowerowa | aluminium 4 | 60 pkt | co noc |
+| Stalowe narzędzia | stal 2, mangan 1 | 45 pkt | co noc |
 
 ## Licencja
 Kod, muzyka i efekty dźwiękowe: [MIT](LICENSE). Gra nie korzysta z cudzych bibliotek, nagrań ani sampli.
 Logotypy w `assets/img/brand/` nie są objęte tą licencją i należą do ich właścicieli.
 
 ## Dźwięk
-Muzyka w tle (inna dla startu, miasta, sortowni, nocy i finału) oraz efekty powstają w przeglądarce, bez plików.
+Muzyka w tle (inna dla startu, miasta, zakładów, nocy i finału) oraz efekty powstają w przeglądarce, bez plików.
 Przyciski 🎵 i 🔊 wyłączają osobno muzykę i efekty. Dźwięk rusza po pierwszym kliknięciu.
 
 ## Demo na prezentację
@@ -64,7 +78,7 @@ Przyciski 🎵 i 🔊 wyłączają osobno muzykę i efekty. Dźwięk rusza po pi
 Na dole opis bieżącego etapu; w każdej chwili można klikać samodzielnie. Czas dnia w demo stoi.
 
 ## Odznaki
-Zero strat · Mistrz ponownego użycia · Łowca baterii · Budowniczy obiegu · Wszystkie zadania · Znawca sprzętu.
+Zero strat · Łowca metali · Łowca baterii · Budowniczy obiegu · Wszystkie zadania · Znawca sprzętu.
 
 ## Uruchomienie lokalne
 ```bash
@@ -85,8 +99,8 @@ Nie wybierajcie folderu `/docs` jako źródła: wtedy opublikuje się sama dokum
 |---|---|
 | `?demo=start` | prowadzony pokaz z autopilotem |
 | `?szybko=1` | dzień trwa 30 s |
-| `?scena=miasto&dzien=2&event=remont` | wydarzenia: `wystawka`, `remont`, `deszcz`, `zbiorka` |
-| `?scena=sortownia`, `?scena=sortownia&tryb=zaklad` | sortownia i zakład |
+| `?scena=miasto&dzien=2&event=remont` | wydarzenia: `wystawka`, `remont`, `zbiorka` |
+| `?scena=sortownia` | zakład przetwarzania |
 | `?scena=transport`, `?scena=fabryka` | przejazd i fabryka |
 | `?scena=koniecDnia&dzien=2`, `?scena=final` | ekrany |
 
@@ -116,9 +130,9 @@ Własne pliki mp3 (zamiast efektów z syntezatora) i tło startu włącza się w
 
 ## Pomysły na rozwój
 1. Samouczek ze strzałką w pierwszym dniu.
-2. Linia przetwarzania: demontaż, rozdrabnianie, separacja magnetyczna, separacja metali nieżelaznych.
+2. Kolejne linie: ekrany, płytki drukowane i huta jako osobne etapy.
 3. Zlecenia mieszkańców i szkół.
-4. Nowe surowce: stal, aluminium, srebro.
+4. Przedmioty większe: lodówki (usuwanie czynnika chłodniczego), monitory.
 5. Karta wyniku do udostępnienia z misją domową.
 6. Mapa prawdziwych punktów zbierania w gminie.
 7. Tryb nauczyciela: eksport wyników klasy.

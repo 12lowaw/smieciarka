@@ -6,6 +6,7 @@ import { state, cityLoop, cargoCapacity, streakMultiplier } from '../core/state.
 import { on, emit } from '../core/events.js';
 import { el, itemImg } from '../core/assets.js';
 import { soundButtons } from './sound.js';
+import { gameSign } from './brand.js';
 
 const LOW_TIME = 20;
 const VISIBLE = ['miasto', 'transport', 'fabryka', 'koniecDnia'];
@@ -22,9 +23,7 @@ export function initHud() {
   loop.append(loopValue);
   const loopBox = el('div', 'hud-box hud-loop-box');
   loopBox.append(loop, el('span', '', 'Miasto w obiegu'));
-  const logo = el('img', 'hud-logo');
-  logo.src = 'assets/img/brand/cee-ikona.png';
-  logo.alt = 'Centrum ElektroEkologii';
+  const logo = gameSign('hud-logo');
   hud.append(logo, day, time, points, streak, slots, loopBox, ...soundButtons());
 
   let pointer = null;

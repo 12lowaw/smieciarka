@@ -7,6 +7,7 @@ import { emit } from '../core/events.js';
 import { closeOverlay } from '../core/scenes.js';
 import { el, button, fold, asset, itemImg, pick, rand, shuffle, timers } from '../core/assets.js';
 import { play } from '../core/sfx.js';
+import { binSign } from '../ui/brand.js';
 
 const COLUMNS = 5;
 const PRAISE_EVERY = 3;
@@ -31,12 +32,7 @@ function sticker(instance, slot, rows) {
     const sign = el('img', `weee ${signAlways() ? 'weee-on' : ''}`);
     sign.src = 'assets/img/ui/przekreslony-kosz.svg';
     sign.alt = 'Znak przekreślonego kosza';
-    const bar = el('span', 'bar condition');
-    const fill = el('span', 'bar-fill');
-    fill.style.width = `${instance.condition}%`;
-    fill.style.background = `hsl(${Math.round(instance.condition * 1.2)} 70% 45%)`;
-    bar.append(fill);
-    node.append(sign, bar);
+    node.append(sign);
   }
   node.append(el('span', 'sticker-name', def.name));
   holdToPeek(node);
@@ -133,8 +129,8 @@ export default {
     const foot = el('footer', 'window-foot');
     const law = fold(TEXTS.law.title, el('p', '', TEXTS.law.rule));
     law.classList.add('law-note');
+    law.querySelector('summary').prepend(binSign('bin-sign'));
     foot.append(law);
-    if (CONFIG.DEMO) foot.append(button('⚡ Zbierz wszystko', 'btn-ghost', () => [...inside.querySelectorAll('.sticker')].forEach((n) => n.click())));
     foot.append(button('Odjeżdżam ➜', 'btn-primary', leave));
     box.append(head, inside, foot);
     root.append(box);

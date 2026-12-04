@@ -19,7 +19,6 @@ export const CONFIG = {
   BATTERY_IDS: ['bateria', 'powerbank', 'bateria_guzikowa', 'spuchnieta_bateria'],
   BIN_PICK_SECONDS: params.has('demo') ? 60 : 10,   // w demo jest czas na czytanie
   DECAY_PER_SEC: 0.8,              // spadek stanu sprzętu w koszu na sekundę
-  REPAIR_MIN_CONDITION: 60,
   HINT_DAYS: 1,                    // do którego dnia znak kosza widać od razu
   SFX_FILES: [],                   // nazwy dźwięków, które są w assets/sfx jako mp3 (np. 'pick')
   START_BG: false,                 // true, gdy dodacie assets/img/start-bg
@@ -42,10 +41,7 @@ export const CONFIG = {
   BIN_START_CONDITION: [90, 100],
   RARITY_WEIGHT: { common: 3, rare: 1 },
 
-  POINTS: {
-    pickEwaste: 10, pickTrash: -5, repair: 30, dataNotWiped: -15, materialOk: 5, materialWrong: -3,
-    hazardOk: 15, hazardWrong: -10, toRecycle: 5, wipeWrong: -5, wipeBonus: 20,
-  },
+  POINTS: { pickEwaste: 10, pickTrash: -5, materialOk: 5, materialWrong: -3, stepOk: 5, batteryOk: 15 },
   STREAK: [ { min: 10, mult: 2 }, { min: 5, mult: 1.5 } ],   // od najwyższego progu
 
   NETWORK: {
@@ -63,7 +59,6 @@ export const CONFIG = {
   EVENTS: [
     { id: 'wystawka', emoji: '⭐', title: 'Wystawka na osiedlu', desc: 'Jeden pojemnik jest wypchany sprzętem. Zabierz go, zanim się przepełni!' },
     { id: 'remont',   emoji: '🚧', title: 'Remont drogi', desc: 'Jeden odcinek jest zamknięty – szukaj objazdu.' },
-    { id: 'deszcz',   emoji: '🌧️', title: 'Ulewa', desc: 'Sprzęt w punktach niszczy się dwa razy szybciej.' },
     { id: 'zbiorka',  emoji: '🏫', title: 'Zbiórka w szkole', desc: 'Uczniowie przynoszą dziś do szkoły dwa razy więcej sprzętu.' },
   ],
   EVENT_CARD_SECONDS: 3,
@@ -74,25 +69,28 @@ export const CONFIG = {
 
   // koszty budowli w fabryce
   RECIPES: {
-    lamp:       { glass: 2, copper: 1 },
-    busBattery: { lithium: 2, cobalt: 1 },
-    bench:      { plastic: 4 },
-    batteryBox: { plastic: 2, copper: 1 },
-    sensor:     { copper: 2, gold: 1 },
+    lamp:       { steel: 2, glass: 1, copper: 1 },
+    busBattery: { lithium: 1, cobalt: 1, nickel: 1 },
+    bench:      { steel: 1, plastic: 3 },
+    batteryBox: { steel: 1, plastic: 2 },
+    sensor:     { copper: 1, gold: 1, silver: 1 },
     blocks:     { plastic: 3 },
     wires:      { copper: 3, plastic: 1 },
     pots:       { plastic: 2 },
     mosaic:     { glass: 3 },
-    bigBin:     { plastic: 3, copper: 1 },
-    trailer:    { plastic: 2, copper: 2 },
-    schoolPc:   { gold: 1, copper: 2, plastic: 2, glass: 1, lithium: 1 },
+    bigBin:     { steel: 3, plastic: 1 },
+    trailer:    { steel: 2, aluminium: 2 },
+    schoolPc:   { gold: 1, silver: 1, copper: 2, aluminium: 1, plastic: 2, lithium: 1 },
+    bikeRack:   { steel: 3, zinc: 1 },
+    bikeFrame:  { aluminium: 4 },
+    tools:      { steel: 2, manganese: 1 },
   },
   // te receptury można powtarzać co noc; punkty za zbudowanie
-  DAILY_RECIPES: ['busBattery', 'blocks', 'wires', 'pots', 'mosaic'],
-  RECIPE_POINTS: { blocks: 40, wires: 50, pots: 25, mosaic: 40, schoolPc: 150 },
+  DAILY_RECIPES: ['busBattery', 'blocks', 'wires', 'pots', 'mosaic', 'bikeRack', 'bikeFrame', 'tools'],
+  RECIPE_POINTS: { blocks: 40, wires: 50, pots: 25, mosaic: 40, schoolPc: 150, bikeRack: 55, bikeFrame: 60, tools: 45 },
   BIG_BIN_EXTRA: 2,                // większe pojemniki: tyle sztuk więcej przed przepełnieniem
   TRAILER_EXTRA: 2,                // przyczepka: tyle miejsc więcej
-  BADGES: { repaired: 5, batteries: 10, builds: 4, catalog: 20 },
+  BADGES: { metals: 15, batteries: 10, builds: 4, catalog: 20 },
   BUS_BATTERY_FACTOR: 0.85,        // bus szybszy przez dzień po zbudowaniu
   LAMP_NIGHT_FACTOR: 0.45,         // latarnia rozjaśnia wieczór
   BENCH_EXTRA_ITEMS: 1,

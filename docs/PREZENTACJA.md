@@ -1,11 +1,11 @@
-# Prezentacja przed jury (do 5 minut)
+# Elektrobus: miasto w obiegu – prezentacja przed jury (do 5 minut)
 
 Źródło wymagań: [regulamin](https://www.centrumelektroekologii.pl/_files/ugd/f2f530_34dade1e4b594327a5c6598f2462f85d.pdf) §1, §2, §4, §5, §6.
 
 ## 5 pytań z regulaminu
-1. **Dla kogo?** Uczniowie szkół ponadpodstawowych; nauczyciele na lekcji.
+1. **Dla kogo?** Dzieci i młodzież 10–15 lat; nauczyciele na lekcji. (Regulamin mówi o uczniach szkół ponadpodstawowych – przygotujcie odpowiedź.)
 2. **Jaki problem?** Zużyty sprzęt i baterie leżą w szufladach albo trafiają do odpadów zmieszanych.
-3. **Jaka potrzeba?** Wiedzieć, gdzie oddać sprzęt, co się z nim dzieje i jak zadbać o dane.
+3. **Jaka potrzeba?** Wiedzieć, gdzie oddać sprzęt i co naprawdę dzieje się z nim w zakładzie.
 4. **Korzyści:** dla gracza praktyczna wiedza i misje do zrobienia w domu; dla Organizatora gra nawiązująca do tematów warsztatów, działająca w przeglądarce.
 5. **Technologie:** HTML, CSS, JavaScript (ES modules), SVG, bez bibliotek. AI: Claude Code.
 
@@ -13,7 +13,7 @@
 | Czas | Co |
 |---|---|
 | 0:00–0:40 | Problem: 16 kg elektrośmieci na mieszkańca UE rocznie, 7 kg zbierane i przetwarzane (źródło: centrumelektroekologii.pl/o-nas) |
-| 0:40–3:30 | Demo `?demo=start`: zadanie dnia → PSZOK → sortownia z kasowaniem danych → zakład → fabryka |
+| 0:40–3:30 | Demo `?demo=start`: zadanie dnia → PSZOK → rozkładanie w zakładzie → baterie na specjalny zakład → fabryka |
 | 3:30–4:15 | Finał: quiz, katalog, misje domowe, tryb klasowy |
 | 4:15–5:00 | Promocja, wartość dla branży, co dalej |
 
@@ -22,7 +22,7 @@
 - **Wykonanie:** grywalny prototyp, tryb demo, działa bez internetu.
 - **Promocja:** tryb klasowy z tablicą wyników, misje domowe, odesłanie na warsztaty.
 - **Wartość dla branży:** promuje punkty zbierania i selektywne zbieranie.
-- **Jasność:** jedno zdanie: „Ratujesz sprzęt, zanim przepadnie, i zamykasz obieg”.
+- **Jasność:** jedno zdanie: „Zbierasz sprzęt, rozkładasz go jak w zakładzie i zamykasz obieg”.
 
 ## Wykorzystanie AI (obowiązkowa informacja, §1 ust. 8 lit. b)
 Claude Code: kod, teksty, proste ikony SVG, research strony i regulaminu, testy przebiegu.

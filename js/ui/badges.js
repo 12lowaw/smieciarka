@@ -8,8 +8,8 @@ const count = (obj) => Object.values(obj).filter(Boolean).length;
 
 const RULES = {
   noLoss: () => state.lost === 0 && state.returned > 0,
-  reuse: () => state.repairedTotal >= CONFIG.BADGES.repaired,
-  battery: () => state.hazardous >= CONFIG.BADGES.batteries,
+  metals: () => state.recovered.steel + state.recovered.aluminium + state.recovered.copper >= CONFIG.BADGES.metals,
+  battery: () => state.batteriesDone >= CONFIG.BADGES.batteries,
   maker: () => Object.keys(state.built).length >= CONFIG.BADGES.builds,
   goals: () => count(state.goals) >= CONFIG.DAYS,
   catalog: () => count(state.discovered) >= CONFIG.BADGES.catalog,

@@ -1,7 +1,8 @@
 // Przebieg gry: start → dni → koniec dnia → finał
 import { CONFIG } from '../data/config.js';
 import { emit, on } from './events.js';
-import { state, resetDay, resetGame, takeCargo, takeDepot, recordReturned, addHazardous, addPoints, hazardPoints } from './state.js';
+import { state, resetDay, resetGame, takeCargo, takeDepot, addMaterial, addPoints, recordBattery, batteryPoints } from './state.js';
+import { batteryYield } from '../data/processing.js';
 import { showScreen, openOverlay, closeOverlay, isOverlayOpen } from './scenes.js';
 import { pick } from './assets.js';
 
@@ -47,8 +48,8 @@ function afterOverlay(fn) {
   const off = on('overlay:closed', () => { off(); afterOverlay(fn); });
 }
 
-// Noc: baterie → sortownia → zakład recyklingu → fabryka → podsumowanie
-const drive = (leg, count, onDone) => showScreen('transport', { leg, count, onDone });
+// Noc: zakład przetwarzania → specjalny zakład baterii → fabryka → podsumowanie
+const drive = (leg, params) => showScreen('transport', { leg, ...params });
 
 function whenClosed(fn) {
   const off = on('overlay:closed', ({ id }) => {
@@ -58,42 +59,32 @@ function whenClosed(fn) {
   });
 }
 
-export function goFactory() { drive('factory', 0, () => showScreen('fabryka')); }
+export function goFactory() { drive('factory', { onDone: () => showScreen('fabryka') }); }
 
-export function openPlant(items) {
-  whenClosed(goFactory);
-  openOverlay('sortownia', { items, mode: 'recycle' });
-}
-
-export function goPlant() {
-  const items = state.toRecycle.splice(0);
-  if (!items.length) { showScreen('fabryka'); return; }
-  drive('plant', items.length, () => openPlant(items));
-}
-
-export function openSorting(items) {
-  whenClosed(goPlant);
-  openOverlay('sortownia', { items, mode: 'sort' });
-}
-
-export function goSorting() {
-  const items = takeDepot();
-  if (!items.length) { goPlant(); return; }
-  drive('sorting', items.length, () => openSorting(items));
-}
-
-function handOverBatteries(list) {
+// specjalny zakład sam zajmuje się bateriami i oddaje surowce
+function deliverBatteries(list) {
+  batteryYield(list).forEach(addMaterial);
   list.forEach((instance) => {
-    addHazardous();
-    addPoints(hazardPoints(), 'battery');
-    recordReturned(instance, 'hazard');
+    addPoints(batteryPoints(), 'battery');
+    recordBattery(instance);
   });
 }
 
 export function goBatteries() {
   const list = state.batteries.splice(0);
-  if (!list.length) { goSorting(); return; }
-  drive('battery', list.length, () => { handOverBatteries(list); goSorting(); });
+  if (!list.length) { goFactory(); return; }
+  drive('battery', { count: list.length, recovered: batteryYield(list), onDone: () => { deliverBatteries(list); goFactory(); } });
+}
+
+export function openPlant(items) {
+  whenClosed(goBatteries);
+  openOverlay('sortownia', { items });
+}
+
+export function goPlant() {
+  const items = takeDepot();
+  if (!items.length) { goBatteries(); return; }
+  drive('plant', { count: items.length, onDone: () => openPlant(items) });
 }
 
 export function finishDay() {
@@ -103,6 +94,6 @@ export function finishDay() {
   emit('day:end', { day: state.day });
   afterOverlay(() => {
     state.depot.push(...takeCargo());
-    goBatteries();
+    goPlant();
   });
 }

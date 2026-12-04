@@ -10,10 +10,10 @@ Wszystkie grafiki wyświetlane w obecnej rozgrywce mają plik. Brakuje tylko opc
 ## Do podmiany (są tylko proste ikony zastępcze)
 | Folder w `assets/img/` | Pliki |
 |---|---|
-| `city/` | battery_bin.svg, battery_truck.svg, ewaste_bin.svg, ewaste_truck.svg, factory.svg, garage.svg, hazard.svg, plant.svg, pszok.svg, school.svg, shop.svg, sorting.svg |
+| `city/` | battery_bin.svg, battery_plant.svg, battery_truck.svg, ewaste_bin.svg, ewaste_truck.svg, factory.svg, garage.svg, plant.svg, pszok.svg, school.svg, shop.svg |
 | `characters/` | volta-happy.svg, volta-worried.svg, volta.svg, worker.svg |
-| `materials/` | battery.svg, cobalt.svg, copper.svg, glass.svg, gold.svg, lithium.svg, plastic.svg |
-| `products/` | battery_box.svg, bench.svg, big_bin.svg, blocks.svg, bus_battery.svg, casings.svg, electronics.svg, furniture.svg, lamp.svg, mosaic.svg, pots.svg, reuse.svg, school_pc.svg, sensor.svg, trailer.svg, wires.svg, wiring.svg |
+| `materials/` | aluminium.svg, battery.svg, cobalt.svg, copper.svg, glass.svg, gold.svg, lithium.svg, manganese.svg, nickel.svg, plastic.svg, silver.svg, steel.svg, zinc.svg |
+| `products/` | battery_box.svg, bench.svg, big_bin.svg, bike_frame.svg, bike_rack.svg, blocks.svg, bus_battery.svg, casings.svg, electronics.svg, furniture.svg, lamp.svg, mosaic.svg, pots.svg, school_pc.svg, sensor.svg, tools.svg, trailer.svg, wires.svg, wiring.svg |
 | `items/` | smartfon.svg, laptop.svg, tablet.svg, smartwatch.svg, konsola.svg, sluchawki.svg, pilot.svg, zabawka.svg, myszka.svg, suszarka.svg, czajnik.svg, toster.svg, ladowarka.svg, kable.svg, zarowka_led.svg, bateria.svg, powerbank.svg, swietlowka.svg, pendrive.svg, dysk_zewnetrzny.svg, aparat_cyfrowy.svg, czytnik_ebookow.svg, router.svg, pad_do_gier.svg, klawiatura.svg, glosnik_bluetooth.svg, lampka_biurkowa.svg, lampki_choinkowe.svg, golarka.svg, szczoteczka_elektryczna.svg, budzik.svg, kalkulator.svg, latarka.svg, kabel_hdmi.svg, mikser.svg, radio.svg, bateria_guzikowa.svg, spuchnieta_bateria.svg, swietlowka_liniowa.svg |
 
 Pojazdy (`city/ewaste_truck`, `city/battery_truck`): widok z góry, przodem w prawo, przezroczyste tło.

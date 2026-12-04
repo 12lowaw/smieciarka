@@ -7,10 +7,11 @@ import { startGame, backToStart } from '../core/flow.js';
 import { el, button, materialImg, timers } from '../core/assets.js';
 import { loadRecords, saveRecord, topRecords } from '../core/records.js';
 import { loopMeter } from '../ui/meter.js';
-import { knowledgeButtons, hierarchyCard } from '../ui/catalog.js';
+import { knowledgeButtons } from '../ui/catalog.js';
 import { quizCard } from '../ui/quiz.js';
+import { soundButtons } from '../ui/sound.js';
 import { badgesCard } from '../ui/badges.js';
-import { brandHeader, factsCard } from '../ui/brand.js';
+import { brandHeader, factsCard, gameLogo } from '../ui/brand.js';
 
 let timer = null;
 
@@ -20,7 +21,7 @@ function stats() {
   [
     `♻️ Wróciło do obiegu: ${state.returned} szt. (${state.recoveredKg.toFixed(1)} kg)`,
     `🗑️ Stracone: ${state.lost} szt.`,
-    `⚠️ Odpady niebezpieczne oddane: ${state.hazardous}`,
+    `🔋 Baterie w specjalnym zakładzie: ${state.batteriesDone}`,
     `🏫 Punkty w sieci: ${points}/3 · ⭐ zdobyte łącznie: ${state.earned}`,
   ].forEach((line) => box.append(el('p', '', line)));
   const row = el('div', 'summary-chips');
@@ -88,6 +89,13 @@ function records() {
   return box;
 }
 
+// powrót i dźwięk w jednym rzędzie, żeby nic się nie nakładało
+function bottomRow() {
+  const row = el('div', 'final-row');
+  row.append(button('Ekran startowy', 'btn-ghost btn-small', backToStart), ...soundButtons());
+  return row;
+}
+
 export default {
   id: 'final',
   type: 'screen',
@@ -97,12 +105,12 @@ export default {
     const tier = TEXTS.final.tiers.find((t) => value >= t.min);
     const side = el('div', 'final-side');
     side.append(
-      brandHeader(), loopMeter(0, value, timer), el('h2', '', tier.title), el('p', 'verdict', tier.text),
+      brandHeader(), gameLogo(), loopMeter(0, value, timer), el('h2', '', tier.title), el('p', 'verdict', tier.text),
       button('Zagraj jeszcze raz', 'btn-primary btn-big', startGame),
-      button('Ekran startowy', 'btn-ghost btn-small', backToStart),
+      bottomRow(),
     );
     const main = el('div', 'final-main');
-    main.append(stats(), badgesCard(), factsCard(), quizCard(), hierarchyCard(), knowledgeButtons(root), missions(), records());
+    main.append(stats(), badgesCard(), factsCard(), quizCard(), knowledgeButtons(root), missions(), records());
     root.append(side, main, el('footer', 'credits', TEXTS.final.credits));
   },
   unmount() { timer?.clear(); },

@@ -5,7 +5,7 @@ import { startGame } from '../core/flow.js';
 import { el, button, fold, asset, img } from '../core/assets.js';
 import { CONFIG } from '../data/config.js';
 import { knowledgeButtons } from '../ui/catalog.js';
-import { brandHeader, organizer } from '../ui/brand.js';
+import { brandHeader, organizer, gameLogo, binSign } from '../ui/brand.js';
 
 function infoCard(title, content) {
   const veil = el('div', 'veil');
@@ -52,7 +52,8 @@ export default {
       asset('city', 'ewaste_bin', '♻️', 'Pojemnik na elektroodpady', 'law-img'));
     const law = fold(TEXTS.law.title, body);
     law.classList.add('law-box');
-    hero.append(el('h1', '', TEXTS.start.title), el('p', 'subtitle', TEXTS.start.subtitle), buttons, knowledgeButtons(root), law);
+    law.querySelector('summary').prepend(binSign('bin-sign'));
+    hero.append(gameLogo(), el('p', 'subtitle', TEXTS.start.subtitle), buttons, knowledgeButtons(root), law);
     const street = el('div', 'start-street');
     street.append(asset('city', 'battery_truck', '🚛', 'Transport baterii', 'start-truck'), asset('city', 'ewaste_truck', '🚚', 'Pojazd zbiórki', 'start-bus'));
     root.append(background, brandHeader(), organizer(), hero, street, el('footer', 'credits', TEXTS.final.credits));
