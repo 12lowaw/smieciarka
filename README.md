@@ -70,7 +70,7 @@ Kod, muzyka i efekty dźwiękowe: [MIT](LICENSE). Gra nie korzysta z cudzych bib
 Logotypy w `assets/img/brand/` nie są objęte tą licencją i należą do ich właścicieli.
 
 ## Dźwięk
-Muzyka w tle (inna dla startu, miasta, zakładów, nocy i finału) oraz efekty powstają w przeglądarce, bez plików.
+Pięć własnych utworów (start, miasto, zakład, noc, finał) i efekty powstają w przeglądarce, bez plików. Nuty: `js/data/songs.js`.
 Przyciski 🎵 i 🔊 wyłączają osobno muzykę i efekty. Dźwięk rusza po pierwszym kliknięciu.
 
 ## Demo na prezentację
