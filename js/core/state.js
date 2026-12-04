@@ -9,6 +9,9 @@ const initialState = () => ({
   day: 1,
   timeLeft: 0,
   points: 0,
+  earned: 0,                // punkty zdobyte łącznie (do rankingu)
+  goals: {},                // dzień -> czy cel scenariusza osiągnięty
+  discovered: {},           // id sprzętu -> odkryty w katalogu
   cargo: [],
   depot: [],                // sprzęt rozładowany w bazie, czeka na sortownię
   batteries: [],            // baterie – osobny pojemnik i osobny transport
@@ -41,6 +44,7 @@ const changed = (key, extra = {}) => emit('state:changed', { key, ...extra });
 export function addPoints(n, reason) {
   const before = state.points;
   state.points = Math.max(0, state.points + n);
+  if (n > 0) state.earned += n;
   changed('points', { delta: state.points - before, reason });
 }
 
@@ -62,6 +66,7 @@ export const cargoCapacity = () =>
 export const isBattery = (instance) => CONFIG.BATTERY_IDS.includes(instance.id);
 
 export function addCargo(instance) {
+  if (isBattery(instance) || state.cargo.length < cargoCapacity()) state.discovered[instance.id] = true;
   if (isBattery(instance)) { state.batteries.push(instance); changed('cargo'); return true; }
   if (state.cargo.length >= cargoCapacity()) return false;
   state.cargo.push(instance);
@@ -147,6 +152,19 @@ export function buyUpgrade(id) {
   state.upgrades[id] += 1;
   changed('upgrades');
   return true;
+}
+
+// cel scenariusza: liczony raz, na koniec dnia
+export function settleScenario() {
+  const index = Math.min(state.day, CONFIG.SCENARIO_GOALS.length) - 1;
+  const built = Object.values(state.built).filter((day) => day === state.day).length;
+  const value = [state.dayStats.returned, state.dayStats.dismantled, built][index];
+  const target = CONFIG.SCENARIO_GOALS[index];
+  if (!(state.day in state.goals)) {
+    state.goals[state.day] = value >= target;
+    if (state.goals[state.day]) addPoints(CONFIG.SCENARIO_BONUS, 'scenario');
+  }
+  return { index, value, target, done: state.goals[state.day] };
 }
 
 export const cityLoop = () => Math.round((100 * state.returned) / Math.max(1, state.returned + state.lost));

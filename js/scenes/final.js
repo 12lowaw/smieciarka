@@ -7,6 +7,9 @@ import { startGame, backToStart } from '../core/flow.js';
 import { el, button, materialImg, timers } from '../core/assets.js';
 import { loadRecords, saveRecord, topRecords } from '../core/records.js';
 import { loopMeter } from '../ui/meter.js';
+import { knowledgeButtons, hierarchyCard } from '../ui/catalog.js';
+import { quizCard } from '../ui/quiz.js';
+import { brandHeader, factsCard } from '../ui/brand.js';
 
 let timer = null;
 
@@ -16,8 +19,8 @@ function stats() {
   [
     `♻️ Wróciło do obiegu: ${state.returned} szt. (${state.recoveredKg.toFixed(1)} kg)`,
     `🗑️ Stracone: ${state.lost} szt.`,
-    `⚠️ Bezpiecznie oddane: ${state.hazardous}`,
-    `🏫 Punkty w sieci: ${points}/3 · ⭐ ${state.points}`,
+    `⚠️ Odpady niebezpieczne oddane: ${state.hazardous}`,
+    `🏫 Punkty w sieci: ${points}/3 · ⭐ zdobyte łącznie: ${state.earned}`,
   ].forEach((line) => box.append(el('p', '', line)));
   const row = el('div', 'summary-chips');
   Object.entries(MATERIALS).forEach(([id, m]) => {
@@ -74,7 +77,7 @@ function records() {
     e.preventDefault();
     const name = nick.value.trim();
     if (!name) return;
-    const own = { nick: name, obieg: cityLoop(), punkty: state.points, klasa: state.classCode, data: new Date().toISOString().slice(0, 10) };
+    const own = { nick: name, obieg: cityLoop(), punkty: state.earned, klasa: state.classCode, data: new Date().toISOString().slice(0, 10) };
     const next = table(saveRecord(own), own);
     list.replaceWith(next);
     list = next;
@@ -93,12 +96,12 @@ export default {
     const tier = TEXTS.final.tiers.find((t) => value >= t.min);
     const side = el('div', 'final-side');
     side.append(
-      loopMeter(0, value, timer), el('h2', '', tier.title), el('p', 'verdict', tier.text),
+      brandHeader(), loopMeter(0, value, timer), el('h2', '', tier.title), el('p', 'verdict', tier.text),
       button('Zagraj jeszcze raz', 'btn-primary btn-big', startGame),
       button('Ekran startowy', 'btn-ghost btn-small', backToStart),
     );
     const main = el('div', 'final-main');
-    main.append(stats(), missions(), records());
+    main.append(stats(), factsCard(), quizCard(), hierarchyCard(), knowledgeButtons(root), missions(), records());
     root.append(side, main, el('footer', 'credits', TEXTS.final.credits));
   },
   unmount() { timer?.clear(); },

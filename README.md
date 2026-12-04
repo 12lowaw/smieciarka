@@ -11,6 +11,8 @@ Otwórz http://localhost:5500 (albo VS Code → Live Server). Z `file://` gra ni
 ## Sterowanie
 Strzałki / WSAD albo przyciski na ekranie. Reszta myszką lub palcem.
 
+Dźwięki mp3 i tło startu włącza się w `js/data/config.js` (`SFX_FILES`, `START_BG`).
+
 ## Tryb testowy
 | Adres | Co |
 |---|---|
@@ -26,6 +28,8 @@ Lista wszystkich nazw plików: [`assets/README.md`](assets/README.md). Wrzuć SV
 
 ## Dokumenty
 - [`CLAUDE.md`](CLAUDE.md) – kontrakt projektu
+- [`docs/PREZENTACJA.md`](docs/PREZENTACJA.md) – prezentacja dla jury i co poprawić
+- [`docs/zadania/11-slownictwo-i-wiedza.md`](docs/zadania/11-slownictwo-i-wiedza.md) – słownictwo, katalog, quiz, pomysły
 - [`docs/zadania/10-elektrosmieciarka-demo.md`](docs/zadania/10-elektrosmieciarka-demo.md) – aktualny przebieg, co i jak, demo
 - [`docs/zadania/09-lancuch-obiegu.md`](docs/zadania/09-lancuch-obiegu.md) – PSZOK, zakład, fabryka
 - [`docs/POMYSLY.md`](docs/POMYSLY.md) – błędy w założeniach, poprawki i rozbudowy

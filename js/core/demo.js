@@ -15,7 +15,7 @@ const under = (leg, open, items) => { showScreen('transport', { leg }); open(ite
 const STAGES = [
   ['start', '1. Start', () => showScreen('start')],
   ['miasto', '2. Miasto', () => beginDay()],
-  ['zbieranie', '3. PSZOK', () => { beginDay(); openOverlay('smietnik', { binId: 0, type: 'pszok', items: pszok() }); }],
+  ['zbieranie', '3. PSZOK', () => { beginDay(); document.querySelector('.briefing button')?.click?.(); openOverlay('smietnik', { binId: 0, type: 'pszok', items: pszok() }); }],
   ['baterie', '4. Baterie', goBatteries],
   ['sortownia', '5. Sortownia', () => under('sorting', openSorting, takeDepot())],
   ['zaklad', '6. Zakład', () => under('plant', openPlant, state.toRecycle.splice(0))],

@@ -2,7 +2,7 @@
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { PRODUCTS } from '../data/items.js';
-import { state, cityLoop, buildPoint, buyUpgrade } from '../core/state.js';
+import { state, cityLoop, buildPoint, buyUpgrade, settleScenario } from '../core/state.js';
 import { nextDay } from '../core/flow.js';
 import { emit } from '../core/events.js';
 import { el, button, asset, productImg, pick, timers } from '../core/assets.js';
@@ -39,16 +39,24 @@ function outcome() {
   });
   const wrap = el('div', 'columns');
   wrap.append(
-    column('column-lost', '🗑️ Stracone w śmietniku', day.lost, [
-      asset('city', 'bin', '🗑️', 'Śmietnik', 'column-img'),
-      el('p', '', day.lost ? 'Surowce przepadły.' : 'Dziś nic nie przepadło!'),
+    column('column-lost', TEXTS.dayEnd.lostTitle, day.lost, [
+      asset('city', 'ewaste_bin', '♻️', 'Pojemnik na zużyty sprzęt', 'column-img'),
+      el('p', '', day.lost ? TEXTS.dayEnd.lostSome : TEXTS.dayEnd.lostNone),
     ]),
     column('column-loop', '♻️ Wróciło do obiegu', day.returned, [
-      el('p', '', `${day.kg.toFixed(1)} kg · naprawione: ${day.repaired} · rozłożone: ${day.dismantled}`),
+      el('p', '', `${day.kg.toFixed(1)} kg · do ponownego użycia: ${day.repaired} · zdemontowane: ${day.dismantled}`),
       products,
     ]),
   );
   return wrap;
+}
+
+function scenarioResult(result) {
+  const day = TEXTS.scenario.days[result.index];
+  const status = result.done ? `${TEXTS.scenario.done} +${CONFIG.SCENARIO_BONUS} ⭐` : TEXTS.scenario.missed;
+  const box = el('div', `card scenario-result ${result.done ? 'done' : ''}`);
+  box.append(el('strong', '', `${day.title} – ${status}`), el('span', '', `${Math.min(result.value, result.target)}/${result.target}`));
+  return box;
 }
 
 function shopCard({ icon, title, desc, effect, owned, cost, label, onBuy }) {
@@ -114,7 +122,7 @@ function mission() {
 function render() {
   view.shop.replaceChildren(
     el('h3', '', 'Sieć punktów zbierania'), network(),
-    el('h3', '', 'Warsztat śmieciarki'), workshop(),
+    el('h3', '', 'Warsztat pojazdu zbiórki'), workshop(),
     mission(),
   );
 }
@@ -124,6 +132,7 @@ export default {
   type: 'screen',
   mount(root) {
     view = { timer: timers() };
+    const result = settleScenario();
     const value = cityLoop();
     const last = state.day >= CONFIG.DAYS;
     const side = el('div', 'end-side');
@@ -135,7 +144,7 @@ export default {
     );
     const main = el('div', 'end-main');
     view.shop = el('div', 'end-shop');
-    main.append(outcome(), view.shop);
+    main.append(scenarioResult(result), outcome(), view.shop);
     root.append(side, main);
     render();
     if (!state.seen.network) { state.seen.network = true; emit('say', { text: TEXTS.hints.network, mood: 'neutral' }); }

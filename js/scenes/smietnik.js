@@ -122,7 +122,7 @@ export default {
     const label = el('strong', 'time-label', `${CONFIG.BIN_PICK_SECONDS} s`);
     bar.append(fill);
     view.load = el('span', 'badge');
-    view.busIcon = asset('city', 'ewaste_truck', '🚚', 'Elektrośmieciarka', 'bus-target');
+    view.busIcon = asset('city', 'ewaste_truck', '🚚', 'Pojazd zbiórki', 'bus-target');
     head.append(el('h2', '', TEXTS.spots[type]), bar, label, view.load, view.busIcon);
 
     const inside = el('div', 'bin-inside');

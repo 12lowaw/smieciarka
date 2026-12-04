@@ -21,6 +21,8 @@ export const CONFIG = {
   DECAY_PER_SEC: 0.8,              // spadek stanu sprzętu w koszu na sekundę
   REPAIR_MIN_CONDITION: 60,
   HINT_DAYS: 1,                    // do którego dnia znak kosza widać od razu
+  SFX_FILES: [],                   // nazwy dźwięków, które są w assets/sfx jako mp3 (np. 'pick')
+  START_BG: false,                 // true, gdy dodacie assets/img/start-bg
   IMG_EXT: 'svg',                  // 'svg' albo 'png' – drugie rozszerzenie i tak jest próbowane
 
   BUS_TILE_SECONDS: 0.16,
@@ -54,12 +56,12 @@ export const CONFIG = {
   NETWORK_CONDITION: [85, 100],
 
   UPGRADES: {
-    capacity: { title: 'Większa paka', desc: '+2 miejsca na śmieciarce', cost: 100, max: 2, bonus: 2 },
-    engine:   { title: 'Mocniejszy silnik', desc: 'Śmieciarka jedzie 15% szybciej', cost: 120, max: 1, factor: 0.85 },
+    capacity: { title: 'Większa paka', desc: '+2 miejsca w pojeździe', cost: 100, max: 2, bonus: 2 },
+    engine:   { title: 'Mocniejszy silnik', desc: 'Pojazd jedzie 15% szybciej', cost: 120, max: 1, factor: 0.85 },
   },
 
   EVENTS: [
-    { id: 'wystawka', emoji: '⭐', title: 'Wystawka na osiedlu', desc: 'Jeden elektrokosz jest wypchany sprzętem. Zabierz go, zanim się przepełni!' },
+    { id: 'wystawka', emoji: '⭐', title: 'Wystawka na osiedlu', desc: 'Jeden pojemnik jest wypchany sprzętem. Zabierz go, zanim się przepełni!' },
     { id: 'remont',   emoji: '🚧', title: 'Remont drogi', desc: 'Jeden odcinek jest zamknięty – szukaj objazdu.' },
     { id: 'deszcz',   emoji: '🌧️', title: 'Ulewa', desc: 'Sprzęt w punktach niszczy się dwa razy szybciej.' },
     { id: 'zbiorka',  emoji: '🏫', title: 'Zbiórka w szkole', desc: 'Uczniowie przynoszą dziś do szkoły dwa razy więcej sprzętu.' },
@@ -85,6 +87,9 @@ export const CONFIG = {
   BATTERY_BOX_BONUS: 5,
   BLOCKS_POINTS: 40,
   TRANSPORT_SECONDS: 5,
+  QUIZ_POINTS: 20,
+  SCENARIO_BONUS: 60,
+  SCENARIO_GOALS: [8, 3, 1],       // dzień 1: oddane sztuki, 2: demontaże, 3: budowle
 
   RESIDENT_EVERY_SECONDS: [8, 12],
   RESIDENT_MAX: 4,
