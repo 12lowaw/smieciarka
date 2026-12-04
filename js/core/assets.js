@@ -19,6 +19,13 @@ export function button(label, className, onClick) {
 
 const otherExt = (path) => path.replace(/\.(svg|png)$/, (_, e) => (e === 'svg' ? '.png' : '.svg'));
 
+// Rozwijana sekcja (instrukcje, przepisy)
+export function fold(title, ...nodes) {
+  const box = el('details', 'fold');
+  box.append(el('summary', '', title), ...nodes);
+  return box;
+}
+
 // Zwraca <span class="sprite"> z obrazkiem; próbuje kolejne ścieżki, na końcu pokazuje emoji
 function sprite(paths, emoji, alt = '', className = '') {
   const box = el('span', `sprite ${className}`.trim());

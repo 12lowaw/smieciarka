@@ -5,8 +5,10 @@ import { el, button, asset, timers } from '../core/assets.js';
 import { play } from '../core/sfx.js';
 
 const ENDS = {
-  plant: { from: ['pszok', '♻️'], to: ['plant', '🏭'] },
-  factory: { from: ['plant', '🏭'], to: ['factory', '🏗️'] },
+  battery: { from: ['battery_bin', '🔋'], to: ['hazard', '⚠️'], truck: ['battery_truck', '🚛'] },
+  sorting: { from: ['pszok', '♻️'], to: ['sorting', '🏢'], truck: ['ewaste_truck', '🚚'] },
+  plant: { from: ['sorting', '🏢'], to: ['plant', '🏭'], truck: ['ewaste_truck', '🚚'] },
+  factory: { from: ['plant', '🏭'], to: ['factory', '🏗️'], truck: ['ewaste_truck', '🚚'] },
 };
 let timer = null;
 
@@ -26,7 +28,7 @@ export default {
     const finish = () => { if (done) return; done = true; timer.clear(); onDone?.(); };
     const road = el('div', 'transport-road');
     road.style.setProperty('--drive', `${CONFIG.TRANSPORT_SECONDS}s`);
-    road.append(asset('city', 'ewaste_truck', '🚚', 'Ciężarówka na elektroodpady', 'transport-truck'));
+    road.append(asset('city', ...ENDS[leg].truck, text.title, 'transport-truck'));
     const stops = el('div', 'stops');
     stops.append(stop(ENDS[leg].from, text.from), stop(ENDS[leg].to, text.to));
     const card = el('section', 'card transport-card pop');
@@ -34,7 +36,7 @@ export default {
     if (count) card.append(el('span', 'badge', `Na pace: ${count} szt.`));
     root.append(card, stops, road, button(TEXTS.transport.skip, 'btn-primary btn-big transport-skip', finish));
     play('truck');
-    timer.later(CONFIG.TRANSPORT_SECONDS * 1000, finish);
+    if (!CONFIG.DEMO) timer.later(CONFIG.TRANSPORT_SECONDS * 1000, finish);   // w demo czekamy na klik
   },
   unmount() { timer?.clear(); },
 };

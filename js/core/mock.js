@@ -5,11 +5,14 @@ import { beginDay } from './flow.js';
 
 const make = (list) => list.map(([id, c]) => newInstance(id, c));
 
-function fillState(day) {
+export function fillState(day) {
   Object.assign(state, {
     day, points: 400, returned: 7, lost: 4, recoveredKg: 3.2, hazardous: 2, timeLeft: 90,
-    cargo: make([['smartfon', 80], ['bateria', 95], ['ladowarka', 70], ['tablet', 40]]),
+    cargo: make([['smartfon', 80], ['ladowarka', 70], ['tablet', 40]]),
     missionsAccepted: ['m1'],
+    depot: make([['smartfon', 85], ['toster', 30], ['router', 90]]),
+    batteries: make([['bateria', 90], ['powerbank', 80]]),
+    toRecycle: make([['ladowarka', 40], ['laptop', 35]]),
   });
   Object.assign(state.materials, { copper: 4, gold: 2, plastic: 5, glass: 2, lithium: 2, cobalt: 1 });
   Object.assign(state.recovered, state.materials);
@@ -28,15 +31,15 @@ export function runMockIfRequested() {
   } else if (scene === 'smietnik') {
     openOverlay('smietnik', {
       binId: 1,
-      items: make([['smartfon', 95], ['bateria', 90], ['butelka', 100], ['zarowka_tradycyjna', 100], ['router', 55], ['skorka_banana', 100], ['pendrive', 92]]),
+      items: make([['smartfon', 95], ['bateria', 90], ['laptop', 70], ['router', 55], ['pendrive', 92]]),
     });
   } else if (scene === 'sortownia') {
     openOverlay('sortownia', {
-      source: 'bus',
+      mode: params.get('tryb') === 'zaklad' ? 'recycle' : 'sort',
       items: make([['smartfon', 85], ['bateria', 90], ['ladowarka', 75], ['tablet', 40], ['router', 90], ['pendrive', 88]]),
     });
   } else if (scene === 'transport') {
-    showScreen('transport', { leg: params.get('etap') === 'fabryka' ? 'factory' : 'plant', count: 6, onDone: () => showScreen('fabryka') });
+    showScreen('transport', { leg: { baterie: 'battery', sortownia: 'sorting', fabryka: 'factory' }[params.get('etap')] || 'plant', count: 6, onDone: () => showScreen('fabryka') });
   } else {
     showScreen(['final', 'fabryka'].includes(scene) ? scene : 'koniecDnia');
   }

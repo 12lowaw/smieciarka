@@ -1,86 +1,86 @@
-// Śmietniki: zawartość, niszczenie sprzętu, dymki
+// Punkty zbiórki: elektrokosze, pojemniki na baterie, PSZOK-i, szkoła i sklep
 import { CONFIG } from '../data/config.js';
 import { ITEMS } from '../data/items.js';
-import { state, newInstance } from '../core/state.js';
+import { state, hasBuilt, newInstance } from '../core/state.js';
 import { el, asset, rand, randInt, pickWeighted } from '../core/assets.js';
 import { findAll } from './grid.js';
 import { TILE } from './mapView.js';
 
+const TYPES = { B: 'ebin', A: 'battery', P: 'pszok', S: 'school', K: 'shop' };
+const PICTURES = { ebin: ['ewaste_bin', '♻️', 'Kosz na elektroodpady'], battery: ['battery_bin', '🔋', 'Pojemnik na baterie'] };
 const EWASTE = ITEMS.filter((i) => i.ewaste);
-const TRASH = ITEMS.filter((i) => !i.ewaste);
+const isBatteryId = (id) => CONFIG.BATTERY_IDS.includes(id);
+const POOLS = { ebin: EWASTE.filter((i) => !isBatteryId(i.id)), battery: EWASTE.filter((i) => isBatteryId(i.id)) };
 const weight = (def) => CONFIG.RARITY_WEIGHT[def.rarity] ?? CONFIG.RARITY_WEIGHT.common;
-const isEwaste = new Set(EWASTE.map((i) => i.id));
 
-export const ewasteIn = (bin) => bin.items.filter((i) => isEwaste.has(i.id));
+// szkoła i sklep zbierają dopiero po zbudowaniu punktu
+export const isOpen = (bin) => !['school', 'shop'].includes(bin.type) || state.network[bin.type];
 
-const instances = (pool, n, condition) =>
-  Array.from({ length: n }, () => newInstance(pickWeighted(pool, weight).id, condition()));
+const item = (type) => newInstance(pickWeighted(POOLS[type] || EWASTE, weight).id, randInt(...CONFIG.BIN_START_CONDITION));
 
-export function ewastePerBin() {
-  const reduce = Object.entries(CONFIG.NETWORK)
-    .reduce((sum, [id, p]) => sum + (state.network[id] ? p.binReduce : 0), 0);
-  return Math.max(0, CONFIG.BIN_EWASTE_BASE + CONFIG.BIN_EWASTE_PER_DAY * (state.day - 1) - reduce);
+function startCount(type) {
+  const base = CONFIG.SPOTS[type].start;
+  if (type === 'pszok' && hasBuilt('bench')) return base + CONFIG.BENCH_EXTRA_ITEMS;
+  if (type === 'school' && state.event === 'zbiorka') return base * CONFIG.ZBIORKA_FACTOR;
+  return base;
 }
 
-export function fillBin(bin, now, ewasteCount = ewastePerBin()) {
-  bin.items = [
-    ...instances(TRASH, CONFIG.BIN_TRASH, () => 100),
-    ...instances(EWASTE, ewasteCount, () => randInt(...CONFIG.BIN_START_CONDITION)),
-  ];
-  bin.filledAt = now;
-  bin.refillAt = null;
-}
+const nextAdd = (now, slow) => now + rand(...CONFIG.SPOT_ADD_SECONDS) * (slow ? CONFIG.SENSOR_SLOW_FACTOR : 1);
 
-export function emptyBin(bin, now) {
-  bin.items = [];
-  bin.star = false;
-  bin.refillAt = now + rand(...CONFIG.BIN_REFILL_SECONDS);
+export function fillBin(bin, now, count = startCount(bin.type)) {
+  bin.items = isOpen(bin) ? Array.from({ length: count }, () => item(bin.type)) : [];
+  bin.nextAt = nextAdd(now, hasBuilt('sensor'));
 }
 
 function binView(bin) {
-  const node = el('div', 'bin');
+  const picture = PICTURES[bin.type];
+  const node = el('div', `bin ${picture ? '' : 'bin-place'}`);
   node.style.transform = `translate(${bin.x * TILE}px, ${bin.y * TILE}px)`;
   const bubble = el('div', 'bin-bubble');
-  const eta = el('span', 'bin-eta');
   const count = el('span', 'bin-count');
   const bar = el('span', 'bar bin-bar');
   const fill = el('span', 'bar-fill');
   bar.append(fill);
-  bubble.append(eta, count, bar);
-  node.append(asset('city', 'bin', '🗑️', 'Śmietnik', 'bin-img'), el('span', 'bin-star', '⭐'), bubble);
-  return { node, eta, count, fill };
+  bubble.append(count, bar);
+  if (picture) node.append(asset('city', ...picture, 'bin-img'));
+  node.append(el('span', 'bin-star', '⭐'), bubble);
+  return { node, count, fill };
 }
 
 export function createBins() {
-  return findAll('B').map((p, i) => {
-    const bin = { id: i + 1, x: p.x, y: p.y, items: [], filledAt: 0, refillAt: null, star: false };
+  return findAll('BAPSK').map((p, i) => {
+    const bin = { id: i + 1, type: TYPES[p.c], x: p.x, y: p.y, items: [], nextAt: 0, star: false };
     bin.view = binView(bin);
     return bin;
   });
 }
 
-export function tickBins(bins, dt, now) {
+// Zwraca liczbę sztuk straconych przez przepełnienie
+export function tickBins(bins, dt, now, slow) {
   const factor = state.event === 'deszcz' ? CONFIG.RAIN_DECAY_FACTOR : 1;
-  for (const bin of bins) {
-    for (const item of ewasteIn(bin)) item.condition = Math.max(0, item.condition - CONFIG.DECAY_PER_SEC * factor * dt);
-    if (bin.refillAt !== null && now >= bin.refillAt) fillBin(bin, now);
+  let lost = 0;
+  for (const bin of bins.filter(isOpen)) {
+    for (const it of bin.items) it.condition = Math.max(0, it.condition - CONFIG.DECAY_PER_SEC * factor * dt);
+    if (now < bin.nextAt) continue;
+    bin.nextAt = nextAdd(now, slow);
+    const max = Math.max(CONFIG.SPOTS[bin.type].max, startCount(bin.type));
+    if (bin.items.length < max) bin.items.push(item(bin.type)); else lost += 1;
   }
+  return lost;
 }
 
-export function drawBins(bins, targetId, eta) {
+export function drawBins(bins) {
   for (const bin of bins) {
-    const { view } = bin;
-    const { node } = view;
-    const list = ewasteIn(bin);
-    const target = bin.id === targetId;
+    const { node, count, fill } = bin.view;
+    const full = bin.items.length >= CONFIG.SPOTS[bin.type].max;
+    node.classList.toggle('closed', !isOpen(bin));
     node.classList.toggle('empty', bin.items.length === 0);
-    node.classList.toggle('target', target);
-    node.classList.toggle('urgent', target && eta < 6);
+    node.classList.toggle('target', full);
+    node.classList.toggle('urgent', full);
     node.classList.toggle('star', bin.star);
-    view.eta.textContent = target ? `🚛 ${Math.ceil(eta)} s` : '';
-    view.count.textContent = list.length;
-    const average = list.reduce((s, i) => s + i.condition, 0) / Math.max(1, list.length);
-    view.fill.style.width = list.length ? `${average}%` : '0%';
-    view.fill.style.background = `hsl(${Math.round(average * 1.2)} 70% 45%)`;
+    count.textContent = bin.items.length;
+    const average = bin.items.reduce((s, i) => s + i.condition, 0) / Math.max(1, bin.items.length);
+    fill.style.width = bin.items.length ? `${average}%` : '0%';
+    fill.style.background = `hsl(${Math.round(average * 1.2)} 70% 45%)`;
   }
 }

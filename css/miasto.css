@@ -1,8 +1,9 @@
 /* Miasto */
 .scene-miasto { background: linear-gradient(160deg, #dcefe0, #c9e3ea); }
 .city-panel { position: absolute; left: 16px; top: calc(var(--hud) + 16px); width: 328px; bottom: 16px; }
-.city-info { padding: 14px 18px; font-size: 14px; line-height: 1.8; }
-.city-event { font-weight: 800; color: #9a4a00; }
+.city-info { position: relative; z-index: 3; padding: 4px 18px; font-size: 14px; line-height: 1.7; max-height: 400px; overflow-y: auto; }
+.city-end { position: absolute; left: 0; right: 0; top: 140px; }
+.city-event { position: absolute; top: 96px; font-weight: 800; color: #9a4a00; }
 .dpad { position: absolute; left: 90px; top: 220px; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 4px; touch-action: none; }
 .dpad button { border: 2px solid var(--tekst); border-radius: 12px; background: #fff; font-size: 18px; cursor: pointer; }
 .dpad-up { grid-area: 1 / 2; } .dpad-left { grid-area: 2 / 1; } .dpad-down { grid-area: 2 / 2; } .dpad-right { grid-area: 2 / 3; }
@@ -64,6 +65,8 @@
 .bin.empty .bin-img { opacity: .4; filter: grayscale(1); }
 .bin-bubble { position: absolute; bottom: 50px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; min-width: 34px; padding: 3px 6px; border-radius: 10px; background: #fff; border: 2px solid var(--tekst); font: 800 12px system-ui, sans-serif; white-space: nowrap; z-index: 8; }
 .bin-eta:empty { display: none; }
+.bin-place .bin-bubble { bottom: 54px; }
+.bin.closed { display: none; }
 .bin-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--obieg); color: #fff; }
 .bin-bar { width: 24px; height: 5px; }
 .bin.empty .bin-bubble { opacity: .45; }

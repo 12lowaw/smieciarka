@@ -2,7 +2,7 @@
 import { TEXTS } from '../data/texts.js';
 import { state } from '../core/state.js';
 import { startGame } from '../core/flow.js';
-import { el, button, asset, img } from '../core/assets.js';
+import { el, button, fold, asset, img } from '../core/assets.js';
 import { CONFIG } from '../data/config.js';
 
 function infoCard(title, content) {
@@ -43,13 +43,16 @@ export default {
       button('▶ Graj', 'btn-primary btn-big', startGame),
       button('❓ Jak grać', 'btn-ghost', () => root.append(howTo())),
       button('🏫 Tryb klasowy', 'btn-ghost', () => root.append(classMode())),
+      button('🎬 Demo', 'btn-hazard', () => { location.search = '?demo=start'; }),
     );
-    const law = el('div', 'law-box');
-    law.append(asset('city', 'battery_bin', '🔋', 'Pojemnik na baterie', 'law-img'), el('p', '', TEXTS.law.rule),
+    const body = el('div', 'law-body');
+    body.append(asset('city', 'battery_bin', '🔋', 'Pojemnik na baterie', 'law-img'), el('p', '', TEXTS.law.rule),
       asset('city', 'ewaste_bin', '♻️', 'Pojemnik na elektroodpady', 'law-img'));
+    const law = fold(TEXTS.law.title, body);
+    law.classList.add('law-box');
     hero.append(el('h1', '', TEXTS.start.title), el('p', 'subtitle', TEXTS.start.subtitle), buttons, law);
     const street = el('div', 'start-street');
-    street.append(asset('city', 'truck', '🚛', 'Śmieciarka', 'start-truck'), asset('city', 'bus', '🚌', 'Elektrobus', 'start-bus'));
+    street.append(asset('city', 'battery_truck', '🚛', 'Transport baterii', 'start-truck'), asset('city', 'ewaste_truck', '🚚', 'Elektrośmieciarka', 'start-bus'));
     root.append(background, hero, street, el('footer', 'credits', TEXTS.final.credits));
   },
   unmount() {},

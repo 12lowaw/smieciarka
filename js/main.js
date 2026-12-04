@@ -4,6 +4,8 @@ import { emit, on } from './core/events.js';
 import { state } from './core/state.js';
 import { clock, finishDay } from './core/flow.js';
 import { runMockIfRequested } from './core/mock.js';
+import { runDemoIfRequested } from './core/demo.js';
+import { CONFIG } from './data/config.js';
 import start from './scenes/start.js';
 import miasto from './scenes/miasto.js';
 import smietnik from './scenes/smietnik.js';
@@ -16,11 +18,13 @@ import { initHud } from './ui/hud.js';
 import { initDialog } from './ui/dialog.js';
 
 const TICK_MS = 100;
+const DEMO_BAR = 64;        // miejsce na pasek demo pod grą
 
 function fitStage() {
   const stage = document.getElementById('stage');
-  const scale = Math.min(innerWidth / stage.offsetWidth, innerHeight / stage.offsetHeight);
-  stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  const bar = CONFIG.DEMO ? DEMO_BAR : 0;
+  const scale = Math.min(innerWidth / stage.offsetWidth, (innerHeight - bar) / stage.offsetHeight);
+  stage.style.transform = `translate(-50%, calc(-50% - ${bar / 2}px)) scale(${scale})`;
 }
 
 [start, miasto, smietnik, sortownia, transport, fabryka, koniecDnia, final].forEach(registerScene);
@@ -40,4 +44,4 @@ setInterval(() => {
   if (state.timeLeft <= 0.001) finishDay();
 }, TICK_MS);
 
-if (!runMockIfRequested()) showScreen('start');
+if (!runDemoIfRequested() && !runMockIfRequested()) showScreen('start');

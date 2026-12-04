@@ -21,6 +21,9 @@ Kolejność prób: `<nazwa>.svg` → `<nazwa>.png` → emoji (ustawienie `IMG_EX
 | `plant.svg` | zakład przetwarzania | 🏭 |
 | `factory.svg` | fabryka | 🏗️ |
 | `battery_bin.svg` | pojemnik na baterie | 🔋 |
+| `battery_truck.svg` | transport baterii (z góry, w prawo) | 🚛 |
+| `sorting.svg` | sortownia | 🏢 |
+| `hazard.svg` | odpady niebezpieczne | ⚠️ |
 | `ewaste_bin.svg` | pojemnik na elektroodpady | ♻️ |
 
 ## `img/characters/`

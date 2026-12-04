@@ -1,19 +1,19 @@
-// Miasto: Elektrobus, śmieciarka, kosze i wyścig
+// Miasto: elektrośmieciarka objeżdża PSZOK-i i kosze na elektroodpady
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { state, depositCargo, recordLost, cargoCapacity, hasBuilt, busBoosted } from '../core/state.js';
+import { finishDay } from '../core/flow.js';
 import { on, emit } from '../core/events.js';
 import { openOverlay, isOverlayOpen } from '../core/scenes.js';
-import { el, pick, timers } from '../core/assets.js';
+import { el, button, fold, pick, timers } from '../core/assets.js';
 import { play } from '../core/sfx.js';
 import { DIRS, find, passable } from '../city/grid.js';
 import { renderMap, setPointBuilt, TILE } from '../city/mapView.js';
 import { createVehicle } from '../city/vehicle.js';
-import { createBins, fillBin, emptyBin, ewasteIn, tickBins, drawBins } from '../city/bins.js';
-import { createTruck } from '../city/truck.js';
+import { createBins, fillBin, isOpen, tickBins, drawBins } from '../city/bins.js';
 import { createInput } from '../city/input.js';
 import { applyEvent, eventDef, showEventCard } from '../city/dayEvents.js';
-import { trail, floatText, routeDots, nightfall, createResidents } from '../city/effects.js';
+import { trail, floatText, nightfall, createResidents } from '../city/effects.js';
 
 const STEP = 0.05;          // s – krok pętli ruchu
 const INTRO_DELAY = 2000;
@@ -25,17 +25,11 @@ const say = (text, mood) => emit('say', { text, mood });
 
 function sidePanel(input) {
   const panel = el('aside', 'city-panel');
-  const info = el('div', 'card city-info');
+  const help = fold(TEXTS.city.helpTitle, ...TEXTS.city.help.map((line) => el('p', '', line)));
+  help.classList.add('card', 'city-info');
   const event = el('div', 'city-event');
-  info.append(
-    el('h3', '', 'Wyścig o sprzęt'),
-    el('p', '', '⌨️ Strzałki / WSAD'),
-    el('p', '', '🗑️ Liczba przy koszu = elektroodpady'),
-    el('p', '', '🚛 Pomarańczowy kosz = cel śmieciarki'),
-    el('p', '', '🏭 Ładunek oddajesz na PSZOK'),
-    event,
-  );
-  panel.append(info, input.pad);
+  const end = button(TEXTS.city.finish, 'btn-primary city-end', finishDay);
+  panel.append(help, event, end, input.pad);
   return { panel, event };
 }
 
@@ -44,74 +38,51 @@ function build(root) {
   const { panel, event } = sidePanel(input);
   const wrap = el('div', 'map-wrap');
   const map = renderMap();
-  const route = el('div', 'route');
   const shade = el('div', 'night');
   const timer = timers();
   const bins = createBins();
   const blocked = new Set();
-  const bus = createVehicle('bus', '🚌', 'Elektrobus', find('E'));
-  const garbage = createVehicle('truck', '🚛', 'Śmieciarka', find('G'));
+  const bus = createVehicle('ewaste_truck', '🚚', 'Elektrośmieciarka', find('E'));
+  bus.node.classList.add('vehicle-bus');
   const arrow = el('div', 'bus-arrow', '➤');
   bus.node.append(arrow);
-  map.append(route, ...bins.map((b) => b.view.node), bus.node, garbage.node, shade);
+  map.append(...bins.map((b) => b.view.node), bus.node, shade);
   wrap.append(map);
   root.append(panel, wrap);
 
-  const s = {
-    root, map, wrap, route, shade, input, timer, bins, blocked, bus, garbage, arrow, event,
+  return {
+    root, map, wrap, shade, input, timer, bins, blocked, bus, arrow, event,
     now: 0, running: false, paused: false, busWait: 0, lastWarn: -Infinity, offs: [],
     residents: createResidents(map, blocked, timer),
   };
-  s.truck = createTruck({
-    vehicle: garbage, bins, blocked,
-    onArrive: (bin, seconds, now) => collect(s, bin, seconds, now),
-    onStep: (pos) => trail(map, pos, 'truck', timer),
-  });
-  return s;
 }
 
-function collect(s, bin, seconds, now) {
-  const lost = ewasteIn(bin).length;
-  if (lost) recordLost(lost);
-  emptyBin(bin, now);
-  emit('bin:collected', { binId: bin.id, lost });
-  s.garbage.node.classList.add('working');
-  bin.view.node.classList.add('blink');
-  s.timer.later(seconds * 1000, () => {
-    s.garbage.node.classList.remove('working');
-    bin.view.node.classList.remove('blink');
-  });
-  if (!lost) return;
-  say(pick(TEXTS.reactions.truckFirst), 'worried');
-  play('truck');
-  s.wrap.classList.remove('shake');
-  void s.wrap.offsetWidth;
-  s.wrap.classList.add('shake');
-}
-
-function warnAbout(s, binId) {
-  const bin = s.bins.find((b) => b.id === binId);
-  const threshold = hasBuilt('sensor') ? 1 : CONFIG.TRUCK_BIG_LOAD;
-  if (ewasteIn(bin).length < threshold || s.now - s.lastWarn < CONFIG.TRUCK_WARN_COOLDOWN) return;
+function overflow(s, count) {
+  recordLost(count);
+  if (s.now - s.lastWarn < CONFIG.TRUCK_WARN_COOLDOWN) return;
   s.lastWarn = s.now;
-  say(TEXTS.reactions.truckBig[0], 'worried');
+  say(pick(TEXTS.reactions.overflow), 'worried');
+}
+
+function unload(s) {
+  if (!state.cargo.length) { say(pick(TEXTS.reactions.emptyCargo), 'neutral'); return; }
+  s.input.clear();
+  const count = depositCargo();
+  floatText(s.map, s.bus.pos, `+${count} 📦`, s.timer);
+  play('good');
+  say(pick(TEXTS.reactions.deposited), 'happy');
 }
 
 function enterTile(s) {
   const { x, y } = s.bus.pos;
   const bin = s.bins.find((b) => b.x === x && b.y === y);
-  if (bin?.items.length) {
+  if (bin && isOpen(bin) && bin.items.length) {
     s.input.clear();
-    openOverlay('smietnik', { binId: bin.id, items: bin.items.map((i) => ({ ...i })) });
+    openOverlay('smietnik', { binId: bin.id, type: bin.type, items: bin.items.map((i) => ({ ...i })) });
     return;
   }
-  const pszok = find('P');
-  if (x !== pszok.x || y !== pszok.y) return;
-  if (!state.cargo.length) { say(pick(TEXTS.reactions.emptyCargo), 'neutral'); return; }
-  const count = depositCargo();
-  floatText(s.map, s.bus.pos, `+${count} 📦`, s.timer);
-  play('good');
-  say(pick(TEXTS.reactions.deposited), 'happy');
+  const base = find('G');
+  if (x === base.x && y === base.y) unload(s);
 }
 
 function driveBus(s) {
@@ -129,11 +100,10 @@ function driveBus(s) {
 }
 
 function draw(s) {
-  drawBins(s.bins, s.truck.target?.id, s.truck.eta());
-  routeDots(s.route, s.truck.target ? s.truck.path : []);
+  drawBins(s.bins);
   const full = state.cargo.length >= cargoCapacity();
   s.bus.node.classList.toggle('full', full);
-  const [px, py] = s.map.dataset.pszok.split(',').map(Number);
+  const [px, py] = s.map.dataset.base.split(',').map(Number);
   const angle = Math.atan2(py - s.bus.pos.y, px - s.bus.pos.x) * (180 / Math.PI);
   s.arrow.style.transform = `rotate(${angle}deg) translateX(${TILE * 0.7}px)`;
   nightfall(s.shade, s.map);
@@ -142,7 +112,6 @@ function draw(s) {
 function frame(s) {
   if (!s.running || s.paused || isOverlayOpen()) return;
   s.now += STEP;
-  s.truck.update(STEP, s.now);
   s.residents(STEP);
   driveBus(s);
   draw(s);
@@ -170,15 +139,17 @@ function listen(s) {
     on('day:end', () => { s.running = false; s.input.clear(); }),
     on('game:pause', () => { s.paused = true; s.input.clear(); s.map.classList.add('paused'); }),
     on('game:resume', () => { s.paused = false; s.input.clear(); s.map.classList.remove('paused'); }),
-    on('tick', ({ dt }) => tickBins(s.bins, dt, s.now)),
-    on('truck:target', ({ binId }) => warnAbout(s, binId)),
+    on('tick', ({ dt }) => {
+      const lost = tickBins(s.bins, dt, s.now, hasBuilt('sensor'));
+      if (lost) overflow(s, lost);
+    }),
     on('network:built', ({ id }) => setPointBuilt(s.map, id, true)),
     on('overlay:closed', ({ id, result }) => {
       if (id !== 'smietnik' || !result) return;
       const bin = s.bins.find((b) => b.id === result.binId);
       if (!bin) return;
       bin.items = result.left;
-      if (!ewasteIn(bin).length) bin.star = false;
+      if (!bin.items.length) bin.star = false;
       draw(s);
     }),
   ];

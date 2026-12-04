@@ -38,7 +38,7 @@ export function initHud() {
   };
 
   const drawCargo = () => {
-    slots.replaceChildren(el('span', '', `${state.cargo.length}/${cargoCapacity()}`),
+    slots.replaceChildren(el('span', '', `🔋${state.batteries.length} · ${state.cargo.length}/${cargoCapacity()}`),
       ...Array.from({ length: cargoCapacity() }, (_, i) => {
         const slot = el('span', 'slot');
         if (state.cargo[i]) slot.append(itemImg(getItem(state.cargo[i].id), 'slot-img'));

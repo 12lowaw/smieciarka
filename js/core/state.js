@@ -10,7 +10,9 @@ const initialState = () => ({
   timeLeft: 0,
   points: 0,
   cargo: [],
-  depot: [],                // sprzęt oddany na PSZOK, czeka na ciężarówkę
+  depot: [],                // sprzęt rozładowany w bazie, czeka na sortownię
+  batteries: [],            // baterie – osobny pojemnik i osobny transport
+  toRecycle: [],            // z sortowni do zakładu recyklingu
   recovered: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },  // łącznie, bez wydawania
   built: {},                // id budowli -> dzień zbudowania
   materials: { copper: 0, gold: 0, lithium: 0, cobalt: 0, glass: 0, plastic: 0 },
@@ -57,7 +59,10 @@ export function scoreDecision(good, points, reason) {
 export const cargoCapacity = () =>
   CONFIG.CARGO_CAPACITY + CONFIG.UPGRADES.capacity.bonus * state.upgrades.capacity;
 
+export const isBattery = (instance) => CONFIG.BATTERY_IDS.includes(instance.id);
+
 export function addCargo(instance) {
+  if (isBattery(instance)) { state.batteries.push(instance); changed('cargo'); return true; }
   if (state.cargo.length >= cargoCapacity()) return false;
   state.cargo.push(instance);
   changed('cargo');
@@ -154,6 +159,8 @@ export function resetDay() {
   state.timeLeft = CONFIG.DAY_SECONDS;
   state.cargo = [];
   state.depot = [];
+  state.batteries = [];
+  state.toRecycle = [];
   state.event = null;
   changed('day');
 }

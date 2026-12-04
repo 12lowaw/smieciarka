@@ -1,11 +1,11 @@
-// Okno śmietnika: wyławianie elektroodpadów na czas
+// Okno elektrokosza / PSZOK-u: zbieranie na śmieciarkę na czas
 import { CONFIG } from '../data/config.js';
 import { TEXTS } from '../data/texts.js';
 import { getItem } from '../data/items.js';
 import { state, addCargo, scoreDecision, cargoCapacity } from '../core/state.js';
 import { emit } from '../core/events.js';
 import { closeOverlay } from '../core/scenes.js';
-import { el, button, asset, itemImg, pick, rand, shuffle, timers } from '../core/assets.js';
+import { el, button, fold, asset, itemImg, pick, rand, shuffle, timers } from '../core/assets.js';
 import { play } from '../core/sfx.js';
 
 const COLUMNS = 5;
@@ -15,7 +15,7 @@ const HOLD_MS = 400;
 let view = null;
 
 const say = (text, mood) => emit('say', { text, mood });
-const signAlways = () => state.day <= CONFIG.HINT_DAYS || state.upgrades.scanner > 0;
+const signAlways = () => true;            // w elektropunktach wszystko ma znak
 
 function sticker(instance, slot, rows) {
   const def = getItem(instance.id);
@@ -113,7 +113,7 @@ function countdown(fill, label) {
 export default {
   id: 'smietnik',
   type: 'overlay',
-  mount(root, { binId, items }) {
+  mount(root, { binId, type = 'ebin', items }) {
     view = { binId, left: [...items], picked: 0, timer: timers() };
     const box = el('section', 'card bin-window pop');
     const head = el('header', 'window-head');
@@ -122,8 +122,8 @@ export default {
     const label = el('strong', 'time-label', `${CONFIG.BIN_PICK_SECONDS} s`);
     bar.append(fill);
     view.load = el('span', 'badge');
-    view.busIcon = asset('city', 'bus', '🚌', 'Elektrobus', 'bus-target');
-    head.append(el('h2', '', `Śmietnik #${binId}`), bar, label, view.load, view.busIcon);
+    view.busIcon = asset('city', 'ewaste_truck', '🚚', 'Elektrośmieciarka', 'bus-target');
+    head.append(el('h2', '', TEXTS.spots[type]), bar, label, view.load, view.busIcon);
 
     const inside = el('div', 'bin-inside');
     const rows = Math.max(2, Math.ceil(items.length / COLUMNS));
@@ -131,9 +131,12 @@ export default {
     inside.append(...items.map((instance, i) => sticker(instance, slots[i], rows)));
 
     const foot = el('footer', 'window-foot');
-    const tip = signAlways() ? 'Klikaj sprzęt ze znakiem przekreślonego kosza.' : 'Najedź lub przytrzymaj, żeby przeczytać tabliczkę.';
-    foot.append(el('span', '', tip), button('Odjeżdżam ➜', 'btn-primary', leave));
-    box.append(head, inside, el('p', 'law-note', TEXTS.law.bin), foot);
+    const law = fold(TEXTS.law.title, el('p', '', TEXTS.law.rule));
+    law.classList.add('law-note');
+    foot.append(law);
+    if (CONFIG.DEMO) foot.append(button('⚡ Zbierz wszystko', 'btn-ghost', () => [...inside.querySelectorAll('.sticker')].forEach((n) => n.click())));
+    foot.append(button('Odjeżdżam ➜', 'btn-primary', leave));
+    box.append(head, inside, foot);
     root.append(box);
 
     updateLoad();

@@ -7,9 +7,9 @@
 .hud-streak { min-width: 130px; font-weight: 800; font-size: 14px; }
 .hud-streak.hot { color: var(--zagrozenie); animation: pop .4s; }
 .hud-cargo { gap: 4px; font-size: 14px; }
-.slot { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / .18); }
+.slot { width: 28px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / .18); }
 .slot:has(.sprite) { background: #fff; }
-.slot-img { --s: 28px; }
+.slot-img { --s: 24px; }
 .hud-loop-box { margin-left: auto; font-size: 13px; }
 .hud-loop { --value: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(#123b2c 55%, transparent 57%), conic-gradient(var(--obieg) calc(var(--value) * 1%), var(--strata) 0); transition: --value .6s; }
 .hud-loop-value { font-size: 14px; }

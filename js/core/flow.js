@@ -1,10 +1,9 @@
 // Przebieg gry: start → dni → koniec dnia → finał
 import { CONFIG } from '../data/config.js';
-import { ITEMS } from '../data/items.js';
 import { emit, on } from './events.js';
-import { state, resetDay, resetGame, takeCargo, takeDepot, hasBuilt, newInstance } from './state.js';
+import { state, resetDay, resetGame, takeCargo, takeDepot, recordReturned, addHazardous, addPoints, hazardPoints } from './state.js';
 import { showScreen, openOverlay, closeOverlay, isOverlayOpen } from './scenes.js';
-import { pick, randInt } from './assets.js';
+import { pick } from './assets.js';
 
 export const clock = { running: false, paused: false };
 
@@ -43,50 +42,67 @@ export function backToStart() {
   showScreen('start');
 }
 
-// Sprzęt oddany przez mieszkańców do zbudowanych punktów
-export function networkDeliveries() {
-  const ewaste = ITEMS.filter((i) => i.ewaste);
-  return Object.entries(CONFIG.NETWORK)
-    .filter(([id]) => state.network[id])
-    .flatMap(([id, point]) => {
-      const double = id === 'school' && state.event === 'zbiorka';
-      const bench = id === 'pszok' && hasBuilt('bench') ? CONFIG.BENCH_EXTRA_ITEMS : 0;
-      const count = point.itemsPerDay * (double ? CONFIG.ZBIORKA_FACTOR : 1) + bench;
-      return Array.from({ length: count }, () => newInstance(pick(ewaste).id, randInt(...CONFIG.NETWORK_CONDITION)));
-    });
-}
-
 function afterOverlay(fn) {
   if (!isOverlayOpen()) { fn(); return; }
   const off = on('overlay:closed', () => { off(); afterOverlay(fn); });
 }
 
-// Noc: PSZOK → ciężarówka → zakład przetwarzania → ciężarówka → fabryka → podsumowanie
-const toFactory = () => showScreen('transport', { leg: 'factory', onDone: () => showScreen('fabryka') });
+// Noc: baterie → sortownia → zakład recyklingu → fabryka → podsumowanie
+const drive = (leg, count, onDone) => showScreen('transport', { leg, count, onDone });
 
-function toPlant(items, fromNetwork) {
-  showScreen('transport', {
-    leg: 'plant',
-    count: items.length,
-    onDone: () => {
-      const off = on('overlay:closed', ({ id }) => {
-        if (id !== 'sortownia') return;
-        off();
-        toFactory();
-      });
-      openOverlay('sortownia', { items, source: 'endOfDay', fromNetwork });
-    },
+function whenClosed(fn) {
+  const off = on('overlay:closed', ({ id }) => {
+    if (id !== 'sortownia') return;
+    off();
+    fn();
   });
 }
 
+export function goFactory() { drive('factory', 0, () => showScreen('fabryka')); }
+
+export function openPlant(items) {
+  whenClosed(goFactory);
+  openOverlay('sortownia', { items, mode: 'recycle' });
+}
+
+export function goPlant() {
+  const items = state.toRecycle.splice(0);
+  if (!items.length) { showScreen('fabryka'); return; }
+  drive('plant', items.length, () => openPlant(items));
+}
+
+export function openSorting(items) {
+  whenClosed(goPlant);
+  openOverlay('sortownia', { items, mode: 'sort' });
+}
+
+export function goSorting() {
+  const items = takeDepot();
+  if (!items.length) { goPlant(); return; }
+  drive('sorting', items.length, () => openSorting(items));
+}
+
+function handOverBatteries(list) {
+  list.forEach((instance) => {
+    addHazardous();
+    addPoints(hazardPoints(), 'battery');
+    recordReturned(instance, 'hazard');
+  });
+}
+
+export function goBatteries() {
+  const list = state.batteries.splice(0);
+  if (!list.length) { goSorting(); return; }
+  drive('battery', list.length, () => { handOverBatteries(list); goSorting(); });
+}
+
 export function finishDay() {
+  if (!clock.running) return;
   clock.running = false;
   state.timeLeft = 0;
   emit('day:end', { day: state.day });
   afterOverlay(() => {
-    const delivered = networkDeliveries();
-    const items = [...takeDepot(), ...takeCargo(), ...delivered];
-    if (items.length) toPlant(items, delivered.length);
-    else showScreen('fabryka');
+    state.depot.push(...takeCargo());
+    goBatteries();
   });
 }

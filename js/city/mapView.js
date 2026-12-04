@@ -7,10 +7,10 @@ export const TILE = 64;
 const ROOFS = ['roof-red', 'roof-blue', 'roof-sand', 'roof-slate'];
 const DETAILS = ['chimney', 'aircon', 'solar', 'ridge'];
 const PLACES = {
-  P: { id: 'pszok', emoji: '🏭', label: 'PSZOK' },
+  P: { id: 'pszok', emoji: '♻️', label: 'PSZOK' },
   S: { id: 'school', emoji: '🏫', label: 'Szkoła' },
   K: { id: 'shop', emoji: '🏪', label: 'Sklep RTV' },
-  G: { id: 'garage', emoji: '🅿️', label: 'Baza' },
+  G: { id: 'garage', emoji: '🅿️', label: 'Rozładunek' },
 };
 
 const road = (x, y) => { const c = charAt(x, y); return c !== undefined && PASSABLE.includes(c); };
@@ -72,8 +72,8 @@ export function renderMap() {
     tile.style.gridRow = y + 1;
     map.append(tile);
   }));
-  const pszok = find('P');
-  map.dataset.pszok = `${pszok.x},${pszok.y}`;
+  const base = find('G');
+  map.dataset.base = `${base.x},${base.y}`;
   return map;
 }
 
