@@ -262,7 +262,7 @@ Jeśli kod różni się od opisu wyżej, **ważniejszy jest kod**. Dopasuj się 
 - **Runda 3 (`docs/zadania/10-elektrosmieciarka-demo.md`) – zastępuje opis śmieciarki-rywala, `networkDeliveries` i śmietników:** gracz prowadzi elektrośmieciarkę po PSZOK-ach i elektrokoszach (`js/city/bins.js`, `CONFIG.SPOTS`); baterie osobno (`state.batteries`); sortownia ma `mode: 'sort' | 'recycle'` (`state.toRecycle`). Demo: `?demo=<etap>` (`js/core/demo.js`). `js/city/truck.js` nie jest używany.
 - Słownictwo w grze jest urzędowe (`docs/zadania/11-slownictwo-i-wiedza.md`). Nowe: `js/ui/catalog.js`, `js/ui/quiz.js`, `css/wiedza.css`, pola `state.earned` (ranking) i `state.discovered`.
 - **Grupa docelowa wg regulaminu hackathonu: uczniowie szkół ponadpodstawowych (poniżej 19 lat)** – zastępuje wcześniejsze „10–15 lat”.
-- Logotypy w `assets/img/brand/` (ze strony centrumelektroekologii.pl), `js/ui/brand.js`, `css/marka.css`. Scenariusze dni: `TEXTS.scenario`, `CONFIG.SCENARIO_GOALS`.
+- Bez logotypów sponsorów i organizatora. Stopka `#rights` w `index.html`: © 2026 Mateusz Jankowski, Iwan Zuk, Stanislaw Piechota. All rights reserved. Scenariusze dni: `TEXTS.scenario`, `CONFIG.SCENARIO_GOALS`.
 - GitHub Pages: źródło = katalog główny (`.nojekyll`), dokumentacja w `docs/index.html` (odpowiednik `README.md`). Odznaki: `js/ui/badges.js`.
 - Dźwięk: `js/core/audio.js`, `sfx.js` (efekty), `music.js` (muzyka), `js/ui/sound.js` (zdarzenia, przyciski) – wszystko z WebAudio, bez plików.
 - Demo: `js/core/demo.js` (pasek z opisem) + `js/core/demoPilot.js` (autopilot klika prawdziwe przyciski); w demo zegar dnia stoi.

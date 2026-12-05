@@ -16,7 +16,6 @@ pre { background: #123b2c; color: #fff; padding: 12px; border-radius: 10px; over
 </style>
 </head>
 <body>
-<header><img src="../assets/img/brand/cee.png" alt="Centrum ElektroEkologii"></header>
 <main>
 <nav><a href="../"><strong>▶ Graj</strong></a><a href="../?demo=start">🎬 Demo</a><a href="#s1">Zagraj</a><a href="#s2">Przebieg dnia</a><a href="#s3">Jak przetwarzamy sprzęt (model w grze, uproszczony)</a><a href="#s4">Sterowanie</a><a href="#s5">Receptury</a><a href="#s6">Licencja</a><a href="#s7">Dźwięk</a><a href="#s8">Demo na prezentację</a><a href="#s9">Odznaki</a><a href="#s10">Uruchomienie lokalne</a><a href="#s11">GitHub Pages</a><a href="#s12">Tryb testowy</a><a href="#s13">Struktura</a><a href="#s14">Grafiki i dźwięki</a><a href="#s15">Źródła i zastrzeżenia</a><a href="#s16">Pomysły na rozwój</a><a href="#s17">Dokumenty</a></nav>
 <h1>Elektrobus: miasto w obiegu</h1>
@@ -40,8 +39,8 @@ pre { background: #123b2c; color: #fff; padding: 12px; border-radius: 10px; over
 <p>Surowce: miedź, złoto, srebro, stal, aluminium, lit, kobalt, nikiel, mangan, cynk, szkło, plastik.</p>
 <div class="t"><table><tr><th>Przedmiot</th><th>Surowce</th><th>Efekt</th><th>Jak często</th></tr><tr><td>Latarnia solarna</td><td>stal 2, szkło 1, miedź 1</td><td>jaśniejsze wieczory</td><td>raz</td></tr><tr><td>Bateria do pojazdu</td><td>lit 1, kobalt 1, nikiel 1</td><td>szybsza jazda następnego dnia</td><td>co noc</td></tr><tr><td>Ławka przy PSZOK-u</td><td>stal 1, plastik 3</td><td>więcej sprzętu na PSZOK-ach</td><td>raz</td></tr><tr><td>Pojemnik na baterie</td><td>stal 1, plastik 2</td><td>więcej punktów za baterie</td><td>raz</td></tr><tr><td>Czujnik w pojemniku</td><td>miedź 1, złoto 1, srebro 1</td><td>punkty zapełniają się wolniej</td><td>raz</td></tr><tr><td>Klocki z recyklingu</td><td>plastik 3</td><td>40 pkt</td><td>co noc</td></tr><tr><td>Nowe przewody</td><td>miedź 3, plastik 1</td><td>50 pkt</td><td>co noc</td></tr><tr><td>Doniczki</td><td>plastik 2</td><td>25 pkt</td><td>co noc</td></tr><tr><td>Mozaika szklana</td><td>szkło 3</td><td>40 pkt</td><td>co noc</td></tr><tr><td>Większe pojemniki</td><td>stal 3, plastik 1</td><td>+2 miejsca w punktach</td><td>raz</td></tr><tr><td>Przyczepka</td><td>stal 2, aluminium 2</td><td>+2 miejsca na pace</td><td>raz</td></tr><tr><td>Komputer dla szkoły</td><td>złoto, srebro, aluminium, lit po 1, miedź 2, plastik 2</td><td>150 pkt</td><td>raz</td></tr><tr><td>Stojak rowerowy</td><td>stal 3, cynk 1</td><td>55 pkt</td><td>co noc</td></tr><tr><td>Rama rowerowa</td><td>aluminium 4</td><td>60 pkt</td><td>co noc</td></tr><tr><td>Stalowe narzędzia</td><td>stal 2, mangan 1</td><td>45 pkt</td><td>co noc</td></tr></table></div>
 <h2 id="s6">Licencja</h2>
-<p>Kod, muzyka i efekty dźwiękowe: <a href="https://github.com/12lowaw/smieciarka/blob/develop/LICENSE">MIT</a>. Gra nie korzysta z cudzych bibliotek, nagrań ani sampli.</p>
-<p>Logotypy w <code>assets/img/brand/</code> nie są objęte tą licencją i należą do ich właścicieli.</p>
+<p>Wszelkie prawa zastrzeżone: Mateusz Jankowski, Iwan Zuk, Stanislaw Piechota (<a href="https://github.com/12lowaw/smieciarka/blob/develop/LICENSE">LICENSE</a>). Gra nie korzysta z cudzych bibliotek, nagrań ani sampli.</p>
+
 <h2 id="s7">Dźwięk</h2>
 <p>Pięć własnych utworów (start, miasto, zakład, noc, finał) i efekty powstają w przeglądarce, bez plików. Nuty: <code>js/data/songs.js</code>.</p>
 <p>Przyciski 🎵 i 🔊 wyłączają osobno muzykę i efekty. Dźwięk rusza po pierwszym kliknięciu.</p>
@@ -65,11 +64,12 @@ pre { background: #123b2c; color: #fff; padding: 12px; border-radius: 10px; over
 <p>Podmiana: plik SVG pod tą samą nazwą w <code>assets/img/</code>. Pojazdy: widok z góry, przód w prawo.</p>
 <p>Własne pliki mp3 (zamiast efektów z syntezatora) i tło startu włącza się w <code>js/data/config.js</code> (<code>SFX_FILES</code>, <code>START_BG</code>).</p>
 <h2 id="s15">Źródła i zastrzeżenia</h2>
-<ul><li><a href="https://www.centrumelektroekologii.pl/">Centrum ElektroEkologii</a> – tematy warsztatów i dane w sekcji „Czy wiesz, że”.</li><li><a href="https://eli.gov.pl/api/acts/DU/2024/573/text.html">Ustawa o zużytym sprzęcie elektrycznym i elektronicznym</a> – przed prezentacją sprawdźcie brzmienie przepisów.</li><li>Definicje w słowniku, quiz i część ciekawostek o sprzęcie są uproszczone i wymagają weryfikacji.</li><li>Logotypy należą do ich właścicieli. Gra nie jest oficjalnym produktem organizatora.</li><li>Prawa autorskie i licencja dla Organizatora: §6 <a href="https://www.centrumelektroekologii.pl/_files/ugd/f2f530_34dade1e4b594327a5c6598f2462f85d.pdf">regulaminu</a>.</li></ul>
+<ul><li><a href="https://www.centrumelektroekologii.pl/">Centrum ElektroEkologii</a> – tematy warsztatów i dane w sekcji „Czy wiesz, że”.</li><li><a href="https://eli.gov.pl/api/acts/DU/2024/573/text.html">Ustawa o zużytym sprzęcie elektrycznym i elektronicznym</a> – przed prezentacją sprawdźcie brzmienie przepisów.</li><li>Definicje w słowniku, quiz i część ciekawostek o sprzęcie są uproszczone i wymagają weryfikacji.</li><li>Gra nie jest oficjalnym produktem organizatora.</li><li>Prawa autorskie i licencja dla Organizatora: §6 <a href="https://www.centrumelektroekologii.pl/_files/ugd/f2f530_34dade1e4b594327a5c6598f2462f85d.pdf">regulaminu</a>.</li></ul>
 <h2 id="s16">Pomysły na rozwój</h2>
 <ol><li>Samouczek ze strzałką w pierwszym dniu.</li><li>Kolejne linie: ekrany, płytki drukowane i huta jako osobne etapy.</li><li>Zlecenia mieszkańców i szkół.</li><li>Przedmioty większe: lodówki (usuwanie czynnika chłodniczego), monitory.</li><li>Karta wyniku do udostępnienia z misją domową.</li><li>Mapa prawdziwych punktów zbierania w gminie.</li><li>Tryb nauczyciela: eksport wyników klasy.</li><li>Wersja na telefon w pionie.</li></ol>
 <h2 id="s17">Dokumenty</h2>
 <ul><li><a href="https://github.com/12lowaw/smieciarka/blob/develop/docs/PREZENTACJA.md">Prezentacja dla jury</a></li><li><a href="https://github.com/12lowaw/smieciarka/blob/develop/docs/POMYSLY.md">Pomysły i przegląd</a></li><li><a href="https://github.com/12lowaw/smieciarka/blob/develop/docs/GRAFIKI.md">Lista grafik</a></li><li><a href="https://github.com/12lowaw/smieciarka/tree/develop/docs/zadania">Historia zadań</a></li></ul>
 </main>
+<footer style="text-align:center;padding:16px"><p>© 2026 Mateusz Jankowski, Iwan Zuk, Stanislaw Piechota. All rights reserved.</p></footer>
 </body>
 </html>

@@ -5,7 +5,7 @@ import { startGame } from '../core/flow.js';
 import { el, button, fold, asset, img } from '../core/assets.js';
 import { CONFIG } from '../data/config.js';
 import { knowledgeButtons } from '../ui/catalog.js';
-import { brandHeader, organizer, gameLogo, binSign } from '../ui/brand.js';
+import { brandHeader, gameLogo, binSign } from '../ui/brand.js';
 
 function infoCard(title, content) {
   const veil = el('div', 'veil');
@@ -56,7 +56,7 @@ export default {
     hero.append(gameLogo(), el('p', 'subtitle', TEXTS.start.subtitle), buttons, knowledgeButtons(root), law);
     const street = el('div', 'start-street');
     street.append(asset('city', 'battery_truck', '🚛', 'Transport baterii', 'start-truck'), asset('city', 'ewaste_truck', '🚚', 'Pojazd zbiórki', 'start-bus'));
-    root.append(background, brandHeader(), organizer(), hero, street, el('footer', 'credits', TEXTS.final.credits));
+    root.append(background, brandHeader(), hero, street, el('footer', 'credits', TEXTS.final.credits));
   },
   unmount() {},
 };
