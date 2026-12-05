@@ -66,8 +66,7 @@ Surowce: miedź, złoto, srebro, stal, aluminium, lit, kobalt, nikiel, mangan, c
 | Stalowe narzędzia | stal 2, mangan 1 | 45 pkt | co noc |
 
 ## Licencja
-Kod, muzyka i efekty dźwiękowe: [MIT](LICENSE). Gra nie korzysta z cudzych bibliotek, nagrań ani sampli.
-Logotypy w `assets/img/brand/` nie są objęte tą licencją i należą do ich właścicieli.
+Wszelkie prawa zastrzeżone: Mateusz Jankowski, Iwan Zuk, Stanislaw Piechota ([LICENSE](LICENSE)). Gra nie korzysta z cudzych bibliotek, nagrań ani sampli.
 
 ## Dźwięk
 Pięć własnych utworów (start, miasto, zakład, noc, finał) i efekty powstają w przeglądarce, bez plików. Nuty: `js/data/songs.js`.
@@ -125,7 +124,7 @@ Własne pliki mp3 (zamiast efektów z syntezatora) i tło startu włącza się w
 - [Centrum ElektroEkologii](https://www.centrumelektroekologii.pl/) – tematy warsztatów i dane w sekcji „Czy wiesz, że”.
 - [Ustawa o zużytym sprzęcie elektrycznym i elektronicznym](https://eli.gov.pl/api/acts/DU/2024/573/text.html) – przed prezentacją sprawdźcie brzmienie przepisów.
 - Definicje w słowniku, quiz i część ciekawostek o sprzęcie są uproszczone i wymagają weryfikacji.
-- Logotypy należą do ich właścicieli. Gra nie jest oficjalnym produktem organizatora.
+- Gra nie jest oficjalnym produktem organizatora.
 - Prawa autorskie i licencja dla Organizatora: §6 [regulaminu](https://www.centrumelektroekologii.pl/_files/ugd/f2f530_34dade1e4b594327a5c6598f2462f85d.pdf).
 
 ## Pomysły na rozwój
@@ -143,3 +142,6 @@ Własne pliki mp3 (zamiast efektów z syntezatora) i tło startu włącza się w
 - [Pomysły i przegląd](docs/POMYSLY.md)
 - [Lista grafik](docs/GRAFIKI.md)
 - [Historia zadań](docs/zadania/)
+
+---
+© 2026 Mateusz Jankowski, Iwan Zuk, Stanislaw Piechota. All rights reserved.

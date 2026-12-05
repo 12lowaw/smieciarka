@@ -29,7 +29,6 @@ export const TEXTS = {
     network: 'Więcej punktów zbierania to mniej sprzętu w zwykłych koszach.',
   },
   brand: {
-    organizer: 'Organizator:',
     note: 'Prototyp konkursowy – V ElektroEkologiczny Hackathon',
   },
   // scenariusze dni; tytuły nawiązują do tematów warsztatów Centrum ElektroEkologii
@@ -190,6 +189,6 @@ export const TEXTS = {
       { min: 40, title: 'Obieg się rozkręca', text: 'Dobry początek. Rozbuduj sieć i spróbuj uratować więcej.' },
       { min: 0, title: 'Czas na rewanż', text: 'Teraz znasz znak kosza. Zagraj jeszcze raz!' },
     ],
-    credits: 'V ElektroEkologiczny Hackathon · Muzyka i efekty generowane w grze · Logotypy należą do ich właścicieli',
+    credits: 'V ElektroEkologiczny Hackathon · Muzyka i efekty generowane w grze',
   },
 };
