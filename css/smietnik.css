@@ -1,0 +1,20 @@
+/* Okno śmietnika */
+.bin-window { position: absolute; left: 356px; top: 12px; right: 14px; bottom: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.time-bar { flex: 1; height: 18px; }
+.time-bar .bar-fill { width: 100%; background: var(--rywal); }
+.time-label { width: 42px; }
+.bus-target { --s: 52px; }
+.bin-inside { position: relative; flex: 1; margin: 0; border: 14px solid #5c6068; border-radius: 26px; background: radial-gradient(ellipse, #52565e, #2c2f35); box-shadow: inset 0 12px 30px rgb(0 0 0 / .6); }
+.sticker { position: absolute; translate: -50% -50%; rotate: var(--turn); width: 118px; min-height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 6px 12px rgb(0 0 0 / .5); font-family: system-ui, sans-serif; cursor: pointer; }
+.sticker:hover { z-index: 3; scale: 1.08; }          /* bez zmiany obrotu: krawędź nie ucieka spod kursora */
+.sticker.shake { animation: wiggle .4s; }            /* nie ruszamy translate, bo ono centruje naklejkę */
+@keyframes wiggle { 25% { rotate: -14deg; } 75% { rotate: 14deg; } }
+.sticker-img { --s: 80px; }
+.sticker-name { font-size: 11px; font-weight: 700; text-align: center; color: var(--tekst); }
+.condition { width: 80%; height: 7px; }
+.weee { pointer-events: none; position: absolute; top: -8px; right: -8px; width: 34px; height: 34px; padding: 2px; border-radius: 8px; background: #fff; border: 2px solid var(--tekst); opacity: 0; transition: opacity .15s; }
+.sticker:hover .weee, .sticker:focus-visible .weee, .sticker.peek .weee { opacity: 1; }
+.weee-on { opacity: 1; animation: pulse .8s infinite alternate; }
+.sticker.fly { animation: flyaway .5s ease-in forwards; z-index: 5; pointer-events: none; }
+@keyframes flyaway { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: .3; } }
+.window-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }

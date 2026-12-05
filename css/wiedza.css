@@ -1,0 +1,22 @@
+/* Katalog, słownik, quiz, odznaki */
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.medal { padding: 6px 10px; border-radius: 12px; border: 2px dashed #b9c3bc; font-size: 12px; opacity: .6; display: flex; flex-direction: column; }
+.medal.won { border: 3px solid var(--obieg); background: #d6f7e9; opacity: 1; }
+.knowledge-buttons { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.scene-start > .veil { z-index: 20; }
+.scene-final > .veil { z-index: 50; }
+.knowledge { width: 1000px; max-height: 640px; padding: 18px 24px; display: flex; flex-direction: column; gap: 12px; color: var(--tekst); text-align: left; }
+.entries { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow-y: auto; }
+.entry { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border: 2px solid var(--obieg); border-radius: 12px; text-align: center; font-size: 13px; }
+.entry.unknown { border-color: #cfd6cf; opacity: .55; }
+.entry.unknown .sprite { filter: brightness(0); opacity: .35; }
+.entry-img { --s: 56px; }
+.terms { overflow-y: auto; }
+.terms dt { font-weight: 900; margin-top: 8px; }
+.hierarchy { padding-left: 24px; font-weight: 700; line-height: 1.6; }
+.quiz { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.question { display: flex; flex-direction: column; gap: 6px; }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; }
+.answer-why { font-size: 13px; }
+.final-main > .card, .final-main > .knowledge-buttons { flex: none; }
+.final-main .knowledge-buttons { margin: 0; }
